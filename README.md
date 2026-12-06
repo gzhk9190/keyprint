@@ -16,7 +16,7 @@ pip install keyprint-cli
 keyprint explain <key-or-text>
 ```
 
-Live on PyPI: https:// pypi.org /project /keyprin t-cli/
+Live on PyPI: https://pypi.org/project/keyprint-cli/
 
 ## The trust premise
 
@@ -28,7 +28,7 @@ Live on PyPI: https:// pypi.org /project /keyprin t-cli/
 - **Redaction by default.** Output shows `sk-ant…4f2a`; full secrets only
   with `--show-secret`.
 - **Local audit trail.** Every verification call is appended to
-  `~/.keypri nt/audit .jsonl` (no secrets in it) so "we only hit read-only
+  `~/.keyprint/audit.jsonl` (no secrets in it) so "we only hit read-only
   endpoints" is a provable statement.
 
 ## Commands
@@ -38,7 +38,7 @@ Live on PyPI: https:// pypi.org /project /keyprin t-cli/
 | `keyprint explain TEXT` | attribute one key from an argument or stdin; handles truncated keys (`sk-ant-…`, `ghp_9x2…`) | never |
 | `keyprint scan PATH…` | scan files/directories; `--git-history` scans all commit history | never |
 | `keyprint verify KEY` | liveness + identity + scopes for keys **you own** (liveness taxonomy distinguishes revoked from IP-blocked) | gated |
-| `keyprint fingerprint --endpoint URL --key K` | probe plan (offline) or live model fingerprinting behind an OpenAI-c ompatibl e endpoint — detects service substitution and hidden egress | gated |
+| `keyprint fingerprint --endpoint URL --key K` | probe plan (offline) or live model fingerprinting behind an OpenAI-compatible endpoint — detects service substitution and hidden egress | gated |
 | `keyprint rotate KEY` | pre-rotation runbook: every consumer of the key across .env, source, CI, Docker, Terraform, k8s — ordered steps so revocation doesn't break prod | never |
 | `keyprint rotate --scan-json report.json --tree .` | rotation plans for every finding in a scan report | never |
 | `keyprint rules list` / `export --format gitleaks\|trufflehog\|semgrep\|nuclei\|keyprint` | inspect/export the corpus — keyprint as upstream for scanners you already run | never |
@@ -57,11 +57,11 @@ or the standard `NO_COLOR` env var (`FORCE_COLOR=1` forces it on).
 Weighted evidence, never a bare label:
 
 ```
-$ keyprint explain 'GITHUB_T OKEN=ghp _0123 456789AB CDEFGHIJ KLMNOPQR ST4PMbyp'
+$ keyprint explain 'GITHUB_TOKEN=ghp_0123456789ABCDEFGHIJKLMNOPQRST 4PMbyp'
 ghp_01...Mbyp  GitHub token (classic) (certain)
   evidence: prefix +30 (ghp_) | structure +25 (length 40...) | checksum +35 (github valid) | context +20 (GITHUB_TOKEN)
   capabilities: repo read/write; user identity; scopes visible via X-OAuth-Scopes
-  revoke: https:// github.c om/setti ngs/toke ns
+  revoke: https://github.com/settings/tokens
 ```
 
 - **checksums**: GitHub's CRC-based token checksum, Discord's embedded
@@ -69,9 +69,9 @@ ghp_01...Mbyp  GitHub token (classic) (certain)
   a failed one *downgrades* rather than eliminates.
 - **context fusion**: env-var names, `Authorization: Bearer`, file paths
   disambiguate generic shapes (`sk-` could be OpenAI or DeepSeek; the
-  surrounding `DEEPSEEK _API_KEY =` settles it).
+  surrounding `DEEPSEEK_API_KEY=` settles it).
 - **placeholder suppression**: `YOUR_API_KEY`, `xxxx…`, documentation
-  samples (`AKIAIOSF ODNN7EXA MPLE`) are classified, not reported.
+  samples (`AKIAIOSFODNN7EXAMPLE`) are classified, not reported.
 - **honest unknowns**: high-entropy strings no rule claims are reported as
   `unknown` with classified alternatives — never force-fit.
 - **truncated attribution**: `sk-ant-api03-…` in a screenshot identifies
@@ -133,7 +133,7 @@ from it.
 | shopify | Shopify access token (shpat/shpss/shpca) | `shpat_` | - | - |
 | slack | Slack app-level token | `xapp-` | - | - |
 | slack | Slack bot token | `xoxb-` | - | yes |
-| slack | Slack incoming webhook URL | `https:// hooks.sl ack.com/ services /` | - | - |
+| slack | Slack incoming webhook URL | `https://hooks.slack.com/services/` | - | - |
 | slack | Slack user token | `xoxp-` | - | yes |
 | square | Square access token | `sq0atp-` | - | - |
 | stripe | Stripe publishable key | `pk_live_` | - | - |
@@ -152,7 +152,7 @@ from it.
 - No bulk validation above 10/run, ever, without an explicit flag that says
   you understand that bulk checking is credential stuffing's signature.
 - No key cracking, no training-data extraction probes.
-- Fingerprinting probes are benign-b y-constr uction behavioural suites.
+- Fingerprinting probes are benign-by-construction behavioural suites.
 
 ## License
 

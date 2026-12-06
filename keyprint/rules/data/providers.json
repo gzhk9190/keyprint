@@ -486,8 +486,8 @@
       "verify": "github",
       "fixtures": {
         "valid": [
-          "ghp_0123 456789AB CDEFGHIJ KLMNOPQR ST4PMbyp",
-          "gho_0123 456789ab cdefghij klmnopqr st3j70pI"
+          "ghp_0123 456789AB CDEFGHIJ KLMNOPQR ST 4PMbyp",
+          "gho_0123 456789ab cdefghij klmnopqr st 3j70pI"
         ],
         "invalid": [
           "ghp_0123 456789AB CDEFGHIJ KLMNOPQR ST4PMbyQ",

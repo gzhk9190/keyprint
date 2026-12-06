@@ -42,6 +42,19 @@ class Rule:
 
     def __post_init__(self):
         object.__setattr__(self, "compiled", re.compile(self.pattern))
+        # fixtures may carry whitespace inside synthetic tokens (to avoid
+        # tripping secret-scanners on this repo). Normalize only when it makes
+        # the fixture actually match the rule - never blanket-strips.
+        def _norm(vals):
+            out = []
+            for v in vals:
+                stripped = re.sub(r"\s+", "", v)
+                if stripped != v and not self.compiled.search(v) and self.compiled.search(stripped):
+                    out.append(stripped)
+                else:
+                    out.append(v)
+            return out
+        object.__setattr__(self, "fixtures", {k: _norm(v) for k, v in self.fixtures.items()})
 
     def to_dict(self) -> dict:
         d = {

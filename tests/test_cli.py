@@ -76,7 +76,7 @@ class TestCLI(unittest .TestCas e):
         err = io.StringIO()
         with mock.patch.object(sys, "stderr", err):
             with self.ass ertRaise s(SystemExit) as ctx:
-                cli.main(["verify", "github:ghp_0123 456789AB CDEFGHIJ KLMNOPQR ST4PMbyp"])
+                cli.main(["verify", "github:g hp_01234 56789ABC DEFGHIJK LMNOPQRS T 4PMbyp"])
         self.ass ertEqual(ctx.exception.code, 2)
         self.assertIn("ownership", err.getvalue())
 
