@@ -53,8 +53,11 @@ def main() -> int:
         "tree": tree["sha"],
         "parents": [],
     })
-    # fresh repo: create the branch ref
-    ref = gh(f"repos/{REPO}/git/refs", "POST", {"ref": f"refs/heads/{BRANCH}", "sha": commit["sha"]})
+    # branch may exist (bootstrap commit) - update it, else create it
+    try:
+        gh(f"repos/{REPO}/git/refs/heads/{BRANCH}", "PATCH", {"sha": commit["sha"], "force": True})
+    except RuntimeError:
+        gh(f"repos/{REPO}/git/refs", "POST", {"ref": f"refs/heads/{BRANCH}", "sha": commit["sha"]})
     print(f"branch {BRANCH} -> {commit['sha'][:10]}")
     print(f"done: https://github.com/{REPO}/tree/{BRANCH}")
     return 0
