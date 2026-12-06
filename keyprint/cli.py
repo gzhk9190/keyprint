@@ -116,6 +116,48 @@ def cmd_scan(args) -> int:
     return 1 if (args.fail_on_findings and findings) else 0
 
 
+# ---------------------------------------------------------------- analyze
+def cmd_analyze(args) -> int:
+    from . import analyze as A
+    engine = _engine(args)
+    cards = A.analyze_path(engine, args.paths[0], min_confidence=args.min_confidence)
+    if args.format == "json":
+        import json as _json
+        out = []
+        for c in cards:
+            f = c.finding
+            out.append({
+                "file": f.file, "line": f.line_number, "provider": f.provider,
+                "title": f.title, "confidence": f.confidence,
+                "secret_redacted": f.redacted,
+                "context_class": c.context_class, "intent": c.intent,
+                "severity": c.severity.value, "band": c.severity.band,
+                "rationale": c.severity.rationale,
+                "provenance": {"first_commit": c.prov.first_commit,
+                               "first_date": c.prov.first_date,
+                               "first_author": c.prov.first_author,
+                               "in_working_tree": c.prov.in_working_tree,
+                               "in_history": c.prov.in_history,
+                               "remote": c.prov.remote},
+                "gitignored": c.gitignored,
+                "consumers": len(c.consumers), "literal_occurrences": c.literal_count,
+                "capabilities": list(f.capabilities()),
+                "revoke_url": f.revoke_url(),
+            })
+        print(_json.dumps(out, indent=2))
+    elif args.format == "markdown":
+        print(A.render_markdown(cards))
+    else:
+        print(A.summarize(cards))
+        print()
+        for c in cards:
+            print(c.render())
+            print()
+    if args.fail_on_critical and any(c.severity.band == "critical" for c in cards):
+        return 1
+    return 0
+
+
 # ----------------------------------------------------------------- verify
 def cmd_verify(args) -> int:
     from . import verify as V
@@ -345,6 +387,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--fail-on-findings", action="store_true", help="exit 1 when findings above threshold exist (CI)")
     common(sp)
     sp.set_defaults(func=cmd_scan)
+
+    ap = sub.add_parser("analyze", help="deep analysis: intent, provenance, exposure, severity per finding")
+    ap.add_argument("paths", nargs="+", help="files or directories to analyze")
+    ap.add_argument("--min-confidence", choices=["unknown", "possible", "likely", "certain"],
+                    default="possible")
+    ap.add_argument("--fail-on-critical", action="store_true", help="exit 1 when critical findings exist (CI)")
+    common(ap)
+    ap.set_defaults(func=cmd_analyze)
 
     vp = sub.add_parser("verify", help="authorized liveness check (networked, gated)")
     vp.add_argument("keys", nargs="+", help="KEY or provider:KEY items")

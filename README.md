@@ -49,6 +49,44 @@ sk-ant...9wLm  Anthropic API key (possible)
   note: truncated key - attribution from prefix + shape; verification impossible
 ```
 
+And the one that makes it an analysis tool rather than an identifier — `analyze`.
+The same token gets very different verdicts depending on where it lives, and every
+factor of the verdict is printed, never hidden inside a number:
+
+```
+$ keyprint analyze .
+assessment: 2 finding(s) - 1 critical, 1 info
+  live-looking: 1   committed/in-history: 2
+  oldest exposure: 2024-11-03
+
+[CRITICAL 9.0] ghp_01...Mbyp  GitHub token (classic) (certain)  .env:1
+  context:   env-file / live-looking
+  exposure:  committed and present in git history (remote: https://github.com/you/app)
+  history:   introduced 2024-11-03 by Old Committer (0ed1b29e20)
+  rotation:  1 consumer(s) reference this credential
+    - capability: account & repository control (3.0)
+    - confidence: certain (x1)
+    - exposure: x1.2
+
+[INFO 0.9] ghp_01...Mbyp  GitHub token (classic) (certain)  tests/test_auth.py:1
+  context:   test-fixture / fixture
+  exposure:  non-production context
+  history:   introduced 2024-11-03 by Old Committer (0ed1b29e20)
+    - capability: account & repository control (3.0)
+    - intent: located in test fixtures - likely intentional (x0.25)
+```
+
+`analyze` layers four judgments on every finding:
+
+1. **Intent** — live-looking, placeholder, test fixture, or documentation example.
+   Suppressed findings stay visible with their rationale; nothing is silently hidden.
+2. **Provenance** — which commit introduced the secret, when, by whom, and whether
+   it is still in the working tree or only in history (read-only, local git).
+3. **Exposure surface** — file class, gitignore status, remote URL, and every
+   consumer that would break at rotation.
+4. **Severity** — deterministic 0–10: capability × confidence × exposure × intent,
+   with each factor printed as a rationale line. No opaque ML score.
+
 Rotation planning — revoke without taking prod down at 2 a.m.:
 
 ```
@@ -93,6 +131,7 @@ claims get an honest `unknown` with shape-filtered alternatives.
 |---|---|---|
 | `keyprint explain TEXT` | attribute one key (arg or stdin); handles truncated keys | never |
 | `keyprint scan PATH…` | scan files/directories; `--git-history` scans all commit history | never |
+| `keyprint analyze PATH` | deep analysis: intent, provenance, exposure, explainable severity | never |
 | `keyprint rotate KEY` | pre-rotation runbook: what breaks if this key is revoked | never |
 | `keyprint rotate --scan-json report.json` | rotation plans for every finding in a scan | never |
 | `keyprint verify KEY` | liveness + identity + scopes for keys **you own** | gated |
