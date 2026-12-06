@@ -22,6 +22,7 @@ WEIGHTS = {
     "checksum_failed": -30,     # format carries one and it does not
     "context_boost": 20,        # env var / header / path naming the provider
     "required_context": 10,     # required context satisfied
+    "provider_name": 15,        # the variable name itself names the provider
     "ambiguous": -10,           # another provider claims the same shape
 }
 

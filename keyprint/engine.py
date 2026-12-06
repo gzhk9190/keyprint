@@ -113,6 +113,27 @@ class Engine:
         # longest prefixes first for truncated attribution
         self._prefixes = sorted(self._prefix_index, key=len, reverse=True)
         self._prefix_alt = re.compile("|".join(re.escape(p) for p in self._prefixes)) if self._prefixes else None
+        # context-name index: catalog-scale rule sets (1000+) cannot be tried
+        # per-line against every rule; instead a name→rules index is probed with
+        # a single alternation pass, and only candidate rules are evaluated.
+        # _always_rules are rules that must run on every line regardless:
+        # prefixless rules with no required context (generic shapes).
+        self._name_index: dict[str, list[Rule]] = {}
+        for r in rules:
+            for name in set(r.requires_context) | set(r.context):
+                self._name_index.setdefault(name.lower(), []).append(r)
+        # token-based name lookup: extract identifier tokens from the window
+        # once, then probe the index by (underscore-delimited) token prefixes.
+        # A 7000-alternative regex is catastrophically slow; dict lookups are not.
+        self._name_token_re = re.compile(r"[A-Za-z0-9_]{3,}")
+        # hand-verified rules claim spans before catalog rules: candidate
+        # evaluation follows this rank order
+        self._rank = {r.id: (1 if r.catalog else 0,
+                             -max((len(p) for p in r.prefixes), default=0))
+                      for r in rules}
+        self._always_rules = [r for r in rules
+                              if not r.prefixes and not r.requires_context]
+        self._ordered_rules = sorted(rules, key=lambda r: self._rank[r.id])
 
     # ------------------------------------------------------------------
     # full-fidelity matching on a block of text
@@ -125,15 +146,39 @@ class Engine:
         for i, line in enumerate(lines):
             window = "\n".join(lines[max(0, i - context_window): i + context_window + 1])
             claimed_spans: list[tuple[int, int]] = []
-            for rule in self.rules:
+            candidates: dict[str, tuple[Rule, int]] = {
+                r.id: (r, 0) for r in self._always_rules}
+            for tok in self._name_token_re.findall(window.lower()):
+                parts = tok.split("_")
+                for k in range(1, len(parts) + 1):
+                    for r in self._name_index.get("_".join(parts[:k]), ()):
+                        prev = candidates.get(r.id)
+                        if prev is None or k > prev[1]:
+                            candidates[r.id] = (r, k)
+            if self._prefix_alt is not None:
+                for m in self._prefix_alt.finditer(line):
+                    # the alternation reports only the longest prefix at each
+                    # position - probe shorter indexed prefixes too, or a
+                    # catalog rule shadows the hand rule owning the format
+                    pos = m.start()
+                    for plen in range(len(m.group(0)), 0, -1):
+                        for r in self._prefix_index.get(line[pos:pos + plen], ()):
+                            prev = candidates.get(r.id)
+                            if prev is None:
+                                candidates[r.id] = (r, 0)
+            for rule, _nom_len in sorted(candidates.values(),
+                                          key=lambda t: (self._rank[t[0].id], -t[1], -len(t[0].provider))):
                 for m in rule.compiled.finditer(line):
                     token = m.group(0)
                     start = m.start()
                     if any(s <= start and start < e for s, e in claimed_spans):
                         continue
                     if rule.requires_context and not any(
-                            c.lower() in window.lower() for c in rule.requires_context):
-                        continue  # shape fits but no naming context: not reportable
+                            c.lower() in line.lower() for c in rule.requires_context):
+                        continue  # shape fits but no same-line naming context: not reportable
+                    if rule.token_predicates and not all(
+                            re.search(q, token) for q in rule.token_predicates):
+                        continue  # charset predicate failed (e.g. no digit in a generic shape)
                     findings.append(
                         self._score_match(rule, token, line, window, i + 1, start + 1, file, truncated=False)
                     )
@@ -191,6 +236,30 @@ class Engine:
         if rule.requires_context and any(c.lower() in window.lower() for c in rule.requires_context):
             value += WEIGHTS["required_context"]
             evidence.append(Evidence("required-context", WEIGHTS["required_context"], ""))
+
+        # the variable name itself names the provider - with specificity:
+        # an exact match (TRAVIS_CI -> travis-ci) outranks a substring hint
+        # (TRAVIS_CI -> travis), which decides between related providers
+        _GENERIC_SUFFIX = {"API_KEY", "TOKEN", "SECRET", "KEY", "ACCESS_KEY",
+                           "API_TOKEN", "APP_SECRET", "CLIENT_SECRET", "AUTH_TOKEN",
+                           "ACCESS_TOKEN", "PRIVATE_KEY", "WEBHOOK_SECRET", "APP_KEY"}
+        pn = re.sub(r"[^A-Z0-9_]+", "_", rule.provider.upper())
+        line_u = line.upper()
+        exact_name = any(
+            tok == pn or (tok.startswith(pn + "_") and tok[len(pn) + 1:] in _GENERIC_SUFFIX)
+            for tok in re.findall(r"[A-Z0-9_]{3,}", line_u)
+        ) if pn else False
+        if exact_name:
+            value += WEIGHTS["provider_name"]
+            evidence.append(Evidence("provider-name", WEIGHTS["provider_name"],
+                                     f"exact provider name ({pn})"))
+        else:
+            window_l = window.lower()
+            name_hit = next((h for h in rule.name_hints if len(h) >= 3 and h.lower() in window_l), None)
+            if name_hit:
+                value += WEIGHTS["required_context"]
+                evidence.append(Evidence("provider-name", WEIGHTS["required_context"],
+                                         f"{name_hit} names the provider (partial)"))
 
         if placeholder:
             evidence.append(Evidence("placeholder", 0, "documentation/dummy shape"))
@@ -256,7 +325,7 @@ class Engine:
         alts = []
         n = len(token)
         for r in self.rules:
-            if not r.requires_context:
+            if r.catalog or not r.requires_context:
                 continue
             if r.min_length and r.max_length and r.min_length <= n <= r.max_length:
                 # only plausible if the shape itself fits (prefix/charset),
@@ -274,36 +343,65 @@ class Engine:
         """Identify partial/truncated keys from prefix and visible shape."""
         findings: list[Finding] = []
         stripped = text.strip().strip("'\"`")
+        # collect candidate (position, prefix) pairs: every indexed prefix that
+        # matches at each position, then evaluate rules in priority order
+        # (hand-verified first) so catalog rules cannot shadow the rule that
+        # actually owns a format
+        positions: dict[int, set[str]] = {}
         if self._prefix_alt:
             for m in self._prefix_alt.finditer(stripped):
-                prefix = m.group(0)
-                rest = stripped[m.start():].strip()
-                for rule in self._prefix_index.get(prefix, []):
-                    full = rule.compiled.fullmatch(rest)
-                    if full:
-                        continue  # fully matched; scan path handles it
-                    # shape check on what is visible: charset must be plausible
-                    visible = rest[len(prefix):].rstrip(".…")
-                    ok_chars = all(ch.isalnum() or ch in "-_+/=$." for ch in visible)
-                    if not ok_chars and visible:
-                        continue
-                    # length plausibility: visible portion cannot exceed max
-                    if rule.max_length and len(rest) > rule.max_length:
-                        continue
-                    evidence = [
-                        Evidence("prefix", 15, f"{prefix} (truncated attribution)"),
-                        Evidence("visible-shape", 0, f"{len(visible)} chars visible, charset plausible"),
-                    ]
-                    context_hits = find_context(stripped, rule.context)
-                    if context_hits:
-                        evidence.append(Evidence("context", WEIGHTS["context_boost"], ", ".join(context_hits[:3])))
-                    tier = "likely" if (context_hits and len(prefix) >= 10) else "possible"
-                    findings.append(Finding(
-                        token=rest, rule=rule, provider=rule.provider, title=rule.title,
-                        confidence=tier, score=Score(tier, 0, evidence),
-                        evidence=evidence, line_number=1, column=m.start() + 1,
-                        context_hits=context_hits, truncated=True,
-                    ))
+                positions.setdefault(m.start(), set()).add(m.group(0))
+        seen_span: set[tuple[int, str]] = set()
+        for pos, prefixes_here in sorted(positions.items()):
+            # also add shorter indexed prefixes that match at this position
+            # (the alternation only reports the longest one)
+            for plen in range(1, 41):
+                piece = stripped[pos:pos + plen]
+                if piece in self._prefix_index:
+                    prefixes_here.add(piece)
+            rest = stripped[pos:].strip()
+            ranked = sorted((r for pfx in prefixes_here for r in self._prefix_index[pfx]),
+                            key=lambda r: self._rank[r.id])
+            for rule in ranked:
+                best_prefix = max((p for p in rule.prefixes if rest.startswith(p) or stripped[pos:pos + len(p)] == p),
+                                  key=len, default=None)
+                if best_prefix is None:
+                    continue
+                prefix = best_prefix
+                span_key = (pos, rule.id)
+                if span_key in seen_span:
+                    continue
+                # catalog rules need a distinctive prefix to claim truncated
+                # attribution; short catalog prefixes ("key", "token") are
+                # noise magnets on ordinary text
+                if rule.catalog and len(prefix) < 8:
+                    continue
+                seen_span.add(span_key)
+                rest_after = stripped[pos + len(prefix):].strip()
+                if rule.compiled.fullmatch(rest_after):
+                    continue  # fully matched; scan path handles it
+                # shape check on what is visible: charset must be plausible
+                visible = rest_after.rstrip(".…")
+                ok_chars = all(ch.isalnum() or ch in "-_+/=$." for ch in visible)
+                if not ok_chars and visible:
+                    continue
+                # length plausibility: visible portion cannot exceed max
+                if rule.max_length and len(rest_after) > rule.max_length:
+                    continue
+                evidence = [
+                    Evidence("prefix", 15, f"{prefix} (truncated attribution)"),
+                    Evidence("visible-shape", 0, f"{len(visible)} chars visible, charset plausible"),
+                ]
+                context_hits = find_context(stripped, rule.context)
+                if context_hits:
+                    evidence.append(Evidence("context", WEIGHTS["context_boost"], ", ".join(context_hits[:3])))
+                tier = "likely" if (context_hits and len(prefix) >= 10) else "possible"
+                findings.append(Finding(
+                    token=rest_after, rule=rule, provider=rule.provider, title=rule.title,
+                    confidence=tier, score=Score(tier, 0, evidence),
+                    evidence=evidence, line_number=1, column=pos + 1,
+                    context_hits=context_hits, truncated=True,
+                ))
         # partial-structure specials: JWT and Discord tokens are attributable
         # from their decodable first segment alone.
         if stripped.startswith("eyJ"):

@@ -146,9 +146,26 @@ Output is color-coded by confidence tier (bold red `certain`, yellow `likely`,
 cyan `possible`, dim `unknown`, magenta `placeholder`); automatic on TTYs,
 clean for pipes — `--no-color`, `NO_COLOR`, `FORCE_COLOR` supported.
 
-## Coverage — 53 rules
+## Coverage — 1,545 rules across 1,501 providers
 
-Full table: [`docs/COVERAGE.md`](docs/COVERAGE.md). Highlights:
+Two tiers, honestly labeled:
+
+- **53 hand-verified rules** — distinctive prefixes, checksums, capability maps,
+  verify specs, curated fixtures. These can reach `certain`.
+- **1,492 catalog rules** — machine-generated, context-bound: a token under a
+  variable that names its provider (`MAILGUN_API_KEY=...`, `TRAVIS_CI=...`)
+  attributes to that provider at `likely`, with provider-name specificity
+  (exact name match outranks substring hints). Catalog rules never exceed
+  `likely` — the tier cap is the honesty guarantee.
+
+Provider names come from factual catalogs (trufflehog's detector list,
+secrets-patterns-db pattern names, plus a curated regional block covering
+East/Southeast/South Asian, LATAM and European providers). No third-party
+regexes are shipped: shapes are generated from keyprint's own templates and
+validated at build time (compile, ReDoS-gate, fixture checks — a rule that
+cannot prove itself is dropped, and the build prints the count).
+
+Hand-verified highlights (full table: [`docs/COVERAGE.md`](docs/COVERAGE.md)):
 
 | Provider | Credential | Checksum | Verifiable |
 |---|---|---|---|
@@ -159,7 +176,10 @@ Full table: [`docs/COVERAGE.md`](docs/COVERAGE.md). Highlights:
 | Slack / Discord / Telegram | bot & user tokens | Discord snowflake | ✅ Slack |
 | GitLab / npm / PyPI / Sentry / Notion / Linear / … | tokens | — | — |
 
-*The rule corpus is data. New providers are one JSON block plus fixtures — PRs welcome.*
+*The hand-verified corpus is data — new providers are one JSON block plus
+fixtures (see CONTRIBUTING.md). The catalog regenerates via
+`tools/build_catalog.py` and is gated by `tests/test_catalog.py`, including a
+hard regression test on the 1,500-provider bar.*
 
 ## The trust premise
 
@@ -178,8 +198,8 @@ don't own; bulk credential checking; key cracking; training-data extraction prob
 
 Every fixture is checked in CI; the benchmark harness regenerates a synthetic
 corpus (10 positives + 10 format-matched negatives per rule) and reports
-precision/recall. Current: **151/151 fixtures, recall 1.00, specificity 1.00**
-(seed 1337). Run it yourself: `keyprint selftest && python bench/run.py`.
+precision/recall. Current: **3135/3135 fixtures across 1,545 rules, recall 1.00, specificity 1.00**
+(seed 1337). Run it yourself: `keyprint selftest && python bench/run.py` (1.2 s).
 
 ### The fingerprint corpus program
 

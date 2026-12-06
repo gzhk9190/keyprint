@@ -4,6 +4,33 @@ All notable changes to keyprint are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning follows [SemVer](https://semver.org/).
 
+## [0.3.0] — scale: 1,500+ providers
+
+### Added
+- **Provider catalog layer** — 1,492 machine-generated, context-bound rules on
+  top of the 53 hand-verified rules: 1,545 rules covering 1,501 distinct providers
+- Provider-name evidence signal with specificity: an exact provider-name match
+  (`TRAVIS_CI` → travis-ci) outranks substring hints (`TRAVIS_CI` → travis)
+- Catalog built from factual provider-name catalogs (trufflehog detector list,
+  secrets-patterns-db names, curated regional block) — **no third-party regexes
+  shipped** (upstream patterns are CC-BY-SA/AGPL; names are facts; shapes are
+  keyprint's own templates), keeping the Apache-2.0 package clean
+- Engine fast-paths so scale does not cost performance: prefix-index probing at
+  all positions (a longer catalog prefix can no longer shadow the hand rule
+  owning a format), token-based context-name lookup (a 7,000-alternative regex
+  proved 400x slower than dict lookups), hand-rule-first span claiming
+- Scan performance at catalog scale: 1,000 lines × 1,545 rules in ~0.1 s
+- `tests/test_catalog.py` — scale regression gates (1,500-provider bar),
+  attribution correctness, cross-provider binding, prose-word immunity,
+  performance ceiling
+- Selftest now covers the full catalog: 3,135 fixture checks in ~1 s
+
+### Fixed
+- Required context now binds to the same line as the token (a neighboring
+  line's variable could bless the wrong token)
+- Generic catalog shape requires mixed charset (digits + lowercase) — prose
+  identifiers and ALL-CAPS variable names no longer self-match
+
 ## [0.2.0] — deep analysis
 
 ### Added

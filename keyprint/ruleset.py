@@ -37,6 +37,9 @@ class Rule:
     financial_exposure: str | None = None
     severity_hint: str | None = None
     distinctive: bool = False
+    catalog: bool = False               # machine-generated catalog rule
+    name_hints: tuple[str, ...] = ()    # provider-name tokens (e.g. "mailgun")
+    token_predicates: tuple[str, ...] = ()  # extra re.search checks on the token
     fixtures: dict = field(default_factory=dict)
     compiled: re.Pattern | None = None
 
@@ -110,6 +113,9 @@ def _validate(raw: dict, source: str) -> Rule:
         financial_exposure=raw.get("financial_exposure"),
         severity_hint=raw.get("severity_hint"),
         distinctive=bool(raw.get("distinctive", False)),
+        catalog=bool(raw.get("catalog", False)),
+        name_hints=tuple(raw.get("name_hints") or ()),
+        token_predicates=tuple(raw.get("token_predicates") or ()),
         fixtures=raw.get("fixtures") or {},
     )
 
@@ -118,6 +124,12 @@ def load_rules(extra_paths: list[str] | None = None) -> list[Rule]:
     corpus = resources.files("keyprint.rules.data").joinpath("providers.json")
     data = json.loads(corpus.read_text(encoding="utf-8"))
     rules = [_validate(r, "bundled providers.json") for r in data["rules"]]
+    # machine-generated catalog layer (context-bound provider rules); built by
+    # tools/build_catalog.py, validated at build time
+    cat = resources.files("keyprint.rules.data").joinpath("catalog_rules.json")
+    if cat.is_file():
+        cdata = json.loads(cat.read_text(encoding="utf-8"))
+        rules.extend(_validate(r, "bundled catalog_rules.json") for r in cdata["rules"])
     for path in extra_paths or []:
         p = Path(path)
         if p.is_dir():

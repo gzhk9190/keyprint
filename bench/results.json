@@ -1,6 +1,6 @@
 {
   "seed": 1337,
-  "rules": 53,
+  "rules": 1545,
   "positives_per_rule": 10,
   "negatives_per_rule": 10,
   "recall_mean": 1.0,
@@ -323,6 +323,8958 @@
     {
       "rule": "mongodb-connection-uri",
       "provider": "database",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-abbysale",
+      "provider": "abbysale",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-abstract",
+      "provider": "abstract",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-abuseipdb",
+      "provider": "abuseipdb",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-abyssale",
+      "provider": "abyssale",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-account-sid",
+      "provider": "account sid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-accuweather",
+      "provider": "accuweather",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-adafruitio",
+      "provider": "adafruitio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-adobeio",
+      "provider": "adobeio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-adyen",
+      "provider": "adyen",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-adzerk",
+      "provider": "adzerk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-adzuna",
+      "provider": "adzuna",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aeroworkflow",
+      "provider": "aeroworkflow",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-agora",
+      "provider": "agora",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aha",
+      "provider": "aha",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-airbrake",
+      "provider": "airbrake",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-airbrakeprojectkey",
+      "provider": "airbrakeprojectkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-airbrakeuserkey",
+      "provider": "airbrakeuserkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-airship",
+      "provider": "airship",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-airtable",
+      "provider": "airtable",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-airtableoauth",
+      "provider": "airtableoauth",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-airvisual",
+      "provider": "airvisual",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aiven",
+      "provider": "aiven",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-alchemy",
+      "provider": "alchemy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-alconost",
+      "provider": "alconost",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-alegra",
+      "provider": "alegra",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aletheiaapi",
+      "provider": "aletheiaapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-algolia",
+      "provider": "algolia",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-algolia-admin",
+      "provider": "algolia admin",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-algolia-admin-mcm",
+      "provider": "algolia admin mcm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-algolia-mcm",
+      "provider": "algolia mcm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-algolia-search",
+      "provider": "algolia search",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-algoliaadminkey",
+      "provider": "algoliaadminkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-alias-pass",
+      "provider": "alias pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-alibaba",
+      "provider": "alibaba",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-alicloud",
+      "provider": "alicloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-alienvault",
+      "provider": "alienvault",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-alipay",
+      "provider": "alipay",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-allsports",
+      "provider": "allsports",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-amadeus",
+      "provider": "amadeus",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-amazon",
+      "provider": "amazon",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-amazon-bucket-name",
+      "provider": "amazon bucket name",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-amazon-sns-topic",
+      "provider": "amazon sns topic",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ambee",
+      "provider": "ambee",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-amplitude",
+      "provider": "amplitude",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-amplitudeapikey",
+      "provider": "amplitudeapikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-anaconda",
+      "provider": "anaconda",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-android-docs-deploy",
+      "provider": "android docs deploy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-anthropic",
+      "provider": "anthropic",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-anypoint",
+      "provider": "anypoint",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-anypointoauth2",
+      "provider": "anypointoauth2",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aos",
+      "provider": "aos",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aos-sec",
+      "provider": "aos sec",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apacta",
+      "provider": "apacta",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-api2cart",
+      "provider": "api2cart",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apiary",
+      "provider": "apiary",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apideck",
+      "provider": "apideck",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apiflash",
+      "provider": "apiflash",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apifonica",
+      "provider": "apifonica",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apify",
+      "provider": "apify",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apigw",
+      "provider": "apigw",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apikey-patterns",
+      "provider": "apikey patterns",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apilayer",
+      "provider": "apilayer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apimatic",
+      "provider": "apimatic",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apimetrics",
+      "provider": "apimetrics",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apiscience",
+      "provider": "apiscience",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apitemplate",
+      "provider": "apitemplate",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apollo",
+      "provider": "apollo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-appcenter",
+      "provider": "appcenter",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-appclientsecret",
+      "provider": "appclientsecret",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-appcues",
+      "provider": "appcues",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-appfollow",
+      "provider": "appfollow",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-applitools",
+      "provider": "applitools",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-appointedd",
+      "provider": "appointedd",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-appsynergy",
+      "provider": "appsynergy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-apptivo",
+      "provider": "apptivo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-appveyor",
+      "provider": "appveyor",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-argos",
+      "provider": "argos",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-artifactory",
+      "provider": "artifactory",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-artifactoryreferencetoken",
+      "provider": "artifactoryreferencetoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-artifacts",
+      "provider": "artifacts",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-artifacts-aws",
+      "provider": "artifacts aws",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-artifacts-bucket",
+      "provider": "artifacts bucket",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-artsy",
+      "provider": "artsy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-asana",
+      "provider": "asana",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-asanaoauth",
+      "provider": "asanaoauth",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-asanapersonalaccesstoken",
+      "provider": "asanapersonalaccesstoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-assemblyai",
+      "provider": "assemblyai",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-assistant-iam-apikey",
+      "provider": "assistant iam apikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-atera",
+      "provider": "atera",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-atlassian",
+      "provider": "atlassian",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-atlassiandatacenter",
+      "provider": "atlassiandatacenter",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-audd",
+      "provider": "audd",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-auth0",
+      "provider": "auth0",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-auth0-clientsecret",
+      "provider": "auth0 clientsecret",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-auth0management",
+      "provider": "auth0management",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-auth0managementapitoken",
+      "provider": "auth0managementapitoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-auth0oauth",
+      "provider": "auth0oauth",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-author-npm",
+      "provider": "author npm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-autodesk",
+      "provider": "autodesk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-autoklose",
+      "provider": "autoklose",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-autopilot",
+      "provider": "autopilot",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-avaza",
+      "provider": "avaza",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-avazapersonalaccesstoken",
+      "provider": "avazapersonalaccesstoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aviationstack",
+      "provider": "aviationstack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-avito",
+      "provider": "avito",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws",
+      "provider": "aws",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws-appsync-graphql",
+      "provider": "aws appsync graphql",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws-config-accesskeyid",
+      "provider": "aws config accesskeyid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws-config-secretaccesskey",
+      "provider": "aws config secretaccesskey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws-cred-file-info",
+      "provider": "aws cred file info",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws-ec2-external",
+      "provider": "aws ec2 external",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws-elasticcache",
+      "provider": "aws elasticcache",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws-elb",
+      "provider": "aws elb",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws-gateway",
+      "provider": "aws gateway",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws-mws",
+      "provider": "aws mws",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws-patterns",
+      "provider": "aws patterns",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws-rds",
+      "provider": "aws rds",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws-s3-bucket",
+      "provider": "aws s3 bucket",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws-ses",
+      "provider": "aws ses",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aws-value",
+      "provider": "aws value",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-awsaccesskeyid",
+      "provider": "awsaccesskeyid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-awscn",
+      "provider": "awscn",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-awssecretkey",
+      "provider": "awssecretkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-axonaut",
+      "provider": "axonaut",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-aylien",
+      "provider": "aylien",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ayrshare",
+      "provider": "ayrshare",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-azureapimanagement",
+      "provider": "azureapimanagement",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-azureapimanagementsubscriptionkey",
+      "provider": "azureapimanagementsubscriptionkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-azureappconfigconnectionstring",
+      "provider": "azureappconfigconnectionstring",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-azurecontainerregistry",
+      "provider": "azurecontainerregistry",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-azuredevops",
+      "provider": "azuredevops",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-azuredirectmanagementkey",
+      "provider": "azuredirectmanagementkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-azuresastoken",
+      "provider": "azuresastoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-azuresearchadminkey",
+      "provider": "azuresearchadminkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-azuresearchquerykey",
+      "provider": "azuresearchquerykey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-b2",
+      "provider": "b2",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-b2-bucket",
+      "provider": "b2 bucket",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-backlog",
+      "provider": "backlog",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-baidu",
+      "provider": "baidu",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bannerbear",
+      "provider": "bannerbear",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-baremetrics",
+      "provider": "baremetrics",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-base",
+      "provider": "base",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-baseapiio",
+      "provider": "baseapiio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-baseten",
+      "provider": "baseten",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-beamer",
+      "provider": "beamer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-beebole",
+      "provider": "beebole",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-belvo",
+      "provider": "belvo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-besttime",
+      "provider": "besttime",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-betterstack",
+      "provider": "betterstack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bilibili",
+      "provider": "bilibili",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-billdesk",
+      "provider": "billdesk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-billomat",
+      "provider": "billomat",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bintray",
+      "provider": "bintray",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bintray-apikey",
+      "provider": "bintray apikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bintraykey",
+      "provider": "bintraykey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bitbar",
+      "provider": "bitbar",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bitbucketapppassword",
+      "provider": "bitbucketapppassword",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bitcoinaverage",
+      "provider": "bitcoinaverage",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bitfinex",
+      "provider": "bitfinex",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bitly",
+      "provider": "bitly",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bitlyaccesstoken",
+      "provider": "bitlyaccesstoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bitmex",
+      "provider": "bitmex",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bitrise",
+      "provider": "bitrise",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-blablabus",
+      "provider": "blablabus",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-blazemeter",
+      "provider": "blazemeter",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-blitapp",
+      "provider": "blitapp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-blogger",
+      "provider": "blogger",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bluemix",
+      "provider": "bluemix",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bluemix-pass",
+      "provider": "bluemix pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bluemix-pass-prod",
+      "provider": "bluemix pass prod",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bluemix-pwd",
+      "provider": "bluemix pwd",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bluemix-username",
+      "provider": "bluemix username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bol-com",
+      "provider": "bol com",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bombbomb",
+      "provider": "bombbomb",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-boostnote",
+      "provider": "boostnote",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-borgbase",
+      "provider": "borgbase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-box",
+      "provider": "box",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-boxoauth",
+      "provider": "boxoauth",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-brackets-repo",
+      "provider": "brackets repo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-braintree",
+      "provider": "braintree",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-braintreepayments",
+      "provider": "braintreepayments",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-braintrust",
+      "provider": "braintrust",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-brandfetch",
+      "provider": "brandfetch",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-brevo",
+      "provider": "brevo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-browser-stack",
+      "provider": "browser stack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-browserstack",
+      "provider": "browserstack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-browshot",
+      "provider": "browshot",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bscscan",
+      "provider": "bscscan",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bucket-perm",
+      "provider": "bucket perm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bucketeer-aws",
+      "provider": "bucketeer aws",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-buddy",
+      "provider": "buddy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-buddyns",
+      "provider": "buddyns",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-budibase",
+      "provider": "budibase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bugherd",
+      "provider": "bugherd",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bugsnag",
+      "provider": "bugsnag",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-buildkite",
+      "provider": "buildkite",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-built-branch-deploy",
+      "provider": "built branch deploy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bulbul",
+      "provider": "bulbul",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bulksms",
+      "provider": "bulksms",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bundlesize-github",
+      "provider": "bundlesize github",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bunq",
+      "provider": "bunq",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-buttercms",
+      "provider": "buttercms",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bx-username",
+      "provider": "bx username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-bytedance",
+      "provider": "bytedance",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cache-s3",
+      "provider": "cache s3",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-caflou",
+      "provider": "caflou",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-calendarific",
+      "provider": "calendarific",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-calendly",
+      "provider": "calendly",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-calendlyapikey",
+      "provider": "calendlyapikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-calorieninja",
+      "provider": "calorieninja",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-campayn",
+      "provider": "campayn",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cannyio",
+      "provider": "cannyio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-capsulecrm",
+      "provider": "capsulecrm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-captaindata",
+      "provider": "captaindata",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-carboninterface",
+      "provider": "carboninterface",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cargo",
+      "provider": "cargo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cashboard",
+      "provider": "cashboard",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cashfree",
+      "provider": "cashfree",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-caspio",
+      "provider": "caspio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cattle",
+      "provider": "cattle",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cattle-agent-instance",
+      "provider": "cattle agent instance",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ccavenue",
+      "provider": "ccavenue",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-censys",
+      "provider": "censys",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-centralstationcrm",
+      "provider": "centralstationcrm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cexio",
+      "provider": "cexio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-chartmogul",
+      "provider": "chartmogul",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-chatbot",
+      "provider": "chatbot",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-chatfule",
+      "provider": "chatfule",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-checio",
+      "provider": "checio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-checklyhq",
+      "provider": "checklyhq",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-checkout",
+      "provider": "checkout",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-checkvist",
+      "provider": "checkvist",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cheverny",
+      "provider": "cheverny",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-chromatic",
+      "provider": "chromatic",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-chrome",
+      "provider": "chrome",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ci-registry-user",
+      "provider": "ci registry user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ci-server-name",
+      "provider": "ci server name",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ci-user",
+      "provider": "ci user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cicero",
+      "provider": "cicero",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-circleci",
+      "provider": "circleci",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-claimr",
+      "provider": "claimr",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-claimr-database",
+      "provider": "claimr database",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-claimr-db",
+      "provider": "claimr db",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-claimr-superuser",
+      "provider": "claimr superuser",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-clarifai",
+      "provider": "clarifai",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-clearbit",
+      "provider": "clearbit",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cli-e2e-cma",
+      "provider": "cli e2e cma",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-clickhelp",
+      "provider": "clickhelp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-clicksendsms",
+      "provider": "clicksendsms",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-clickuppersonaltoken",
+      "provider": "clickuppersonaltoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cliengo",
+      "provider": "cliengo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-clientary",
+      "provider": "clientary",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-clinchpad",
+      "provider": "clinchpad",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-clockify",
+      "provider": "clockify",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-clockworksms",
+      "provider": "clockworksms",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-closecrm",
+      "provider": "closecrm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloud",
+      "provider": "cloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudant-archived-database",
+      "provider": "cloudant archived database",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudant-audited-database",
+      "provider": "cloudant audited database",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudant-database",
+      "provider": "cloudant database",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudant-instance",
+      "provider": "cloudant instance",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudant-order-database",
+      "provider": "cloudant order database",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudant-parsed-database",
+      "provider": "cloudant parsed database",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudant-processed-database",
+      "provider": "cloudant processed database",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudant-service-database",
+      "provider": "cloudant service database",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudconvert",
+      "provider": "cloudconvert",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudelements",
+      "provider": "cloudelements",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudflare",
+      "provider": "cloudflare",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudflareapitoken",
+      "provider": "cloudflareapitoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudflarecakey",
+      "provider": "cloudflarecakey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudflareglobal",
+      "provider": "cloudflareglobal",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudimage",
+      "provider": "cloudimage",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudinary",
+      "provider": "cloudinary",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudmersive",
+      "provider": "cloudmersive",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudplan",
+      "provider": "cloudplan",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloudsmith",
+      "provider": "cloudsmith",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloverly",
+      "provider": "cloverly",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cloze",
+      "provider": "cloze",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-clustdoc",
+      "provider": "clustdoc",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cn",
+      "provider": "cn",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cocoapods-trunk",
+      "provider": "cocoapods trunk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-coda",
+      "provider": "coda",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-codacy",
+      "provider": "codacy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-codacy-project",
+      "provider": "codacy project",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-codeclimate",
+      "provider": "codeclimate",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-codeclimate-repo",
+      "provider": "codeclimate repo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-codecov",
+      "provider": "codecov",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-codemagic",
+      "provider": "codemagic",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-codequiry",
+      "provider": "codequiry",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-coding",
+      "provider": "coding",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-coinapi",
+      "provider": "coinapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-coinbase",
+      "provider": "coinbase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-coinlayer",
+      "provider": "coinlayer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-coinlib",
+      "provider": "coinlib",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-collect2",
+      "provider": "collect2",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-column",
+      "provider": "column",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-commercejs",
+      "provider": "commercejs",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-commodities",
+      "provider": "commodities",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-companyhub",
+      "provider": "companyhub",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-composio",
+      "provider": "composio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-conekta-apikey",
+      "provider": "conekta apikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-confluent",
+      "provider": "confluent",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-consumer",
+      "provider": "consumer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-consumerkey",
+      "provider": "consumerkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-contentful",
+      "provider": "contentful",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-contentful-cma-test",
+      "provider": "contentful cma test",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-contentful-integration-management",
+      "provider": "contentful integration management",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-contentful-php-management-test",
+      "provider": "contentful php management test",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-contentful-test-org-cma",
+      "provider": "contentful test org cma",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-conversation-username",
+      "provider": "conversation username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-conversiontools",
+      "provider": "conversiontools",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-convertapi",
+      "provider": "convertapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-convertkit",
+      "provider": "convertkit",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-convier",
+      "provider": "convier",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cookpad",
+      "provider": "cookpad",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-copper",
+      "provider": "copper",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-core-java",
+      "provider": "core java",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cos",
+      "provider": "cos",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-couchbase",
+      "provider": "couchbase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-countrylayer",
+      "provider": "countrylayer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-courier",
+      "provider": "courier",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-coveralls",
+      "provider": "coveralls",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-coveralls-repo",
+      "provider": "coveralls repo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-coverity-scan",
+      "provider": "coverity scan",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-craftmypdf",
+      "provider": "craftmypdf",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-crowdin",
+      "provider": "crowdin",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cryptocompare",
+      "provider": "cryptocompare",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-currencycloud",
+      "provider": "currencycloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-currencyfreaks",
+      "provider": "currencyfreaks",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-currencylayer",
+      "provider": "currencylayer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-currencyscoop",
+      "provider": "currencyscoop",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-currentsapi",
+      "provider": "currentsapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-customerguru",
+      "provider": "customerguru",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-customerio",
+      "provider": "customerio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cybozu",
+      "provider": "cybozu",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cypress",
+      "provider": "cypress",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-cypress-record",
+      "provider": "cypress record",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-d7network",
+      "provider": "d7network",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dailyco",
+      "provider": "dailyco",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dandelion",
+      "provider": "dandelion",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-danger-github",
+      "provider": "danger github",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dareboost",
+      "provider": "dareboost",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-database-host",
+      "provider": "database host",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-database-name",
+      "provider": "database name",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-database-port",
+      "provider": "database port",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-database-user",
+      "provider": "database user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-database-username",
+      "provider": "database username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-databox",
+      "provider": "databox",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-databricks",
+      "provider": "databricks",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-databrickstoken",
+      "provider": "databrickstoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-datadog",
+      "provider": "datadog",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-datadogtoken",
+      "provider": "datadogtoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-datafire",
+      "provider": "datafire",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-datagov",
+      "provider": "datagov",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-db-connection",
+      "provider": "db connection",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-db-database",
+      "provider": "db database",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-db-host",
+      "provider": "db host",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-db-pw",
+      "provider": "db pw",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-db-user",
+      "provider": "db user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-db-username",
+      "provider": "db username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ddgc-github",
+      "provider": "ddgc github",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-debounce",
+      "provider": "debounce",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-deepai",
+      "provider": "deepai",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-deepgram",
+      "provider": "deepgram",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-deepseek",
+      "provider": "deepseek",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-delighted",
+      "provider": "delighted",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-demio",
+      "provider": "demio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-deno",
+      "provider": "deno",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-deploy",
+      "provider": "deploy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-deploy-secure",
+      "provider": "deploy secure",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-deploy-user",
+      "provider": "deploy user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-deputy",
+      "provider": "deputy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-detectify",
+      "provider": "detectify",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-detectlanguage",
+      "provider": "detectlanguage",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dfuse",
+      "provider": "dfuse",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dgpg-passphrase",
+      "provider": "dgpg passphrase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-diffbot",
+      "provider": "diffbot",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-diggernaut",
+      "provider": "diggernaut",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-digitalocean",
+      "provider": "digitalocean",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-digitalocean-ssh",
+      "provider": "digitalocean ssh",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-digitalocean-ssh-body",
+      "provider": "digitalocean ssh body",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-digitaloceantoken",
+      "provider": "digitaloceantoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-digitaloceanv2",
+      "provider": "digitaloceanv2",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dingtalk",
+      "provider": "dingtalk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-discord",
+      "provider": "discord",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-discordbottoken",
+      "provider": "discordbottoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-discordwebhook",
+      "provider": "discordwebhook",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-disqus",
+      "provider": "disqus",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ditto",
+      "provider": "ditto",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dlocal",
+      "provider": "dlocal",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dnscheck",
+      "provider": "dnscheck",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-docker",
+      "provider": "docker",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-docker-pass",
+      "provider": "docker pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-docker-passwd",
+      "provider": "docker passwd",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-docker-registry",
+      "provider": "docker registry",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dockerhub",
+      "provider": "dockerhub",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-docparser",
+      "provider": "docparser",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-documo",
+      "provider": "documo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-docusign",
+      "provider": "docusign",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-doordash",
+      "provider": "doordash",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-doppler",
+      "provider": "doppler",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dotdigital",
+      "provider": "dotdigital",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dotmailer",
+      "provider": "dotmailer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-douyin",
+      "provider": "douyin",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dovico",
+      "provider": "dovico",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dronahq",
+      "provider": "dronahq",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-drone-ci",
+      "provider": "drone ci",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-droneci",
+      "provider": "droneci",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dropbox",
+      "provider": "dropbox",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dsonar-login",
+      "provider": "dsonar login",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dsonar-projectkey",
+      "provider": "dsonar projectkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-duffeltoken",
+      "provider": "duffeltoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-duo",
+      "provider": "duo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-duply",
+      "provider": "duply",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dwolla",
+      "provider": "dwolla",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dynalist",
+      "provider": "dynalist",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dynatrace",
+      "provider": "dynatrace",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-dyspatch",
+      "provider": "dyspatch",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-eagleeyenetworks",
+      "provider": "eagleeyenetworks",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-easyinsight",
+      "provider": "easyinsight",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ebanx",
+      "provider": "ebanx",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ec",
+      "provider": "ec",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ecostruxureit",
+      "provider": "ecostruxureit",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-edamam",
+      "provider": "edamam",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-edenai",
+      "provider": "edenai",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-eightxeight",
+      "provider": "eightxeight",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-elastic-cloud",
+      "provider": "elastic cloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-elasticemail",
+      "provider": "elasticemail",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-elevenlabs",
+      "provider": "elevenlabs",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-enablex",
+      "provider": "enablex",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-endorlabs",
+      "provider": "endorlabs",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-enigma",
+      "provider": "enigma",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-env",
+      "provider": "env",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-env-github",
+      "provider": "env github",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-env-heroku",
+      "provider": "env heroku",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-envoy",
+      "provider": "envoy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-eraser",
+      "provider": "eraser",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-etherscan",
+      "provider": "etherscan",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ethplorer",
+      "provider": "ethplorer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-etsyapikey",
+      "provider": "etsyapikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-eureka-awssecretkey",
+      "provider": "eureka awssecretkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-eventbrite",
+      "provider": "eventbrite",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-everhour",
+      "provider": "everhour",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-exchangerateapi",
+      "provider": "exchangerateapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-exchangeratesapi",
+      "provider": "exchangeratesapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-exportsdk",
+      "provider": "exportsdk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-extractorapi",
+      "provider": "extractorapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-facebook",
+      "provider": "facebook",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-facebookoauth",
+      "provider": "facebookoauth",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-faceplusplus",
+      "provider": "faceplusplus",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fakejson",
+      "provider": "fakejson",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fastforex",
+      "provider": "fastforex",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fastlypersonaltoken",
+      "provider": "fastlypersonaltoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fcm-server",
+      "provider": "fcm server",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-feedier",
+      "provider": "feedier",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-feishu",
+      "provider": "feishu",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fetchrss",
+      "provider": "fetchrss",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fibery",
+      "provider": "fibery",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-figma",
+      "provider": "figma",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-figmapersonalaccesstoken",
+      "provider": "figmapersonalaccesstoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fileio",
+      "provider": "fileio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-finage",
+      "provider": "finage",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-financialmodelingprep",
+      "provider": "financialmodelingprep",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-findl",
+      "provider": "findl",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-finnhub",
+      "provider": "finnhub",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-firebase",
+      "provider": "firebase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-firebase-database-detect",
+      "provider": "firebase database detect",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-firebase-json",
+      "provider": "firebase json",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-firebase-project-develop",
+      "provider": "firebase project develop",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-firefox",
+      "provider": "firefox",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fireworks",
+      "provider": "fireworks",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fixerio",
+      "provider": "fixerio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-flask",
+      "provider": "flask",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-flatio",
+      "provider": "flatio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fleetbase",
+      "provider": "fleetbase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-flexport",
+      "provider": "flexport",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-flickr",
+      "provider": "flickr",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-flightapi",
+      "provider": "flightapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-flightlabs",
+      "provider": "flightlabs",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-flightstats",
+      "provider": "flightstats",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-flipkart",
+      "provider": "flipkart",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-float",
+      "provider": "float",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-flowflu",
+      "provider": "flowflu",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-flutterwave",
+      "provider": "flutterwave",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fly-io",
+      "provider": "fly io",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-flyio",
+      "provider": "flyio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fmfw",
+      "provider": "fmfw",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-formbucket",
+      "provider": "formbucket",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-formcraft",
+      "provider": "formcraft",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-formio",
+      "provider": "formio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-formsite",
+      "provider": "formsite",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fossa",
+      "provider": "fossa",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-foursquare",
+      "provider": "foursquare",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-frameio",
+      "provider": "frameio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-freee",
+      "provider": "freee",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-freshbooks",
+      "provider": "freshbooks",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-freshdesk",
+      "provider": "freshdesk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-freshworks",
+      "provider": "freshworks",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-front",
+      "provider": "front",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ftp",
+      "provider": "ftp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ftp-host",
+      "provider": "ftp host",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ftp-login",
+      "provider": "ftp login",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ftp-pw",
+      "provider": "ftp pw",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ftp-user",
+      "provider": "ftp user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ftp-username",
+      "provider": "ftp username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fulcrum",
+      "provider": "fulcrum",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fullstory",
+      "provider": "fullstory",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fusebill",
+      "provider": "fusebill",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-fxmarket",
+      "provider": "fxmarket",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gandi",
+      "provider": "gandi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gcloud-bucket",
+      "provider": "gcloud bucket",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gcloud-project",
+      "provider": "gcloud project",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gcloud-service",
+      "provider": "gcloud service",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gcore",
+      "provider": "gcore",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gcp",
+      "provider": "gcp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gcpapplicationdefaultcredentials",
+      "provider": "gcpapplicationdefaultcredentials",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gcs-bucket",
+      "provider": "gcs bucket",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-geckoboard",
+      "provider": "geckoboard",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gemini",
+      "provider": "gemini",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gengo",
+      "provider": "gengo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-geoapify",
+      "provider": "geoapify",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-geocode",
+      "provider": "geocode",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-geocodify",
+      "provider": "geocodify",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-geocodio",
+      "provider": "geocodio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-geoipifi",
+      "provider": "geoipifi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-getgeoapi",
+      "provider": "getgeoapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-getgist",
+      "provider": "getgist",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-getresponse",
+      "provider": "getresponse",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-getsandbox",
+      "provider": "getsandbox",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gh",
+      "provider": "gh",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gh-next",
+      "provider": "gh next",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gh-next-unstable",
+      "provider": "gh next unstable",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gh-repo",
+      "provider": "gh repo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gh-unstable",
+      "provider": "gh unstable",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ghb",
+      "provider": "ghb",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ghost",
+      "provider": "ghost",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-git",
+      "provider": "git",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-git-author-name",
+      "provider": "git author name",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-git-committer-name",
+      "provider": "git committer name",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-git-name",
+      "provider": "git name",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gitbook",
+      "provider": "gitbook",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-github",
+      "provider": "github",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-github-deploy-hb-doc-pass",
+      "provider": "github deploy hb doc pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-github-deployment",
+      "provider": "github deployment",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-github-hunter",
+      "provider": "github hunter",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-github-hunter-username",
+      "provider": "github hunter username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-github-old",
+      "provider": "github old",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-github-pwd",
+      "provider": "github pwd",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-github-release",
+      "provider": "github release",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-github-repo",
+      "provider": "github repo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-githubapp",
+      "provider": "githubapp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gitlab",
+      "provider": "gitlab",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gitlaboauth2",
+      "provider": "gitlaboauth2",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gitlabv2",
+      "provider": "gitlabv2",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gitter",
+      "provider": "gitter",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-glassnode",
+      "provider": "glassnode",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gmo-pg",
+      "provider": "gmo pg",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gocanvas",
+      "provider": "gocanvas",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gocardless",
+      "provider": "gocardless",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-godaddy",
+      "provider": "godaddy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gojek",
+      "provider": "gojek",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-goodday",
+      "provider": "goodday",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-google",
+      "provider": "google",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-google-account-type",
+      "provider": "google account type",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-google-gcp-service-account",
+      "provider": "google gcp service account",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-google-maps",
+      "provider": "google maps",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-google-patterns",
+      "provider": "google patterns",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-googlegemini",
+      "provider": "googlegemini",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-googleoauth2",
+      "provider": "googleoauth2",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gpg",
+      "provider": "gpg",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gpg-keyname",
+      "provider": "gpg keyname",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gpg-name",
+      "provider": "gpg name",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gpg-ownertrust",
+      "provider": "gpg ownertrust",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gpg-passphrase",
+      "provider": "gpg passphrase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-grab",
+      "provider": "grab",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gradle-publish",
+      "provider": "gradle publish",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gradle-signing",
+      "provider": "gradle signing",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-grafana",
+      "provider": "grafana",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-grafanaserviceaccount",
+      "provider": "grafanaserviceaccount",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-graphcms",
+      "provider": "graphcms",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-graphhopper",
+      "provider": "graphhopper",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gren-github",
+      "provider": "gren github",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-grgit-user",
+      "provider": "grgit user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-groovehq",
+      "provider": "groovehq",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-groq",
+      "provider": "groq",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gtmetrix",
+      "provider": "gtmetrix",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-guardianapi",
+      "provider": "guardianapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gumroad",
+      "provider": "gumroad",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-guru",
+      "provider": "guru",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-gyazo",
+      "provider": "gyazo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hab",
+      "provider": "hab",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-happi",
+      "provider": "happi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-happyscribe",
+      "provider": "happyscribe",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-harness",
+      "provider": "harness",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-harvest",
+      "provider": "harvest",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hashicorpvault",
+      "provider": "hashicorpvault",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hashicorpvaultauth",
+      "provider": "hashicorpvaultauth",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hasura",
+      "provider": "hasura",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hatena",
+      "provider": "hatena",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hb-codesign-gpg-pass",
+      "provider": "hb codesign gpg pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hb-codesign-pass",
+      "provider": "hb codesign pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hellosign",
+      "provider": "hellosign",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-helpcrunch",
+      "provider": "helpcrunch",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-helpscout",
+      "provider": "helpscout",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hereapi",
+      "provider": "hereapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-heroku",
+      "provider": "heroku",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hetzner",
+      "provider": "hetzner",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hive",
+      "provider": "hive",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hiveage",
+      "provider": "hiveage",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hockeyapp",
+      "provider": "hockeyapp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-holidayapi",
+      "provider": "holidayapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-holistic",
+      "provider": "holistic",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-homebrew-github",
+      "provider": "homebrew github",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-honeycomb",
+      "provider": "honeycomb",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-host",
+      "provider": "host",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hostinger",
+      "provider": "hostinger",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-html2pdf",
+      "provider": "html2pdf",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-huawei-cloud",
+      "provider": "huawei cloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hubspotapikey",
+      "provider": "hubspotapikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-huggingface",
+      "provider": "huggingface",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-humanity",
+      "provider": "humanity",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-humio",
+      "provider": "humio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hunter",
+      "provider": "hunter",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hybiscus",
+      "provider": "hybiscus",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-hypertrack",
+      "provider": "hypertrack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ibmclouduserkey",
+      "provider": "ibmclouduserkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-iconfinder",
+      "provider": "iconfinder",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ideal",
+      "provider": "ideal",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-iexapis",
+      "provider": "iexapis",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-iexcloud",
+      "provider": "iexcloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ij-repo-username",
+      "provider": "ij repo username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-imagekit",
+      "provider": "imagekit",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-imagga",
+      "provider": "imagga",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-impala",
+      "provider": "impala",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-index-name",
+      "provider": "index name",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-infisical",
+      "provider": "infisical",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-infura",
+      "provider": "infura",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-insightly",
+      "provider": "insightly",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-instabot",
+      "provider": "instabot",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-instamojo",
+      "provider": "instamojo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-integration-test",
+      "provider": "integration test",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-integration-test-appid",
+      "provider": "integration test appid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-integromat",
+      "provider": "integromat",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-intercom",
+      "provider": "intercom",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-interseller",
+      "provider": "interseller",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-intra42",
+      "provider": "intra42",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-intrinio",
+      "provider": "intrinio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-invoiceocean",
+      "provider": "invoiceocean",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ios-docs-deploy",
+      "provider": "ios docs deploy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ip2location",
+      "provider": "ip2location",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ipapi",
+      "provider": "ipapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ipgeolocation",
+      "provider": "ipgeolocation",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ipify",
+      "provider": "ipify",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ipinfo",
+      "provider": "ipinfo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ipinfodb",
+      "provider": "ipinfodb",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ipquality",
+      "provider": "ipquality",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ipstack",
+      "provider": "ipstack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-itest-gh",
+      "provider": "itest gh",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-iugu",
+      "provider": "iugu",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-jd-cloud",
+      "provider": "jd cloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-jdbc",
+      "provider": "jdbc",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-jdbc-connection-string",
+      "provider": "jdbc connection string",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-jdbc-host",
+      "provider": "jdbc host",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-jiratoken",
+      "provider": "jiratoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-jotform",
+      "provider": "jotform",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-jumia",
+      "provider": "jumia",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-jumpcloud",
+      "provider": "jumpcloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-jupiterone",
+      "provider": "jupiterone",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-juro",
+      "provider": "juro",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-jwt",
+      "provider": "jwt",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kafka-instance-name",
+      "provider": "kafka instance name",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kakao",
+      "provider": "kakao",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kanban",
+      "provider": "kanban",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kanbantool",
+      "provider": "kanbantool",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-karmacrm",
+      "provider": "karmacrm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-keenio",
+      "provider": "keenio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-keystore-pass",
+      "provider": "keystore pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kickbox",
+      "provider": "kickbox",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kintone",
+      "provider": "kintone",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-klarna",
+      "provider": "klarna",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-klaviyo",
+      "provider": "klaviyo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-klipfolio",
+      "provider": "klipfolio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-knapsackpro",
+      "provider": "knapsackpro",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-komoju",
+      "provider": "komoju",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kong",
+      "provider": "kong",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kontent",
+      "provider": "kontent",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kovan",
+      "provider": "kovan",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kraken",
+      "provider": "kraken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kuaishou",
+      "provider": "kuaishou",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kubecfg-s3-path",
+      "provider": "kubecfg s3 path",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kubeconfig",
+      "provider": "kubeconfig",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kucoin",
+      "provider": "kucoin",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kxoltsn3vogdop92m",
+      "provider": "kxoltsn3vogdop92m",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-kylas",
+      "provider": "kylas",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lambdacloud",
+      "provider": "lambdacloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lambdatest",
+      "provider": "lambdatest",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-langfuse",
+      "provider": "langfuse",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-langsmith",
+      "provider": "langsmith",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-languagelayer",
+      "provider": "languagelayer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lark",
+      "provider": "lark",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-larksuite",
+      "provider": "larksuite",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lastfm",
+      "provider": "lastfm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-launchdarkly",
+      "provider": "launchdarkly",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lazada",
+      "provider": "lazada",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ldap",
+      "provider": "ldap",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-leadfeeder",
+      "provider": "leadfeeder",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-leanplum",
+      "provider": "leanplum",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lektor-deploy-username",
+      "provider": "lektor deploy username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lemlist",
+      "provider": "lemlist",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lemonsqueezy",
+      "provider": "lemonsqueezy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lendflow",
+      "provider": "lendflow",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lessannoyingcrm",
+      "provider": "lessannoyingcrm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lexigram",
+      "provider": "lexigram",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lighthouse",
+      "provider": "lighthouse",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-line",
+      "provider": "line",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-linearapi",
+      "provider": "linearapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-linemessaging",
+      "provider": "linemessaging",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-linenotify",
+      "provider": "linenotify",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-linkpreview",
+      "provider": "linkpreview",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-linux-signing",
+      "provider": "linux signing",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-liveagent",
+      "provider": "liveagent",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-livestorm",
+      "provider": "livestorm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ll-shared",
+      "provider": "ll shared",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-loadmill",
+      "provider": "loadmill",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lob",
+      "provider": "lob",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-locationiq",
+      "provider": "locationiq",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-loggly",
+      "provider": "loggly",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-loginradius",
+      "provider": "loginradius",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-logzio",
+      "provider": "logzio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lokalisetoken",
+      "provider": "lokalisetoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-looker-test-runner",
+      "provider": "looker test runner",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lottie-happo",
+      "provider": "lottie happo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lottie-s3",
+      "provider": "lottie s3",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-loyverse",
+      "provider": "loyverse",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-lunchmoney",
+      "provider": "lunchmoney",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-luno",
+      "provider": "luno",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-m-pesa",
+      "provider": "m pesa",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-m3o",
+      "provider": "m3o",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-macaddress",
+      "provider": "macaddress",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-madkudu",
+      "provider": "madkudu",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-magento-username",
+      "provider": "magento username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-magicbell",
+      "provider": "magicbell",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-magnetic",
+      "provider": "magnetic",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mail-ru",
+      "provider": "mail ru",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mailboxlayer",
+      "provider": "mailboxlayer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mailchimp",
+      "provider": "mailchimp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mailerlite",
+      "provider": "mailerlite",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mailgun",
+      "provider": "mailgun",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mailgun-apikey",
+      "provider": "mailgun apikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mailgun-priv",
+      "provider": "mailgun priv",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mailgun-pub",
+      "provider": "mailgun pub",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mailgun-pub-apikey",
+      "provider": "mailgun pub apikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mailjet",
+      "provider": "mailjet",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mailjetbasicauth",
+      "provider": "mailjetbasicauth",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mailjetsms",
+      "provider": "mailjetsms",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mailmodo",
+      "provider": "mailmodo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mailsac",
+      "provider": "mailsac",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-manage",
+      "provider": "manage",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-management",
+      "provider": "management",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-managementapiaccesstoken",
+      "provider": "managementapiaccesstoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mandrill",
+      "provider": "mandrill",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-manifest",
+      "provider": "manifest",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mapbox",
+      "provider": "mapbox",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mapbox-aws",
+      "provider": "mapbox aws",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mapboxaccesstoken",
+      "provider": "mapboxaccesstoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mapquest",
+      "provider": "mapquest",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-marketstack",
+      "provider": "marketstack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mattermostpersonaltoken",
+      "provider": "mattermostpersonaltoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mavenlink",
+      "provider": "mavenlink",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-maxmindlicense",
+      "provider": "maxmindlicense",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-meaningcloud",
+      "provider": "meaningcloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mediastack",
+      "provider": "mediastack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-meistertask",
+      "provider": "meistertask",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-meituan",
+      "provider": "meituan",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-meraki",
+      "provider": "meraki",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mercadolibre",
+      "provider": "mercadolibre",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mercadopago",
+      "provider": "mercadopago",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mercari",
+      "provider": "mercari",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mesibo",
+      "provider": "mesibo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-messagebird",
+      "provider": "messagebird",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-metaapi",
+      "provider": "metaapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-metabase",
+      "provider": "metabase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-metrilo",
+      "provider": "metrilo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mg",
+      "provider": "mg",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mg-public",
+      "provider": "mg public",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mh-apikey",
+      "provider": "mh apikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-microsoft-teams",
+      "provider": "microsoft teams",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-microsoftteamswebhook",
+      "provider": "microsoftteamswebhook",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-midise",
+      "provider": "midise",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mile-zero",
+      "provider": "mile zero",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mindmeister",
+      "provider": "mindmeister",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-minio",
+      "provider": "minio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-miro",
+      "provider": "miro",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mite",
+      "provider": "mite",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mixmax",
+      "provider": "mixmax",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mixpanel",
+      "provider": "mixpanel",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mobilepay",
+      "provider": "mobilepay",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mockaroo",
+      "provider": "mockaroo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-moderation",
+      "provider": "moderation",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mollie",
+      "provider": "mollie",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-monday",
+      "provider": "monday",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-moneyforward",
+      "provider": "moneyforward",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mongodb",
+      "provider": "mongodb",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-monkeylearn",
+      "provider": "monkeylearn",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-moonclerck",
+      "provider": "moonclerck",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-moonclerk",
+      "provider": "moonclerk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-moosend",
+      "provider": "moosend",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-moralis",
+      "provider": "moralis",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mrticktock",
+      "provider": "mrticktock",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-multi-bob-sid",
+      "provider": "multi bob sid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-multi-connect-sid",
+      "provider": "multi connect sid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-multi-disconnect-sid",
+      "provider": "multi disconnect sid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-multi-workflow-sid",
+      "provider": "multi workflow sid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-multi-workspace-sid",
+      "provider": "multi workspace sid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mux",
+      "provider": "mux",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-my-env",
+      "provider": "my env",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-myfreshworks",
+      "provider": "myfreshworks",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-myintervals",
+      "provider": "myintervals",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mysql-database",
+      "provider": "mysql database",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mysql-hostname",
+      "provider": "mysql hostname",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mysql-user",
+      "provider": "mysql user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mysql-username",
+      "provider": "mysql username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mysqlmasteruser",
+      "provider": "mysqlmasteruser",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-mysqlsecret",
+      "provider": "mysqlsecret",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nasdaqdatalink",
+      "provider": "nasdaqdatalink",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nativeevents",
+      "provider": "nativeevents",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-naver",
+      "provider": "naver",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-netcup",
+      "provider": "netcup",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-netease",
+      "provider": "netease",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nethunt",
+      "provider": "nethunt",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-netlify",
+      "provider": "netlify",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-netsuite",
+      "provider": "netsuite",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-neutrinoapi",
+      "provider": "neutrinoapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-new-relic-beta",
+      "provider": "new relic beta",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-newrelic",
+      "provider": "newrelic",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-newrelic-admin",
+      "provider": "newrelic admin",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-newrelic-insights",
+      "provider": "newrelic insights",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-newrelic-rest",
+      "provider": "newrelic rest",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-newrelic-synthetics-location",
+      "provider": "newrelic synthetics location",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-newrelicbrowserkey",
+      "provider": "newrelicbrowserkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-newrelicinsightsinsertkey",
+      "provider": "newrelicinsightsinsertkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-newrelicinsightsquerykey",
+      "provider": "newrelicinsightsquerykey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-newreliclicensekey",
+      "provider": "newreliclicensekey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-newrelicmobileapptoken",
+      "provider": "newrelicmobileapptoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-newrelicpersonal",
+      "provider": "newrelicpersonal",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-newrelicpersonalapikey",
+      "provider": "newrelicpersonalapikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-newsapi",
+      "provider": "newsapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-newscatcher",
+      "provider": "newscatcher",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nexmo",
+      "provider": "nexmo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nexmoapikey",
+      "provider": "nexmoapikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nftport",
+      "provider": "nftport",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ngc",
+      "provider": "ngc",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ngrok",
+      "provider": "ngrok",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nicereply",
+      "provider": "nicereply",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-niconico",
+      "provider": "niconico",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nightfall",
+      "provider": "nightfall",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nimble",
+      "provider": "nimble",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nitro",
+      "provider": "nitro",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-node-env",
+      "provider": "node env",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-node-pre-gyp-accesskeyid",
+      "provider": "node pre gyp accesskeyid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-node-pre-gyp-github",
+      "provider": "node pre gyp github",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-node-pre-gyp-secretaccesskey",
+      "provider": "node pre gyp secretaccesskey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-non",
+      "provider": "non",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nordigen",
+      "provider": "nordigen",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-noticeable",
+      "provider": "noticeable",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-notion",
+      "provider": "notion",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-now",
+      "provider": "now",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nozbeteams",
+      "provider": "nozbeteams",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-npm",
+      "provider": "npm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-npmtoken",
+      "provider": "npmtoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-npmtokenv2",
+      "provider": "npmtokenv2",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nubank",
+      "provider": "nubank",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nuget",
+      "provider": "nuget",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-numbers-service-pass",
+      "provider": "numbers service pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-numverify",
+      "provider": "numverify",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nutritionix",
+      "provider": "nutritionix",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nvapi",
+      "provider": "nvapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nylas",
+      "provider": "nylas",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-nytimes",
+      "provider": "nytimes",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-oanda",
+      "provider": "oanda",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-object-storage-region-name",
+      "provider": "object storage region name",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-object-store-bucket",
+      "provider": "object store bucket",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-object-store-creds",
+      "provider": "object store creds",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-oc-pass",
+      "provider": "oc pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-octest-username",
+      "provider": "octest username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-octopusdeploy",
+      "provider": "octopusdeploy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-odoo",
+      "provider": "odoo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ofta",
+      "provider": "ofta",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ofta-region",
+      "provider": "ofta region",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-okta",
+      "provider": "okta",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-okta-clientsecret",
+      "provider": "okta clientsecret",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-omise",
+      "provider": "omise",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-omise-pkey",
+      "provider": "omise pkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-omise-pubkey",
+      "provider": "omise pubkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-omise-skey",
+      "provider": "omise skey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-omnisend",
+      "provider": "omnisend",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-onedesk",
+      "provider": "onedesk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-onelogin",
+      "provider": "onelogin",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-onepagecrm",
+      "provider": "onepagecrm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-onesignal",
+      "provider": "onesignal",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-onesignal-user",
+      "provider": "onesignal user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-onfleet",
+      "provider": "onfleet",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-onwaterio",
+      "provider": "onwaterio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-oopspam",
+      "provider": "oopspam",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-open-whisk",
+      "provider": "open whisk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-openai",
+      "provider": "openai",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-openaiadmin",
+      "provider": "openaiadmin",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-opencagedata",
+      "provider": "opencagedata",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-opengraphr",
+      "provider": "opengraphr",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-openrouter",
+      "provider": "openrouter",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-openuv",
+      "provider": "openuv",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-openvpn",
+      "provider": "openvpn",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-openweather",
+      "provider": "openweather",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-openwhisk",
+      "provider": "openwhisk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-opsgenie",
+      "provider": "opsgenie",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-optimizely",
+      "provider": "optimizely",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-oracle-cloud",
+      "provider": "oracle cloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ossrh",
+      "provider": "ossrh",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ossrh-pass",
+      "provider": "ossrh pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ossrh-username",
+      "provider": "ossrh username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-outlook-team",
+      "provider": "outlook team",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-overloop",
+      "provider": "overloop",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ovh",
+      "provider": "ovh",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-owlbot",
+      "provider": "owlbot",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ozon",
+      "provider": "ozon",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-packagecloud",
+      "provider": "packagecloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pagarme",
+      "provider": "pagarme",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pagerduty",
+      "provider": "pagerduty",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pagerduty-apikey",
+      "provider": "pagerduty apikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pagerdutyapikey",
+      "provider": "pagerdutyapikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pagseguro",
+      "provider": "pagseguro",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-paidy",
+      "provider": "paidy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pandadoc",
+      "provider": "pandadoc",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pandascore",
+      "provider": "pandascore",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-paperform",
+      "provider": "paperform",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-paralleldots",
+      "provider": "paralleldots",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-parse-js",
+      "provider": "parse js",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-parsehub",
+      "provider": "parsehub",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-parsers",
+      "provider": "parsers",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-parseur",
+      "provider": "parseur",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-partnerstack",
+      "provider": "partnerstack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-passbase",
+      "provider": "passbase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pastebin",
+      "provider": "pastebin",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-paydirtapp",
+      "provider": "paydirtapp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-paymoapp",
+      "provider": "paymoapp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-paymongo",
+      "provider": "paymongo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-paypal",
+      "provider": "paypal",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-paypal-braintree",
+      "provider": "paypal braintree",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-paypaloauth",
+      "provider": "paypaloauth",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-paypay",
+      "provider": "paypay",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-paystack",
+      "provider": "paystack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-paytm",
+      "provider": "paytm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-payu",
+      "provider": "payu",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pdflayer",
+      "provider": "pdflayer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pdfshift",
+      "provider": "pdfshift",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-peopledatalabs",
+      "provider": "peopledatalabs",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pepipost",
+      "provider": "pepipost",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-percy",
+      "provider": "percy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-percy-project",
+      "provider": "percy project",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pg-database",
+      "provider": "pg database",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pg-host",
+      "provider": "pg host",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pganalyzereadkey",
+      "provider": "pganalyzereadkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-phonepe",
+      "provider": "phonepe",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-photoroom",
+      "provider": "photoroom",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-phrase",
+      "provider": "phrase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-picatic",
+      "provider": "picatic",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-picpay",
+      "provider": "picpay",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pinata",
+      "provider": "pinata",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pinecone",
+      "provider": "pinecone",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pipedream",
+      "provider": "pipedream",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pipedrive",
+      "provider": "pipedrive",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pivotaltracker",
+      "provider": "pivotaltracker",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pixabay",
+      "provider": "pixabay",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pixiv",
+      "provider": "pixiv",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-places",
+      "provider": "places",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-places-apikey",
+      "provider": "places apikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-plaidkey",
+      "provider": "plaidkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-planetscale",
+      "provider": "planetscale",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-planetscaledb",
+      "provider": "planetscaledb",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-planviewleankit",
+      "provider": "planviewleankit",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-planyo",
+      "provider": "planyo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-plivo",
+      "provider": "plivo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-plotly-apikey",
+      "provider": "plotly apikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-podio",
+      "provider": "podio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pollsapi",
+      "provider": "pollsapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-poloniex",
+      "provider": "poloniex",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-polygon",
+      "provider": "polygon",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-portainer",
+      "provider": "portainer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-portainertoken",
+      "provider": "portainertoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-positionstack",
+      "provider": "positionstack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-postageapp",
+      "provider": "postageapp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-postbacks",
+      "provider": "postbacks",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-postgres",
+      "provider": "postgres",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-postgres-env-postgres-db",
+      "provider": "postgres env postgres db",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-postgresql-db",
+      "provider": "postgresql db",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-postgresql-pass",
+      "provider": "postgresql pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-posthog",
+      "provider": "posthog",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-postman",
+      "provider": "postman",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-postmark",
+      "provider": "postmark",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-powrbot",
+      "provider": "powrbot",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-prebuild",
+      "provider": "prebuild",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-prefect",
+      "provider": "prefect",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-preferred-username",
+      "provider": "preferred username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pring-mail-username",
+      "provider": "pring mail username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-privacy",
+      "provider": "privacy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-privatekey",
+      "provider": "privatekey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-prod",
+      "provider": "prod",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-prodpad",
+      "provider": "prodpad",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-project-config",
+      "provider": "project config",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-prospectcrm",
+      "provider": "prospectcrm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-prospectio",
+      "provider": "prospectio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-protocolsio",
+      "provider": "protocolsio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-proxycrawl",
+      "provider": "proxycrawl",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-publish",
+      "provider": "publish",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pubnubpublishkey",
+      "provider": "pubnubpublishkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pubnubsubscriptionkey",
+      "provider": "pubnubsubscriptionkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pulumi",
+      "provider": "pulumi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-purestake",
+      "provider": "purestake",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pushbullet",
+      "provider": "pushbullet",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pushbulletapikey",
+      "provider": "pushbulletapikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pusherchannelkey",
+      "provider": "pusherchannelkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pushover",
+      "provider": "pushover",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pypi",
+      "provider": "pypi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pypi-passowrd",
+      "provider": "pypi passowrd",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-pypi-upload",
+      "provider": "pypi upload",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-qase",
+      "provider": "qase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-qiita",
+      "provider": "qiita",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-qualaroo",
+      "provider": "qualaroo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-qubole",
+      "provider": "qubole",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-quickbooks",
+      "provider": "quickbooks",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-quickmetrics",
+      "provider": "quickmetrics",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-quip",
+      "provider": "quip",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rabbitmq",
+      "provider": "rabbitmq",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-railway",
+      "provider": "railway",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-railwayapp",
+      "provider": "railwayapp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rakuten",
+      "provider": "rakuten",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ramp",
+      "provider": "ramp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-randrmusicapiaccesstoken",
+      "provider": "randrmusicapiaccesstoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rapidapi",
+      "provider": "rapidapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-raven",
+      "provider": "raven",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rawg",
+      "provider": "rawg",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-razorpay",
+      "provider": "razorpay",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-reachmail",
+      "provider": "reachmail",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-readme",
+      "provider": "readme",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-reallysimplesystems",
+      "provider": "reallysimplesystems",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rebrandly",
+      "provider": "rebrandly",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rechargepayments",
+      "provider": "rechargepayments",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-redhatpyxis",
+      "provider": "redhatpyxis",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-redis",
+      "provider": "redis",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-refiner",
+      "provider": "refiner",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-registry-pass",
+      "provider": "registry pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-registry-secure",
+      "provider": "registry secure",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-release",
+      "provider": "release",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-release-gh",
+      "provider": "release gh",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-render",
+      "provider": "render",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rentman",
+      "provider": "rentman",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-repairshopr",
+      "provider": "repairshopr",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-replicate",
+      "provider": "replicate",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-replyio",
+      "provider": "replyio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-report",
+      "provider": "report",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-reporting-webdav-pwd",
+      "provider": "reporting webdav pwd",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-repotoken",
+      "provider": "repotoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-requestfinance",
+      "provider": "requestfinance",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-resend",
+      "provider": "resend",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rest",
+      "provider": "rest",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-restpack",
+      "provider": "restpack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-restpackhtmltopdfapi",
+      "provider": "restpackhtmltopdfapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-restpackscreenshotapi",
+      "provider": "restpackscreenshotapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rev",
+      "provider": "rev",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-revampcrm",
+      "provider": "revampcrm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ringcentral",
+      "provider": "ringcentral",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rinkeby",
+      "provider": "rinkeby",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ritekit",
+      "provider": "ritekit",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rkcs8",
+      "provider": "rkcs8",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-roaring",
+      "provider": "roaring",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-robinhoodcrypto",
+      "provider": "robinhoodcrypto",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rocketreach",
+      "provider": "rocketreach",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-roninapp",
+      "provider": "roninapp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rootly",
+      "provider": "rootly",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ropsten",
+      "provider": "ropsten",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-route4me",
+      "provider": "route4me",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-route53",
+      "provider": "route53",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rownd",
+      "provider": "rownd",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rtd-pass",
+      "provider": "rtd pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rtd-store-pass",
+      "provider": "rtd store pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-rubygems",
+      "provider": "rubygems",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-runrunit",
+      "provider": "runrunit",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-s3",
+      "provider": "s3",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-s3-assets",
+      "provider": "s3 assets",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-s3-bucket-name-assets",
+      "provider": "s3 bucket name assets",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-s3-bucket-name-logs",
+      "provider": "s3 bucket name logs",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-s3-external-amazonaws-com",
+      "provider": "s3 external amazonaws com",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-s3-logs",
+      "provider": "s3 logs",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-s3-user",
+      "provider": "s3 user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sacloud",
+      "provider": "sacloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sage",
+      "provider": "sage",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-saladcloud",
+      "provider": "saladcloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-salesblink",
+      "provider": "salesblink",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-salescookie",
+      "provider": "salescookie",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-salesflare",
+      "provider": "salesflare",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-salesforce",
+      "provider": "salesforce",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-salesforceoauth2",
+      "provider": "salesforceoauth2",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-salesforcerefreshtoken",
+      "provider": "salesforcerefreshtoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-salesmate",
+      "provider": "salesmate",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sandbox",
+      "provider": "sandbox",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sandbox-aws",
+      "provider": "sandbox aws",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sanity",
+      "provider": "sanity",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sap",
+      "provider": "sap",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-satismeter",
+      "provider": "satismeter",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-satismeterprojectkey",
+      "provider": "satismeterprojectkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-satismeterwritekey",
+      "provider": "satismeterwritekey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-satispay",
+      "provider": "satispay",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sauce",
+      "provider": "sauce",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-saucelabs",
+      "provider": "saucelabs",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-scaleway",
+      "provider": "scaleway",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-scalewaykey",
+      "provider": "scalewaykey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-scalr",
+      "provider": "scalr",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-scrapeowl",
+      "provider": "scrapeowl",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-scraperapi",
+      "provider": "scraperapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-scraperbox",
+      "provider": "scraperbox",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-scrapersite",
+      "provider": "scrapersite",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-scrapestack",
+      "provider": "scrapestack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-scrapfly",
+      "provider": "scrapfly",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-scrapingant",
+      "provider": "scrapingant",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-scrapingbee",
+      "provider": "scrapingbee",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-screenshotapi",
+      "provider": "screenshotapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-screenshotlayer",
+      "provider": "screenshotlayer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-scrutinizer",
+      "provider": "scrutinizer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-scrutinizerci",
+      "provider": "scrutinizerci",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sdr",
+      "provider": "sdr",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sea-group",
+      "provider": "sea group",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-secretaccesskey",
+      "provider": "secretaccesskey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-secrete",
+      "provider": "secrete",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-secretkey",
+      "provider": "secretkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-securitytrails",
+      "provider": "securitytrails",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-segment",
+      "provider": "segment",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-segmentapikey",
+      "provider": "segmentapikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-selectel",
+      "provider": "selectel",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-selectpdf",
+      "provider": "selectpdf",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-selion-log-level-dev",
+      "provider": "selion log level dev",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-selion-selenium-host",
+      "provider": "selion selenium host",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-semaphore",
+      "provider": "semaphore",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sendbird",
+      "provider": "sendbird",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sendbirdorganizationapi",
+      "provider": "sendbirdorganizationapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sendgrid",
+      "provider": "sendgrid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sendgrid-user",
+      "provider": "sendgrid user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sendgrid-username",
+      "provider": "sendgrid username",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sendinbluev2",
+      "provider": "sendinbluev2",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sendwithus",
+      "provider": "sendwithus",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sentiment",
+      "provider": "sentiment",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sentry",
+      "provider": "sentry",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sentry-default-org",
+      "provider": "sentry default org",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sentry-endpoint",
+      "provider": "sentry endpoint",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sentryorgtoken",
+      "provider": "sentryorgtoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sentrytoken",
+      "provider": "sentrytoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-serphouse",
+      "provider": "serphouse",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-serpstack",
+      "provider": "serpstack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-serval",
+      "provider": "serval",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-service-account",
+      "provider": "service account",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ses",
+      "provider": "ses",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-setdstaccesskey",
+      "provider": "setdstaccesskey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-setdstsecretkey",
+      "provider": "setdstsecretkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-setsecretkey",
+      "provider": "setsecretkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sheety",
+      "provider": "sheety",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sherpadesk",
+      "provider": "sherpadesk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-shipday",
+      "provider": "shipday",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-shippo",
+      "provider": "shippo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-shodankey",
+      "provider": "shodankey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-shopee",
+      "provider": "shopee",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-shopify",
+      "provider": "shopify",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-shopify-custom",
+      "provider": "shopify custom",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-shopify-shared",
+      "provider": "shopify shared",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-shopifyoauth",
+      "provider": "shopifyoauth",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-shoppable-service",
+      "provider": "shoppable service",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-shortcut",
+      "provider": "shortcut",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-shotstack",
+      "provider": "shotstack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-shutterstock",
+      "provider": "shutterstock",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-shutterstockoauth",
+      "provider": "shutterstockoauth",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sid",
+      "provider": "sid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-signable",
+      "provider": "signable",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-signalwire",
+      "provider": "signalwire",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-signaturit",
+      "provider": "signaturit",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-signing",
+      "provider": "signing",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-signing-sid",
+      "provider": "signing sid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-signupgenius",
+      "provider": "signupgenius",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sigopt",
+      "provider": "sigopt",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-simfin",
+      "provider": "simfin",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-simplesat",
+      "provider": "simplesat",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-simplynoted",
+      "provider": "simplynoted",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-simvoly",
+      "provider": "simvoly",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sinchmessage",
+      "provider": "sinchmessage",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sirv",
+      "provider": "sirv",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-siteleaf",
+      "provider": "siteleaf",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-skrappio",
+      "provider": "skrappio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-skybiometry",
+      "provider": "skybiometry",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-slack",
+      "provider": "slack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-slack-user",
+      "provider": "slack user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-slackwebhook",
+      "provider": "slackwebhook",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-slash-developer-space",
+      "provider": "slash developer space",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-smaregi",
+      "provider": "smaregi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-smartsheets",
+      "provider": "smartsheets",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-smartystreets",
+      "provider": "smartystreets",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-smooch",
+      "provider": "smooch",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-snipcart",
+      "provider": "snipcart",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-snoowrap",
+      "provider": "snoowrap",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-snowflake",
+      "provider": "snowflake",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-snyk",
+      "provider": "snyk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-snykkey",
+      "provider": "snykkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-socrata",
+      "provider": "socrata",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-solarwindsobservability",
+      "provider": "solarwindsobservability",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sonar",
+      "provider": "sonar",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sonar-organization",
+      "provider": "sonar organization",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sonar-project",
+      "provider": "sonar project",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sonarcloud",
+      "provider": "sonarcloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sonarqube",
+      "provider": "sonarqube",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sonarqube-docs",
+      "provider": "sonarqube docs",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sonatype-gpg-name",
+      "provider": "sonatype gpg name",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sonatype-gpg-passphrase",
+      "provider": "sonatype gpg passphrase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sonatype-pass",
+      "provider": "sonatype pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sonatype-user",
+      "provider": "sonatype user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-soundcloud",
+      "provider": "soundcloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sourcegraph",
+      "provider": "sourcegraph",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sourcegraphcody",
+      "provider": "sourcegraphcody",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-spaces",
+      "provider": "spaces",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-spectralops",
+      "provider": "spectralops",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-speechtextai",
+      "provider": "speechtextai",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-splunkobservabilitytoken",
+      "provider": "splunkobservabilitytoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-spoonacular",
+      "provider": "spoonacular",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sportsmonk",
+      "provider": "sportsmonk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-spotify",
+      "provider": "spotify",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sqlserver",
+      "provider": "sqlserver",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sqsaccesskey",
+      "provider": "sqsaccesskey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sqssecretkey",
+      "provider": "sqssecretkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-square",
+      "provider": "square",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-squareapp",
+      "provider": "squareapp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-squarespace",
+      "provider": "squarespace",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-squareup",
+      "provider": "squareup",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-srcclr",
+      "provider": "srcclr",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ssh",
+      "provider": "ssh",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sshpass",
+      "provider": "sshpass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sslmate",
+      "provider": "sslmate",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ssmtp-config",
+      "provider": "ssmtp config",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-star-test",
+      "provider": "star test",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-star-test-aws",
+      "provider": "star test aws",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-star-test-bucket",
+      "provider": "star test bucket",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-star-test-location",
+      "provider": "star test location",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-starship",
+      "provider": "starship",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-starship-account-sid",
+      "provider": "starship account sid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-statuscake",
+      "provider": "statuscake",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-statuspage",
+      "provider": "statuspage",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-statuspal",
+      "provider": "statuspal",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stitchdata",
+      "provider": "stitchdata",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stockdata",
+      "provider": "stockdata",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-storecove",
+      "provider": "storecove",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stormboard",
+      "provider": "stormboard",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stormglass",
+      "provider": "stormglass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stormpath",
+      "provider": "stormpath",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-storyblok",
+      "provider": "storyblok",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-storychief",
+      "provider": "storychief",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-strava",
+      "provider": "strava",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-streak",
+      "provider": "streak",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-strip",
+      "provider": "strip",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-strip-publishable",
+      "provider": "strip publishable",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stripe",
+      "provider": "stripe",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stripe-live",
+      "provider": "stripe live",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stripe-public",
+      "provider": "stripe public",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stripe-public-live",
+      "provider": "stripe public live",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stripe-public-test",
+      "provider": "stripe public test",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stripe-restriced",
+      "provider": "stripe restriced",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stripe-restricted",
+      "provider": "stripe restricted",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stripe-standard",
+      "provider": "stripe standard",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stripe-test",
+      "provider": "stripe test",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stripepaymentintent",
+      "provider": "stripepaymentintent",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stripo",
+      "provider": "stripo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-stytch",
+      "provider": "stytch",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sugester",
+      "provider": "sugester",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sumologickey",
+      "provider": "sumologickey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-sumup",
+      "provider": "sumup",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-supabasetoken",
+      "provider": "supabasetoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-supernotesapi",
+      "provider": "supernotesapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-surge",
+      "provider": "surge",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-surge-login",
+      "provider": "surge login",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-surveyanyplace",
+      "provider": "surveyanyplace",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-surveybot",
+      "provider": "surveybot",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-surveysparrow",
+      "provider": "surveysparrow",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-survicate",
+      "provider": "survicate",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-svn-pass",
+      "provider": "svn pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-swell",
+      "provider": "swell",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-swiftype",
+      "provider": "swiftype",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-swiggy",
+      "provider": "swiggy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-swish",
+      "provider": "swish",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tableau",
+      "provider": "tableau",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tailscale",
+      "provider": "tailscale",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tallyfy",
+      "provider": "tallyfy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tatumio",
+      "provider": "tatumio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-taxjar",
+      "provider": "taxjar",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-teamgate",
+      "provider": "teamgate",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-teamworkcrm",
+      "provider": "teamworkcrm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-teamworkdesk",
+      "provider": "teamworkdesk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-teamworkspaces",
+      "provider": "teamworkspaces",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-technicalanalysisapi",
+      "provider": "technicalanalysisapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tefter",
+      "provider": "tefter",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-telegram",
+      "provider": "telegram",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-telegram-bot",
+      "provider": "telegram bot",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-telegrambottoken",
+      "provider": "telegrambottoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-teletype",
+      "provider": "teletype",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-telnyx",
+      "provider": "telnyx",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tencent-cloud",
+      "provider": "tencent cloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-terraformcloudpersonaltoken",
+      "provider": "terraformcloudpersonaltoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tesco",
+      "provider": "tesco",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-test-github",
+      "provider": "test github",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-test-test",
+      "provider": "test test",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-testingbot",
+      "provider": "testingbot",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-testrail",
+      "provider": "testrail",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-text2data",
+      "provider": "text2data",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-textmagic",
+      "provider": "textmagic",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-theoddsapi",
+      "provider": "theoddsapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-thera-oss",
+      "provider": "thera oss",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-thinkific",
+      "provider": "thinkific",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-thousandeyes",
+      "provider": "thousandeyes",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ticketmaster",
+      "provider": "ticketmaster",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tickettailor",
+      "provider": "tickettailor",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tiingo",
+      "provider": "tiingo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-timecamp",
+      "provider": "timecamp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-timezoneapi",
+      "provider": "timezoneapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tineswebhook",
+      "provider": "tineswebhook",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tink",
+      "provider": "tink",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tly",
+      "provider": "tly",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tmetric",
+      "provider": "tmetric",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-todoist",
+      "provider": "todoist",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-toggltrack",
+      "provider": "toggltrack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tokeet",
+      "provider": "tokeet",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tokopedia",
+      "provider": "tokopedia",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tomorrowio",
+      "provider": "tomorrowio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tomtom",
+      "provider": "tomtom",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tradier",
+      "provider": "tradier",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-transferwise",
+      "provider": "transferwise",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-traveloka",
+      "provider": "traveloka",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-travelpayouts",
+      "provider": "travelpayouts",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-travis",
+      "provider": "travis",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-travis-branch",
+      "provider": "travis branch",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-travis-ci",
+      "provider": "travis ci",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-travis-com",
+      "provider": "travis com",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-travis-e2e",
+      "provider": "travis e2e",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-travis-gh",
+      "provider": "travis gh",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-travis-pull-request",
+      "provider": "travis pull request",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-travis-secure-env-vars",
+      "provider": "travis secure env vars",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-travisci",
+      "provider": "travisci",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-trello",
+      "provider": "trello",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-trelloapikey",
+      "provider": "trelloapikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-trex",
+      "provider": "trex",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-trex-okta",
+      "provider": "trex okta",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-truelayer",
+      "provider": "truelayer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-trufflehogenterprise",
+      "provider": "trufflehogenterprise",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-trustly",
+      "provider": "trustly",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-twelvedata",
+      "provider": "twelvedata",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-twilio",
+      "provider": "twilio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-twilio-chat-account-service",
+      "provider": "twilio chat account service",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-twilio-configuration-sid",
+      "provider": "twilio configuration sid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-twilio-sid",
+      "provider": "twilio sid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-twist",
+      "provider": "twist",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-twitch",
+      "provider": "twitch",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-twitter",
+      "provider": "twitter",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-twitter-consumer",
+      "provider": "twitter consumer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-twitterconsumerkey",
+      "provider": "twitterconsumerkey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-twitteroauthaccesssecret",
+      "provider": "twitteroauthaccesssecret",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-twitteroauthaccesstoken",
+      "provider": "twitteroauthaccesstoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-tyntec",
+      "provider": "tyntec",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-typeform",
+      "provider": "typeform",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-typetalk",
+      "provider": "typetalk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-ubidots",
+      "provider": "ubidots",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-uclassify",
+      "provider": "uclassify",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-unifyid",
+      "provider": "unifyid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-unity-serial",
+      "provider": "unity serial",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-unplugg",
+      "provider": "unplugg",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-unsplash",
+      "provider": "unsplash",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-upcdatabase",
+      "provider": "upcdatabase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-uplead",
+      "provider": "uplead",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-uploadcare",
+      "provider": "uploadcare",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-uptimerobot",
+      "provider": "uptimerobot",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-upwave",
+      "provider": "upwave",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-urban",
+      "provider": "urban",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-urban-master",
+      "provider": "urban master",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-uri",
+      "provider": "uri",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-urlscan",
+      "provider": "urlscan",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-us-east-elb-amazonaws-com",
+      "provider": "us east elb amazonaws com",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-use-ssh",
+      "provider": "use ssh",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-user",
+      "provider": "user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-user-assets",
+      "provider": "user assets",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-userflow",
+      "provider": "userflow",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-userstack",
+      "provider": "userstack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-usertravis",
+      "provider": "usertravis",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-v-sfdc",
+      "provider": "v sfdc",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vagrantcloudpersonaltoken",
+      "provider": "vagrantcloudpersonaltoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vatlayer",
+      "provider": "vatlayer",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vbout",
+      "provider": "vbout",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vercel",
+      "provider": "vercel",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-verifier",
+      "provider": "verifier",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-verimail",
+      "provider": "verimail",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-veriphone",
+      "provider": "veriphone",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-versioneye",
+      "provider": "versioneye",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-viewneo",
+      "provider": "viewneo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vip-github-build-repo-deploy",
+      "provider": "vip github build repo deploy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vip-github-deploy",
+      "provider": "vip github deploy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vip-github-deploy-pass",
+      "provider": "vip github deploy pass",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vipps",
+      "provider": "vipps",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-virustotal",
+      "provider": "virustotal",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-virustotal-apikey",
+      "provider": "virustotal apikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-visual-recognition",
+      "provider": "visual recognition",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-visualcrossing",
+      "provider": "visualcrossing",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vk",
+      "provider": "vk",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-voiceflow",
+      "provider": "voiceflow",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-voicegain",
+      "provider": "voicegain",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-volcengine",
+      "provider": "volcengine",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-voodoosms",
+      "provider": "voodoosms",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vouchery",
+      "provider": "vouchery",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vpnapi",
+      "provider": "vpnapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vscetoken",
+      "provider": "vscetoken",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vultr",
+      "provider": "vultr",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vultrapikey",
+      "provider": "vultrapikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-vyte",
+      "provider": "vyte",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-wakatime",
+      "provider": "wakatime",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-walkscore",
+      "provider": "walkscore",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-weatherbit",
+      "provider": "weatherbit",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-weatherstack",
+      "provider": "weatherstack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-web3storage",
+      "provider": "web3storage",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-webex",
+      "provider": "webex",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-webexbot",
+      "provider": "webexbot",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-webflow",
+      "provider": "webflow",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-webscraper",
+      "provider": "webscraper",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-webscraping",
+      "provider": "webscraping",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-websitepulse",
+      "provider": "websitepulse",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-wechat",
+      "provider": "wechat",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-weibo",
+      "provider": "weibo",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-weightsandbiases",
+      "provider": "weightsandbiases",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-wepay",
+      "provider": "wepay",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-whoxy",
+      "provider": "whoxy",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-widget-test-server",
+      "provider": "widget test server",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-wildberries",
+      "provider": "wildberries",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-wistia",
+      "provider": "wistia",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-wit",
+      "provider": "wit",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-wiz",
+      "provider": "wiz",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-wordpress-db-user",
+      "provider": "wordpress db user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-worksnaps",
+      "provider": "worksnaps",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-workstack",
+      "provider": "workstack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-worldcoinindex",
+      "provider": "worldcoinindex",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-worldline",
+      "provider": "worldline",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-worldweather",
+      "provider": "worldweather",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-wpjm-phpunit-google-geocode",
+      "provider": "wpjm phpunit google geocode",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-wpt-db-user",
+      "provider": "wpt db user",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-wpt-prepare-dir",
+      "provider": "wpt prepare dir",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-wpt-report",
+      "provider": "wpt report",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-wpt-ssh-connect",
+      "provider": "wpt ssh connect",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-wrike",
+      "provider": "wrike",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-www-googleapis-com",
+      "provider": "www googleapis com",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-xai",
+      "provider": "xai",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-xero",
+      "provider": "xero",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-yandex",
+      "provider": "yandex",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-yandex-cloud",
+      "provider": "yandex cloud",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-yangshun-gh",
+      "provider": "yangshun gh",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-yapily",
+      "provider": "yapily",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-yelp",
+      "provider": "yelp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-youneedabudget",
+      "provider": "youneedabudget",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-yousign",
+      "provider": "yousign",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-youtube",
+      "provider": "youtube",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-youtubeapikey",
+      "provider": "youtubeapikey",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-yt",
+      "provider": "yt",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-yt-account",
+      "provider": "yt account",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-yt-partner",
+      "provider": "yt partner",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-yt-server",
+      "provider": "yt server",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zapier",
+      "provider": "zapier",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zapierwebhook",
+      "provider": "zapierwebhook",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zendesk-travis-github",
+      "provider": "zendesk travis github",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zendeskapi",
+      "provider": "zendeskapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zenkitapi",
+      "provider": "zenkitapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zenrows",
+      "provider": "zenrows",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zenscrape",
+      "provider": "zenscrape",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zenserp",
+      "provider": "zenserp",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zeplin",
+      "provider": "zeplin",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zerobounce",
+      "provider": "zerobounce",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zerotier",
+      "provider": "zerotier",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zhuliang-gh",
+      "provider": "zhuliang gh",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zipapi",
+      "provider": "zipapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zipbooks",
+      "provider": "zipbooks",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zipcodeapi",
+      "provider": "zipcodeapi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zipcodebase",
+      "provider": "zipcodebase",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zoho",
+      "provider": "zoho",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zohocrm",
+      "provider": "zohocrm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zomato",
+      "provider": "zomato",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zonkafeedback",
+      "provider": "zonkafeedback",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zopim-account",
+      "provider": "zopim account",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cat-ctx-zulipchat",
+      "provider": "zulipchat",
       "recall": 1.0,
       "specificity": 1.0
     }
