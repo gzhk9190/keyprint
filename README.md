@@ -31,6 +31,10 @@ pip install keyprint-cli
 
 ## Demo
 
+<img src="assets/demo.svg" alt="keyprint output in a terminal: a CRITICAL 9.0 finding in red with provenance and rotation runbook, a struck-through INFO fixture, a yellow catalog-tier attribution, and a cyan truncated-key attribution" width="820">
+
+*Same sessions, copy-pasteable:*
+
 ```
 $ keyprint explain 'GITHUB_TOKEN=ghp_0123…'
 ghp_01...Mbyp  GitHub token (classic) (certain)

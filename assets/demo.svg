@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="640" viewBox="0 0 820 640" font-family="ui-monospace, 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="13">
+  <defs>
+    <clipPath id="screen"><rect x="1" y="1" width="818" height="638" rx="10"/></clipPath>
+  </defs>
+  <rect x="1" y="1" width="818" height="638" rx="10" fill="#010409" stroke="#30363d" stroke-width="1"/>
+  <!-- terminal chrome -->
+  <g>
+    <rect x="1" y="1" width="818" height="36" rx="10" fill="#161b22"/>
+    <rect x="1" y="27" width="818" height="10" fill="#161b22"/>
+    <circle cx="22" cy="19" r="6" fill="#ff5f57"/>
+    <circle cx="42" cy="19" r="6" fill="#febc2e"/>
+    <circle cx="62" cy="19" r="6" fill="#28c840"/>
+    <text x="410" y="24" text-anchor="middle" fill="#8b949e" font-size="12">keyprint — deep analysis, offline</text>
+  </g>
+  <g clip-path="url(#screen)">
+    <!-- ============ analyze ============ -->
+    <text x="22" y="62" fill="#e6edf3"><tspan fill="#3fb950">$</tspan> keyprint analyze .</text>
+
+    <text x="22" y="88" fill="#e6edf3">assessment: 2 finding(s) - <tspan fill="#f85149" font-weight="bold">1 critical</tspan>, 1 info</text>
+    <text x="40" y="108" fill="#8b949e">live-looking: 1   committed/in-history: 2</text>
+    <text x="40" y="128" fill="#8b949e">oldest exposure: 2024-11-03</text>
+
+    <!-- CRITICAL card -->
+    <text x="22" y="156" fill="#f85149" font-weight="bold">[CRITICAL 9.0]</text>
+    <text x="140" y="156" fill="#f85149" font-weight="bold">ghp_01...Mbyp</text>
+    <text x="256" y="156" fill="#e6edf3">GitHub token (classic) <tspan fill="#f85149" font-weight="bold">(certain)</tspan></text>
+    <text x="560" y="156" fill="#8b949e">.env:1</text>
+    <text x="40" y="176" fill="#8b949e">context:   env-file / live-looking</text>
+    <text x="40" y="196" fill="#8b949e">exposure:  committed and present in git history <tspan fill="#d29922">(remote: github.com/you/app)</tspan></text>
+    <text x="40" y="216" fill="#8b949e">history:   introduced 2024-11-03 by Old Committer (0ed1b29e20)</text>
+    <text x="40" y="236" fill="#8b949e">rotation:  <tspan fill="#f85149">1 consumer(s) reference this credential</tspan></text>
+    <text x="58" y="256" fill="#8b949e">- capability:  <tspan fill="#e6edf3">account &amp; repository control (3.0)</tspan></text>
+    <text x="58" y="276" fill="#8b949e">- confidence:  <tspan fill="#f85149" font-weight="bold">certain</tspan> (x1)</text>
+    <text x="58" y="296" fill="#8b949e">- exposure:    x1.2</text>
+
+    <!-- INFO card -->
+    <text x="22" y="324" fill="#8b949e">[INFO 0.9]</text>
+    <text x="140" y="324" fill="#8b949e" text-decoration="line-through" style="text-decoration-line: line-through">ghp_01...Mbyp</text>
+    <text x="256" y="324" fill="#8b949e">GitHub token (classic) <tspan>(certain)</tspan></text>
+    <text x="560" y="324" fill="#4d626d">tests/test_auth.py:1</text>
+    <text x="40" y="344" fill="#4d626d">context:   test-fixture / fixture</text>
+
+    <!-- ============ scan: catalog tier ============ -->
+    <text x="22" y="380" fill="#e6edf3"><tspan fill="#3fb950">$</tspan> keyprint scan . --min-confidence likely</text>
+    <text x="22" y="406" fill="#8b949e">config/prod.env</text>
+    <text x="40" y="426" fill="#d29922">key-abc...o345</text>
+    <text x="150" y="426" fill="#e6edf3">mailgun credential (context) <tspan fill="#d29922">(likely)</tspan></text>
+    <text x="620" y="426" fill="#8b949e">:14</text>
+    <text x="58" y="446" fill="#8b949e">evidence: structure +25 | context +20 (MAILGUN_API_KEY) | required-context +10</text>
+    <text x="58" y="466" fill="#8b949e">          | provider-name +15 (exact provider name)</text>
+
+    <!-- ============ explain: truncated attribution ============ -->
+    <text x="22" y="502" fill="#e6edf3"><tspan fill="#3fb950">$</tspan> keyprint explain 'sk-ant-api03-Uv2xKp9wLm'</text>
+    <text x="22" y="522" fill="#56d4dd">sk-ant...9wLm</text>
+    <text x="140" y="522" fill="#e6edf3">Anthropic API key <tspan fill="#56d4dd">(possible)</tspan></text>
+    <text x="40" y="542" fill="#8b949e">evidence: prefix +15 (sk-ant- <tspan fill="#d29922">truncated attribution</tspan>) | visible-shape +0 (16 chars visible)</text>
+    <text x="40" y="562" fill="#8b949e">note: truncated key - attribution from prefix + shape; verification impossible</text>
+
+    <!-- cursor -->
+    <text x="22" y="598" fill="#e6edf3"><tspan fill="#3fb950">$</tspan> <tspan fill="#e6edf3">█</tspan></text>
+  </g>
+</svg>

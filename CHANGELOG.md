@@ -4,6 +4,17 @@ All notable changes to keyprint are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning follows [SemVer](https://semver.org/).
 
+## [0.3.4] — CLI ergonomics
+
+*(0.3.3 burned on PyPI by a failed upload that registered the filename; 0.3.4 is identical content.)*
+
+### Added
+- `keyprint-cli` is now a command alias for `keyprint` (the PyPI package name
+  doubles as the command - typing the package name after install is no longer
+  a dead end)
+- `keyprint help` and `keyprint help <command>` work as aliases of
+  `--help` / `<command> --help`
+
 ## [0.3.2] — dogfooding hardening
 
 The self-scan workflow immediately paid for itself: keyprint's own repository

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "keyprint-cli"
-version = "0.3.2"
+version = "0.3.4"
 description = "Offline attribution of API keys and secrets: whose is it, what does it unlock, is the service what it claims."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -27,6 +27,9 @@ dev = ["pytest", "pytest-cov"]
 
 [project.scripts]
 keyprint = "keyprint.cli:main"
+# the command is `keyprint`; the package name is accepted as an alias so
+# `pip install keyprint-cli && keyprint-cli ...` is not a dead end
+keyprint-cli = "keyprint.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/gzhk9190/keyprint"

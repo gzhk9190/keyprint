@@ -441,6 +441,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] in ("help", "--help", "-h") and len(argv) == 1:
+        argv = ["--help"]
+    elif argv and argv[0] == "help":
+        # `keyprint help scan` == `keyprint scan --help`
+        argv = argv[1:] + ["--help"]
     args = build_parser().parse_args(argv)
     style.enable_windows_ansi()
     style.set_enabled(style.decide() and not getattr(args, "no_color", False))
