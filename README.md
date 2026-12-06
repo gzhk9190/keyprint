@@ -260,7 +260,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }   # full history: analyze reports provenance per secret
-      - uses: gzhk9190/keyprint@v0.3.1
+      - uses: gzhk9190/keyprint@v0.3.2
         with:
           paths: '.'
           min-confidence: 'possible'   # certain | likely | possible

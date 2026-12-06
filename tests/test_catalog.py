@@ -91,3 +91,38 @@ class TestCatalogPerformance(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestIdentifierShapeRejection(unittest.TestCase):
+    """Self-scan FPs turned into permanent tests (0.3.1 dogfooding)."""
+
+    def setUp(self):
+        self.engine = default_engine()
+
+    def _catalog_hits(self, line):
+        return [f for f in self.engine.scan_text(line + chr(10))
+                if f.rule and f.rule.catalog]
+
+    def test_alphabet_constant_not_flagged(self):
+        # checksum.py L28: a charset alphabet embeds the ordered digit run
+        line = ('GITHUB_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+                'abcdefghijklmnopqrstuvwxyz"')
+        self.assertEqual(self._catalog_hits(line), [])
+
+    def test_leading_underscore_identifier_not_flagged(self):
+        # checksum.py L52: _base62_bigendian is code, not a key
+        line = 'return _base62_bigendian(crc32_github(body.encode()), 6)'
+        self.assertEqual(self._catalog_hits(line), [])
+
+    def test_snake_case_identifier_not_flagged(self):
+        self.assertEqual(self._catalog_hits('config = database_url_prod'), [])
+
+    def test_uuid_under_context_still_attributed(self):
+        hits = self._catalog_hits(
+            'SUPABASE_KEY=550e8400-e29b-41d4-a716-446655440000')
+        self.assertTrue(hits)
+
+    def test_lowercase_mixed_key_still_attributed(self):
+        hits = self._catalog_hits(
+            'PUSHOVER_API_TOKEN=a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6')
+        self.assertTrue(hits)

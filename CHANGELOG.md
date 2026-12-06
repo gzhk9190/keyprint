@@ -4,6 +4,25 @@ All notable changes to keyprint are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning follows [SemVer](https://semver.org/).
 
+## [0.3.2] — dogfooding hardening
+
+The self-scan workflow immediately paid for itself: keyprint's own repository
+exposed two false-positive classes on real source code, both now rejected and
+pinned by regression tests.
+
+### Fixed
+- Charset *alphabet* constants (`GITHUB_ALPHABET = "0123456789ABC...xyz"`) no
+  longer match the generic catalog shape - a token embedding the ordered digit
+  run `0123456789` is a charset definition, not a key
+- Leading-underscore identifiers (`_base62_bigendian`) no longer match; the
+  generic shape now forbids leading/trailing separators (hex tokens and UUIDs
+  remain valid - regression-tested)
+- Self-scan workflow excluded from flagging the rule corpus's own synthetic
+  fixtures (`exclude:` input, added in 0.3.1)
+
+### Added
+- `TestIdentifierShapeRejection` - the dogfooding FPs as permanent tests
+
 ## [0.3.1] — action + hardening
 
 ### Added
