@@ -151,7 +151,7 @@
       "financial_exposure": "billable",
       "fixtures": {
         "valid": [
-          "AIzaSyAB CDEFGHIJ KLMNOPQR STUVWXYZ 0123456789abcde"
+          "AIzaSyABCD EFGHIJKL MNOPQRST UVWXYZ01 23456789 abcde"
         ],
         "invalid": [
           "AIzaSy-short"
@@ -490,7 +490,7 @@
           "gho_0123 456789ab cdefghij klmnopqr st 3j70pI"
         ],
         "invalid": [
-          "ghp_0123 456789AB CDEFGHIJ KLMNOPQR ST4PMbyQ",
+          "ghp_012345 6789ABCD EFGHIJKL MNOPQRST 4PMbyQ",
           "ghp_short"
         ],
         "truncated": [
@@ -523,7 +523,7 @@
       "verify": "github",
       "fixtures": {
         "valid": [
-          "github_p at_A1b2C 3d4E5f6G 7h8I9j0K 1_zYxWvU tSrQpOnM lKjIhGfE dCbA9876 543210zy xwvutsrq ponmlkji hgfedcba ZYXWVUTS RQPOnMlK jIhG"
+          "github_pat _A1b2C3d4 E5f6G7h8 I9j0K1_z YxWvUtSr QpOnMlKj IhGfEdCb A9876543 210zyxwv utsrqpon mlkjihgf edcbaZYX WVUTSRQP OnMlKjIh G"
         ],
         "invalid": [
           "github_pat_short"
@@ -732,13 +732,13 @@
       "verify": "slack",
       "fixtures": {
         "valid": [
-          "xoxb-123 45678901 2-123456 7890123- ABCDEFGH IJKLMNOP QRSTUVWX YZab"
+          "xoxb-12345 6789012- 12345678 90123-AB CDEFGHIJ KLMNOPQR STUVWXYZ ab"
         ],
         "invalid": [
           "xoxb-1-2-3"
         ],
         "truncated": [
-          "xoxb-123 45678901 2-123456 7890123-"
+          "xoxb-12345 6789012- 12345678 90123-"
         ]
       }
     },
@@ -766,13 +766,13 @@
       "verify": "slack",
       "fixtures": {
         "valid": [
-          "xoxp-123 45678901 2-123456 789013-1 23456789 014-a1b2 c3d4e5f6 a7b8c9d0 e1f2a3b4 c5d6"
+          "xoxp-12345 6789012- 12345678 9013-123 45678901 4-a1b2c3 d4e5f6a7 b8c9d0e1 f2a3b4c5 d6"
         ],
         "invalid": [
           "xoxp-1-2-3-4"
         ],
         "truncated": [
-          "xoxp-123 45678901 2-123456 789013-1 23456789 014-"
+          "xoxp-12345 6789012- 12345678 9013-123 45678901 4-"
         ]
       }
     },
@@ -800,7 +800,7 @@
       "verify": null,
       "fixtures": {
         "valid": [
-          "xapp-1-A 1B2C3D4E 5F-12345 67890123 -abcdefg hijklmno pqrstuvw xyzAB"
+          "xapp-1-A1B 2C3D4E5F -1234567 890123-a bcdefghi jklmnopq rstuvwxy zAB"
         ],
         "invalid": [
           "xapp-1-2-3"
@@ -1044,7 +1044,7 @@
       "financial_exposure": "billable - charges/ refunds/ payouts",
       "fixtures": {
         "valid": [
-          "sk_live_ ABCDEFGH IJKLMNOP QRSTUVWX YZabcd"
+          "sk_live_AB CDEFGHIJ KLMNOPQR STUVWXYZ abcd"
         ],
         "invalid": [
           "sk_live_short"
@@ -1079,7 +1079,7 @@
       "verify": "stripe",
       "fixtures": {
         "valid": [
-          "rk_live_ ABCDEFGH IJKLMNOP QRSTUVWX YZabcd"
+          "rk_live_AB CDEFGHIJ KLMNOPQR STUVWXYZ abcd"
         ],
         "invalid": [
           "rk_live_short"
@@ -1115,7 +1115,7 @@
       "severity_hint": "informational",
       "fixtures": {
         "valid": [
-          "pk_live_ ABCDEFGH IJKLMNOP QRSTUVWX YZabcd"
+          "pk_live_AB CDEFGHIJ KLMNOPQR STUVWXYZ abcd"
         ],
         "invalid": [
           "pk_live_short"
@@ -1548,10 +1548,10 @@
       "financial_exposure": "billable",
       "fixtures": {
         "valid": [
-          "ABCDEFGH IJKLMNOP QRSTUVWX YZabcdef ghijklmn"
+          "ABCDEFGHIJ KLMNOPQR STUVWXYZ abcdefghijklmn"
         ],
         "invalid": [
-          "ABCDEFGH IJKLMNOP QRSTUVWX YZabcde"
+          "ABCDEFGHIJ KLMNOPQR STUVWXYZ abcde"
         ]
       }
     },
@@ -1583,10 +1583,10 @@
       "financial_exposure": "billable",
       "fixtures": {
         "valid": [
-          "ABCDEFGH IJKLMNOP QRSTUVWX YZabcdef"
+          "ABCDEFGHIJ KLMNOPQR STUVWXYZ abcdef"
         ],
         "invalid": [
-          "ABCDEFGH IJKLMNOP QRSTUVWX YZabcde"
+          "ABCDEFGHIJ KLMNOPQR STUVWXYZ abcde"
         ]
       }
     },
@@ -1653,7 +1653,7 @@
           "lin_ABCD EFGHIJKL MNOPQRST UVWXYZab cdefghij klmn"
         ],
         "invalid": [
-          "lin_ABCDEFGH IJKLMNOP QRSTUVWX YZabcdefghijklm"
+          "lin_ABCDEFGHIJ KLMNOPQR STUVWXYZ abcdefghijklm"
         ],
         "truncated": [
           "lin_9x2KpQ"

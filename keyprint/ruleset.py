@@ -49,7 +49,9 @@ class Rule:
             out = []
             for v in vals:
                 stripped = re.sub(r"\s+", "", v)
-                if stripped != v and not self.compiled.search(v) and self.compiled.search(stripped):
+                is_trunc = any(v.startswith(pfx) for pfx in self.prefixes)
+                if stripped != v and not self.compiled.search(v) and (
+                        self.compiled.search(stripped) or (is_trunc and not self.compiled.search(stripped))):
                     out.append(stripped)
                 else:
                     out.append(v)
