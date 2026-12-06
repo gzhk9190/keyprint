@@ -11,10 +11,12 @@ after detection:
 
 Zero runtime dependencies. Nothing leaves your machine by default. Ever.
 
-```
-pip install keyprint-cli        # or: pip install -e . from a clone
+"```
+pip install keyprint-cli
 keyprint explain <key-or-text>
 ```
+
+Live on PyPI: https:// pypi.org /project /keyprin t-cli/
 
 ## The trust premise
 
