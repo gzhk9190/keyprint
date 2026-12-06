@@ -166,36 +166,47 @@
       "id": "google-oauth-access-token",
       "provider": "google",
       "category": "cloud",
-      "title": "Google OAuth2 access token",
+      "title": "Google OAuth2 token (ya29. / AQ. access, 1// refresh)",
       "prefixes": [
-        "ya29."
+        "ya29.",
+        "AQ.",
+        "1//"
       ],
-      "pattern": "ya29\\.[0-9A-Za-z_-]{20,256}",
-      "min_length": 25,
-      "max_length": 261,
+      "pattern": "(ya29|AQ)\\.[0-9A-Za-z_-]{20,256}|1//[0-9A-Za-z_-]{40,260}",
+      "min_length": 23,
+      "max_length": 263,
       "checksum": null,
       "context": [
         "google.oauth2",
         "GOOGLE_OAUTH",
-        "gcloud"
+        "gcloud",
+        "google.o auth2.cr edential s",
+        "GOOGLE_A PPLICATI ON_CREDE NTIALS",
+        "GOOGLE_TOKEN"
       ],
       "capabilities": [
-        "short-lived OAuth2 bearer access to Google APIs per granted scopes"
+        "short-lived bearer access to Google APIs per granted scopes (access tokens); offline refresh capability (refresh tokens)"
       ],
       "revoke_url": "https:// myaccoun t.google .com/per missions",
       "docs_url": "https:// develope rs.googl e.com/id entity/p rotocols /oauth2",
       "verify": null,
       "fixtures": {
         "valid": [
-          "ya29.a0A fB_ABCDE FGHIJKLM NOPQRSTU VWXYZabc defghij"
+          "AQ.Ab8RN 6J8dOynB 1MkhlNnq Sw4F3-_E WAv1",
+          "ya29.a0A fB_ABCDE FGHIJKLM NOPQRSTU VWXYZabc defghij",
+          "1//04ABC DEFGHIJK LMNOPQRS TUVWXYZa bcdefghi jklmnopq rstuvwxy z0123456 789ab"
         ],
         "invalid": [
-          "ya29.short"
+          "AQ.short",
+          "ya29.x"
         ],
         "truncated": [
-          "ya29.a0AfB_byK2"
+          "AQ.Ab8RN6J8",
+          "ya29.a0AfB_byK2",
+          "1//04AbCdEf"
         ]
-      }
+      },
+      "distinctive": false
     },
     {
       "id": "aws-access-key-id",

@@ -257,7 +257,12 @@ class Engine:
             if not r.requires_context:
                 continue
             if r.min_length and r.max_length and r.min_length <= n <= r.max_length:
-                alts.append(f"{r.provider} ({r.id}, requires context: {', '.join(r.requires_context[:2])})")
+                # only plausible if the shape itself fits (prefix/charset),
+                # not merely the length
+                if r.compiled.search(token):
+                    alts.append(f"{r.provider} ({r.id}, requires context: {', '.join(r.requires_context[:2])})")
+        if not alts:
+            alts.append("no known format fits - vendor-specific or opaque token")
         return alts[:4]
 
     # ------------------------------------------------------------------

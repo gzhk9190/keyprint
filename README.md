@@ -106,7 +106,7 @@ from it.
 | gitlab | GitLab personal access token | `glpat-` | - | - |
 | google | GCP service account private key (JSON) | `(context)` | - | - |
 | google | Google API key (AIza) | `AIza` | - | yes |
-| google | Google OAuth2 access token | `ya29.` | - | - |
+| google | Google OAuth2 token (ya29. / AQ. access, 1// refresh) | `ya29.` | - | - |
 | groq | Groq API key | `gsk_` | - | - |
 | huggingface | Hugging Face access token | `hf_` | - | yes |
 | linear | Linear API key | `lin_` | - | - |

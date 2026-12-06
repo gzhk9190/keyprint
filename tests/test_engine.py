@@ -121,6 +121,25 @@ class TestEngineBasics(unittest.TestCase):
         trunc = self.engine.explain_truncated("eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJz")
         self.assertTrue(any(f.rule and f.rule.id == "jwt-oidc-token" for f in trunc))
 
+    def test_google_new_format_aq_token(self):
+        f = self._single("GOOGLE_TOKEN=AQ.Ab8RN6J8dOynB1MkhlNnqSw4F3-_EWAv1",
+                         "google-oauth-access-token")
+        self.assertEqual(f.confidence, "likely")
+
+    def test_google_refresh_token(self):
+        f = self._single("GCLOUD=1//04" + "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ab",
+                         "google-oauth-access-token")
+        self.assertIn(f.provider, ("google",))
+        self.assertIn(f.confidence, ("certain", "likely", "possible"))
+
+    def test_unknown_alternatives_honest(self):
+        text = "Zk9mQ2xP8vR4tWu7yB3nM6jH1cD5fG0aLsE2iQ8xY"
+        findings = [f for f in self.engine.scan_text(text) if f.provider == "unknown"]
+        self.assertTrue(findings)
+        alts = findings[0].alternatives
+        self.assertTrue(any("no known format fits" in a or "postgres" in a for a in alts),
+                        f"alternatives should be shape-filtered, got {alts}")
+
     def test_truncated_github(self):
         trunc = self.engine.explain_truncated("ghp_9x2KpQ")
         self.assertTrue(any(f.rule and f.rule.id == "github-classic-token" for f in trunc))
