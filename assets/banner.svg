@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b27"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f85149"/>
+      <stop offset="0.5" stop-color="#d29922"/>
+      <stop offset="1" stop-color="#58a6ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="16" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="6" rx="3" fill="url(#accent)"/>
+
+  <!-- wordmark -->
+  <text x="60" y="86" font-family="Consolas, 'Cascadia Code', monospace" font-size="52" font-weight="bold" fill="#e6edf3">keyprint</text>
+  <rect x="330" y="52" width="16" height="42" fill="#3fb950"/>
+  <text x="60" y="126" font-family="Segoe UI, sans-serif" font-size="19" fill="#8b949e">Offline attribution of API keys and secrets — whose is it, what does it unlock, is the service what it claims.</text>
+
+  <!-- terminal mock -->
+  <rect x="60" y="152" width="1080" height="112" rx="10" fill="#010409" stroke="#30363d"/>
+  <circle cx="86" cy="174" r="6" fill="#f85149"/><circle cx="108" cy="174" r="6" fill="#d29922"/><circle cx="130" cy="174" r="6" fill="#3fb950"/>
+  <text x="150" y="179" font-family="Consolas, monospace" font-size="15" fill="#8b949e">$ keyprint explain 'GITHUB_TOKEN=ghp_…'</text>
+
+  <text x="80" y="212" font-family="Consolas, monospace" font-size="15" fill="#f85149" font-weight="bold">ghp_01...Mbyp</text>
+  <text x="230" y="212" font-family="Consolas, monospace" font-size="15" fill="#f85149" font-weight="bold">GitHub token (classic)</text>
+  <text x="480" y="212" font-family="Consolas, monospace" font-size="15" fill="#f85149" font-weight="bold">(certain)</text>
+
+  <text x="80" y="238" font-family="Consolas, monospace" font-size="14" fill="#8b949e">evidence: prefix +30 (ghp_) | structure +25 | </text><text x="392" y="238" font-family="Consolas, monospace" font-size="14" fill="#3fb950">checksum +35 (github valid)</text><text x="640" y="238" font-family="Consolas, monospace" font-size="14" fill="#8b949e"> | context +20</text>
+
+  <text x="80" y="258" font-family="Consolas, monospace" font-size="14" fill="#d29922">capabilities: repo read/write; user identity; scopes via X-OAuth-Scopes</text>
+</svg>

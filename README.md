@@ -1,160 +1,172 @@
 # keyprint
 
-Offline attribution of API keys and secrets. Not another secret *scanner* —
-scanners detect strings; keyprint answers the three questions that matter
-after detection:
+<p align="center">
+  <img src="assets/banner.svg" alt="keyprint — offline attribution of API keys and secrets" width="100%">
+</p>
 
-1. **Whose is it?** provider, format, and — with authorized verification —
-   the owning identity.
-2. **What does it unlock?** capabilities, financial exposure, revocation path.
-3. **Is the service what it claims?** (fingerprinting — planned, see PLAN.md)
+<p align="center">
+  <a href="https://pypi.org/project/keyprint-cli/"><img alt="PyPI" src="https://img.shields.io/pypi/v/keyprint-cli?color=blue&label=pypi"></a>
+  <a href="https://pypi.org/project/keyprint-cli/"><img alt="Python" src="https://img.shields.io/pypi/pyversions/keyprint-cli"></a>
+  <a href="https://github.com/gzhk9190/keyprint/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/gzhk9190/keyprint/ci.yml?branch=main&label=tests"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-green"></a>
+  <img alt="Dependencies" src="https://img.shields.io/badge/dependencies-zero-success">
+  <img alt="Network" src="https://img.shields.io/badge/network%20calls-none%20by%20default-success">
+</p>
+
+**Not another secret scanner.** Scanners detect strings. keyprint answers the three
+questions that matter *after* detection:
+
+1. **Whose is it?** — provider, format, confidence, and (for keys you own) the owning identity
+2. **What does it unlock?** — capabilities, financial exposure, and the exact revocation path
+3. **What breaks if I rotate it?** — every consumer across `.env`, source, CI, Docker,
+   Terraform, and Kubernetes, as an ordered pre-revocation runbook
 
 Zero runtime dependencies. Nothing leaves your machine by default. Ever.
 
-"```
+```bash
 pip install keyprint-cli
-keyprint explain <key-or-text>
 ```
 
-Live on PyPI: https://pypi.org/project/keyprint-cli/
+---
 
-## The trust premise
+## Demo
 
-- **No network by default.** `explain` and `scan` are fully offline.
-- **Verification is gated.** `keyprint verify` calls provider endpoints —
-  read-only, declared side effects printed *before* the call — but refuses to
-  run without `--authorized-owner` attesting the key is yours. Batch runs are
-  hard-capped. This tool will not become a credential-stuffing kit.
-- **Redaction by default.** Output shows `sk-ant…4f2a`; full secrets only
-  with `--show-secret`.
-- **Local audit trail.** Every verification call is appended to
-  `~/.keyprint/audit.jsonl` (no secrets in it) so "we only hit read-only
-  endpoints" is a provable statement.
+```
+$ keyprint explain 'GITHUB_TOKEN=ghp_0123…'
+ghp_01...Mbyp  GitHub token (classic) (certain)
+  evidence: prefix +30 (ghp_) | structure +25 (length 40) | checksum +35 (github valid) | context +20 (GITHUB_TOKEN)
+  capabilities: repo read/write (ghp_); user identity (gho_); scopes visible via X-OAuth-Scopes
+  revoke: https://github.com/settings/tokens
+```
+
+Truncated attribution — the workflow researchers actually have. You found
+`sk-ant-…` in a screenshot. You can't verify a fragment; you don't need to:
+
+```
+$ keyprint explain 'sk-ant-api03-Uv2xKp9wLm'
+sk-ant...9wLm  Anthropic API key (possible)
+  evidence: prefix +15 (sk-ant- (truncated attribution)) | visible-shape +0 (16 chars visible, charset plausible)
+  note: truncated key - attribution from prefix + shape; verification impossible
+```
+
+Rotation planning — revoke without taking prod down at 2 a.m.:
+
+```
+$ keyprint rotate "sk_live_…" --tree .
+rotation plan: sk_liv...abcd  stripe (stripe-secret-key)
+
+  1. REVOKE at the provider
+     - Dashboard -> Developers -> API keys -> 'Roll' the secret key
+     - Review Dashboard -> Logs and Payments for charges you did not make
+     - Check for webhooks added by an attacker (Developers -> Webhooks)
+
+  2. PURGE the literal secret from these files (it is committed!)
+     .env:2  [secret-literal]  sk_liv...abcd (literal!)
+  4. UPDATE CI pipelines (also fix org/repo secrets, not just files)
+     .github/workflows/ci.yml:10  [ci]  STRIPE_SECRET_KEY: ${{ secrets.STRIPE_SECRET_KEY }}
+  8. VERIFY code readers pick up the new credential
+     src/billing.py:3  [code]  client = openai(api_key=os.getenv("STRIPE_SECRET_KEY"))
+
+  WARNING: secret appears as a literal 1 time(s) in the tree.
+     After rotation, purge git history too: git filter-repo --replace-text
+```
+
+## How it decides
+
+Weighted evidence, never a bare label. A tier is always printed with its evidence:
+
+| Signal | Weight | Notes |
+|---|---|---|
+| distinctive prefix | +30 | provider-unique (`sk-ant-`, `xoxb-`, `sk_live_`) |
+| structure match | +25 | length + charset per rule |
+| **checksum valid** | **+35** | GitHub CRC, Discord snowflake, JWT segmentation — near-decisive |
+| checksum failed | −30 | downgrades rather than eliminates |
+| context boost | +20 | env-var names, `Authorization: Bearer`, file paths |
+
+Tiers: `certain` ≥ 80 · `likely` ≥ 55 · `possible` ≥ 30 · else `unknown`.
+Ambiguity is reported, never resolved by guessing. High-entropy strings no rule
+claims get an honest `unknown` with shape-filtered alternatives.
 
 ## Commands
 
 | Command | What it does | Network |
 |---|---|---|
-| `keyprint explain TEXT` | attribute one key from an argument or stdin; handles truncated keys (`sk-ant-…`, `ghp_9x2…`) | never |
+| `keyprint explain TEXT` | attribute one key (arg or stdin); handles truncated keys | never |
 | `keyprint scan PATH…` | scan files/directories; `--git-history` scans all commit history | never |
-| `keyprint verify KEY` | liveness + identity + scopes for keys **you own** (liveness taxonomy distinguishes revoked from IP-blocked) | gated |
-| `keyprint fingerprint --endpoint URL --key K` | probe plan (offline) or live model fingerprinting behind an OpenAI-compatible endpoint — detects service substitution and hidden egress | gated |
-| `keyprint rotate KEY` | pre-rotation runbook: every consumer of the key across .env, source, CI, Docker, Terraform, k8s — ordered steps so revocation doesn't break prod | never |
-| `keyprint rotate --scan-json report.json --tree .` | rotation plans for every finding in a scan report | never |
-| `keyprint rules list` / `export --format gitleaks\|trufflehog\|semgrep\|nuclei\|keyprint` | inspect/export the corpus — keyprint as upstream for scanners you already run | never |
-| `keyprint selftest` | run all bundled fixtures against the engine | never |
+| `keyprint rotate KEY` | pre-rotation runbook: what breaks if this key is revoked | never |
+| `keyprint rotate --scan-json report.json` | rotation plans for every finding in a scan | never |
+| `keyprint verify KEY` | liveness + identity + scopes for keys **you own** | gated |
+| `keyprint fingerprint --endpoint URL` | probe plan (offline) / model fingerprinting behind a reseller endpoint | gated |
+| `keyprint rules export --format gitleaks\|trufflehog\|semgrep\|nuclei` | the corpus as rules for scanners you already run | never |
+| `keyprint selftest` | 151 fixture checks against the engine | never |
 
-Formats: `--format text|json|sarif|markdown`. SARIF drops straight into
-GitHub code scanning. CI gate: `keyprint scan . --fail-on-findings`.
+Formats: `--format text|json|sarif|markdown`. SARIF drops straight into GitHub
+code scanning. CI gate: `keyprint scan . --fail-on-findings`.
 
-Output is color-coded by confidence tier (red/bold = `certain`, yellow =
-`likely`, cyan = `possible`, dim = `unknown`, magenta = `placeholder`).
-Color is automatic on TTYs and off for pipes/CI; override with `--no-color`
-or the standard `NO_COLOR` env var (`FORCE_COLOR=1` forces it on).
+Output is color-coded by confidence tier (bold red `certain`, yellow `likely`,
+cyan `possible`, dim `unknown`, magenta `placeholder`); automatic on TTYs,
+clean for pipes — `--no-color`, `NO_COLOR`, `FORCE_COLOR` supported.
 
-## How attribution works
+## Coverage — 53 rules
 
-Weighted evidence, never a bare label:
+Full table: [`docs/COVERAGE.md`](docs/COVERAGE.md). Highlights:
 
+| Provider | Credential | Checksum | Verifiable |
+|---|---|---|---|
+| GitHub | classic PAT / fine-grained PAT | CRC32 | ✅ |
+| AWS | access key ID / secret | — | ✅ STS |
+| Anthropic / OpenAI / Google / Groq / Mistral / Cohere / … | API keys | — | partial |
+| Stripe | secret / restricted / publishable | — | ✅ |
+| Slack / Discord / Telegram | bot & user tokens | Discord snowflake | ✅ Slack |
+| GitLab / npm / PyPI / Sentry / Notion / Linear / … | tokens | — | — |
+
+*The rule corpus is data. New providers are one JSON block plus fixtures — PRs welcome.*
+
+## The trust premise
+
+- **No network by default.** `explain`, `scan`, `rotate`, `rules` are fully offline.
+- **Verification is gated.** `verify` calls provider endpoints (read-only, declared
+  side effects printed *before* the call) but refuses to run without
+  `--authorized-owner`. Batch runs hard-capped at 10/run.
+- **Redaction by default.** Secrets render as `sk-ant…4f2a`; full output only with `--show-secret`.
+- **Local audit trail.** Every verification call is appended to `~/.keyprint/audit.jsonl`
+  (secret-free) so "we only hit read-only endpoints" is a provable statement.
+
+**Will never be built:** a hosted paste-your-key service; verification of keys you
+don't own; bulk credential checking; key cracking; training-data extraction probes.
+
+## Accuracy, measured
+
+Every fixture is checked in CI; the benchmark harness regenerates a synthetic
+corpus (10 positives + 10 format-matched negatives per rule) and reports
+precision/recall. Current: **151/151 fixtures, recall 1.00, specificity 1.00**
+(seed 1337). Run it yourself: `keyprint selftest && python bench/run.py`.
+
+## Installation
+
+```bash
+pip install keyprint-cli          # PyPI
+# or from source
+git clone https://github.com/gzhk9190/keyprint && cd keyprint
+pip install -e .                  # stdlib-only runtime; build tools only for dev
 ```
-$ keyprint explain 'GITHUB_TOKEN=ghp_0123456789ABCDEFGHIJKLMNOPQRST 4PMbyp'
-ghp_01...Mbyp  GitHub token (classic) (certain)
-  evidence: prefix +30 (ghp_) | structure +25 (length 40...) | checksum +35 (github valid) | context +20 (GITHUB_TOKEN)
-  capabilities: repo read/write; user identity; scopes visible via X-OAuth-Scopes
-  revoke: https://github.com/settings/tokens
-```
 
-- **checksums**: GitHub's CRC-based token checksum, Discord's embedded
-  snowflake, JWT header segmentation — a valid checksum is near-decisive;
-  a failed one *downgrades* rather than eliminates.
-- **context fusion**: env-var names, `Authorization: Bearer`, file paths
-  disambiguate generic shapes (`sk-` could be OpenAI or DeepSeek; the
-  surrounding `DEEPSEEK_API_KEY=` settles it).
-- **placeholder suppression**: `YOUR_API_KEY`, `xxxx…`, documentation
-  samples (`AKIAIOSFODNN7EXAMPLE`) are classified, not reported.
-- **honest unknowns**: high-entropy strings no rule claims are reported as
-  `unknown` with classified alternatives — never force-fit.
-- **truncated attribution**: `sk-ant-api03-…` in a screenshot identifies
-  Anthropic without ever holding a usable secret.
+Requires Python ≥ 3.10. Windows / macOS / Linux.
 
-## Measured accuracy
+## Contributing
 
-Bundled selftest: 146/146 fixture checks across 53 rules
-(`keyprint selftest`). Synthetic benchmark (10 positives + 10 negatives per
-rule, seed 1337, `bench/run.py`): mean recall 1.00, mean specificity 1.00.
-The benchmark harness is the accuracy claim; the README table regenerates
-from it.
+Rules are data and contributions are the fastest way to help — see
+[CONTRIBUTING.md](CONTRIBUTING.md). A new provider is one JSON block: pattern,
+prefixes, capabilities, revoke URL, and fixtures. Engine work (scoring, new
+checksums) is equally welcome; CI gates everything on the fixture suite and the
+benchmark, so regressions cannot land quietly.
 
-## Coverage (53 rules)
+## Security
 
-| Provider | Credential | Prefix | Checksum | Verifiable |
-|---|---|---|---|---|
-<!-- COVERAGE -->
-| anthropic | Anthropic API key | `sk-ant-` | - | yes |
-| aws | AWS access key ID | `AKIA` | - | yes |
-| aws | AWS secret access key | `(context)` | - | yes |
-| azure | Azure storage account connection string | `(context)` | - | - |
-| braintree | PayPal Braintree access token | `access_token$` | - | - |
-| cloudflare | Cloudflare API token (scoped) | `(context)` | - | - |
-| cloudflare | Cloudflare Global API key | `(context)` | - | - |
-| cohere | Cohere API key | `(context)` | - | - |
-| database | MongoDB connection string with password | `(context)` | - | - |
-| database | PostgreSQL connection string with password | `(context)` | - | - |
-| datadog | Datadog API key | `(context)` | - | - |
-| deepseek | DeepSeek API key | `(context)` | - | - |
-| digitalocean | DigitalOcean personal access token | `dop_v1_` | - | - |
-| discord | Discord bot token | `(context)` | checksum | - |
-| figma | Figma personal access token | `figd_` | - | - |
-| fireworks | Fireworks AI API key | `fw_` | - | - |
-| generic-crypto | PGP private key block | `-----BEGIN PGP PRIVATE KEY` | - | - |
-| generic-crypto | SSH private key | `-----BEGIN OPENSSH PRIVATE KEY` | - | - |
-| generic-jwt | JSON Web Token | `(context)` | checksum | - |
-| github | GitHub personal access token (fine-grained) | `github_pat_` | - | yes |
-| github | GitHub token (classic) | `ghp_` | checksum | yes |
-| gitlab | GitLab OAuth application secret / token | `gloas-` | - | - |
-| gitlab | GitLab personal access token | `glpat-` | - | - |
-| google | GCP service account private key (JSON) | `(context)` | - | - |
-| google | Google API key (AIza) | `AIza` | - | yes |
-| google | Google OAuth2 token (ya29. / AQ. access, 1// refresh) | `ya29.` | - | - |
-| groq | Groq API key | `gsk_` | - | - |
-| huggingface | Hugging Face access token | `hf_` | - | yes |
-| linear | Linear API key | `lin_` | - | - |
-| mailgun | Mailgun API key | `(context)` | - | - |
-| mistral | Mistral AI API key | `(context)` | - | - |
-| notion | Notion integration token | `secret_` | - | - |
-| npm | npm access token | `npm_` | - | - |
-| openai | OpenAI API key (legacy) | `sk-` | - | yes |
-| openai | OpenAI project API key | `sk-proj-` | - | yes |
-| openrouter | OpenRouter API key | `sk-or-` | - | - |
-| perplexity | Perplexity API key | `pplx-` | - | - |
-| pypi | PyPI upload token | `pypi-` | - | - |
-| sendgrid | SendGrid API key | `SG.` | - | - |
-| sentry | Sentry auth token | `sntrys_` | - | - |
-| shopify | Shopify access token (shpat/shpss/shpca) | `shpat_` | - | - |
-| slack | Slack app-level token | `xapp-` | - | - |
-| slack | Slack bot token | `xoxb-` | - | yes |
-| slack | Slack incoming webhook URL | `https://hooks.slack.com/services/` | - | - |
-| slack | Slack user token | `xoxp-` | - | yes |
-| square | Square access token | `sq0atp-` | - | - |
-| stripe | Stripe publishable key | `pk_live_` | - | - |
-| stripe | Stripe restricted API key | `rk_live_` | - | yes |
-| stripe | Stripe secret API key | `sk_live_` | - | yes |
-| telegram | Telegram bot token | `(context)` | - | - |
-| together | Together AI API key | `together_` | - | - |
-| twilio | Twilio API key (SID) | `SK` | - | yes |
-| xai | xAI (Grok) API key | `xai-` | - | - |
-<!-- /COVERAGE -->
-
-## Threat model / non-goals
-
-- No hosted paste-your-key service.
-- No verification of keys you don't own.
-- No bulk validation above 10/run, ever, without an explicit flag that says
-  you understand that bulk checking is credential stuffing's signature.
-- No key cracking, no training-data extraction probes.
-- Fingerprinting probes are benign-by-construction behavioural suites.
+See [SECURITY.md](SECURITY.md). In short: this tool never sends a secret anywhere
+except provider endpoints you explicitly authorize; if you find a way it could,
+that's a bug worth reporting.
 
 ## License
 
-Apache-2.0. See PLAN.md for the full roadmap (rotation-impact analysis,
-signed attestation, rule-pack repo, WASM page, fingerprint reference corpus).
+[Apache-2.0](LICENSE) — the patent grant matters for a security tool.
