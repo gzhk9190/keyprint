@@ -65,6 +65,39 @@ def cmd_explain(args) -> int:
     return 0
 
 
+# ----------------------------------------------------------------- rotate
+def cmd_rotate(args) -> int:
+    from .rotate import build_plan, plan_from_json_report, render_plan
+    from .style import paint, BOLD, RED, DIM
+    tree = args.tree or "."
+    plans = []
+    if args.scan_json:
+        plans = plan_from_json_report(args.scan_json, tree)
+        if not plans:
+            print("no findings with rules in that scan report; nothing to rotate.")
+            return 1
+    else:
+        engine = _engine(args)
+        findings = engine.scan_text(args.key, file="<arg>")
+        if not findings or all(f.rule is None for f in findings):
+            findings = engine.explain_truncated(args.key)
+        real = [f for f in findings if f.rule and f.confidence in ("certain", "likely", "possible")]
+        if not real:
+            print("cannot rotate: input does not match any known credential format.")
+            return 1
+        best = max(real, key=lambda f: f.score.value)
+        plans = [build_plan(best, tree)]
+    if args.format == "text":
+        for plan in plans:
+            print(render_plan(plan))
+            print()
+        print(paint("reminder: rotate replacement FIRST, revoke LAST. Ordering is deliberate.", DIM))
+    else:
+        import json as _json
+        print(_json.dumps([p.to_dict() for p in plans], indent=2))
+    return 0
+
+
 # ------------------------------------------------------------------- scan
 def cmd_scan(args) -> int:
     engine = _engine(args)
@@ -225,6 +258,13 @@ def build_parser() -> argparse.ArgumentParser:
     ep.add_argument("--all", action="store_true", help="include placeholder findings")
     common(ep)
     ep.set_defaults(func=cmd_explain)
+
+    rp2 = sub.add_parser("rotate", help="pre-rotation runbook: what breaks if this key is revoked")
+    rp2.add_argument("key", nargs="?", help="the key to rotate (or omit with --scan-json)")
+    rp2.add_argument("--scan-json", help="a keyprint --format json scan report to plan for all findings")
+    rp2.add_argument("--tree", default=".", help="project tree to analyze for consumers (default: cwd)")
+    common(rp2)
+    rp2.set_defaults(func=cmd_rotate)
 
     sp = sub.add_parser("scan", help="scan files/directories (offline)")
     sp.add_argument("paths", nargs="+", help="files or directories; '-' for stdin")

@@ -39,6 +39,8 @@ Live on PyPI: https:// pypi.org /project /keyprin t-cli/
 | `keyprint scan PATH…` | scan files/directories; `--git-history` scans all commit history | never |
 | `keyprint verify KEY` | liveness + identity + scopes for keys **you own** (liveness taxonomy distinguishes revoked from IP-blocked) | gated |
 | `keyprint fingerprint --endpoint URL --key K` | probe plan (offline) or live model fingerprinting behind an OpenAI-c ompatibl e endpoint — detects service substitution and hidden egress | gated |
+| `keyprint rotate KEY` | pre-rotation runbook: every consumer of the key across .env, source, CI, Docker, Terraform, k8s — ordered steps so revocation doesn't break prod | never |
+| `keyprint rotate --scan-json report.json --tree .` | rotation plans for every finding in a scan report | never |
 | `keyprint rules list` / `export --format gitleaks\|trufflehog\|semgrep\|nuclei\|keyprint` | inspect/export the corpus — keyprint as upstream for scanners you already run | never |
 | `keyprint selftest` | run all bundled fixtures against the engine | never |
 

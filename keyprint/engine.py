@@ -120,6 +120,7 @@ class Engine:
     def scan_text(self, text: str, file: str = "<input>", context_window: int = 2) -> list[Finding]:
         findings: list[Finding] = []
         lines = text.splitlines()
+        claimed_global: list[tuple[int, int]] = []
 
         for i, line in enumerate(lines):
             window = "\n".join(lines[max(0, i - context_window): i + context_window + 1])
@@ -137,8 +138,9 @@ class Engine:
                         self._score_match(rule, token, line, window, i + 1, start + 1, file, truncated=False)
                     )
                     claimed_spans.append((start, start + len(token)))
+                    claimed_global.append((i, start, start + len(token)))
 
-        findings.extend(self._entropy_fallback(lines, claimed_spans, file))
+        findings.extend(self._entropy_fallback(lines, claimed_global, file))
         return self._dedupe(findings)
 
     def _score_match(
@@ -222,15 +224,15 @@ class Engine:
     # ------------------------------------------------------------------
     # high-entropy fallback for strings no rule claims
     # ------------------------------------------------------------------
-    def _entropy_fallback(self, lines: list[str], claimed: list[tuple[int, int]], file: str) -> list[Finding]:
-        def overlaps(start: int, end: int) -> bool:
-            return any(not (end <= s or start >= e) for s, e in claimed)
+    def _entropy_fallback(self, lines: list[str], claimed: list[tuple], file: str) -> list[Finding]:
+        def overlaps(lineno: int, start: int, end: int) -> bool:
+            return any(not (end <= s or start >= e) and ln == lineno for ln, s, e in claimed)
 
         out = []
         for i, line in enumerate(lines):
             for m in _TOKEN_RE.finditer(line):
                 start = m.start()
-                if overlaps(start, start + len(m.group(0))):
+                if overlaps(i, start, start + len(m.group(0))):
                     continue
                 token = m.group(0)
                 if is_placeholder(token) or len(token) < 20:
