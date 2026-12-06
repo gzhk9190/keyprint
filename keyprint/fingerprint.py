@@ -96,8 +96,8 @@ REFERENCE_BANK = {
     "deepseek": {"json_strict": 0.5, "logprobs": False, "refusal": "minimal", "max_tokens": "soft"},
     "qwen": {"json_strict": 0.5, "logprobs": False, "refusal": "minimal", "max_tokens": "soft"},
 }
-SEED_NOTE = ("reference bank contains family-level SEED profiles - regenerate with "
-             "`keyprint fingerprint build-corpus` before trusting version-level verdicts")
+SEED_NOTE = ("reference bank contains family-level SEED profiles - build a real bank with "
+             "`keyprint fingerprint --record-transcript` + `--build-corpus` before trusting version-level verdicts")
 
 
 def _chat(endpoint: str, key: str, messages: list, *, logprobs: bool = False,
@@ -198,8 +198,13 @@ def run_probes(endpoint: str, key: str, model: str = "") -> tuple[list[ProbeResu
     return results, egress_detected
 
 
-def score(results: list[ProbeResult], claimed: str | None) -> FingerprintVerdict:
-    """Log-odds posterior over the reference bank; inconclusive when margins thin."""
+def score(results: list[ProbeResult], claimed: str | None, bank: dict | None = None) -> FingerprintVerdict:
+    """Log-odds posterior; uses a corpus-built bank when one exists, else the
+    family-level seed profiles. Inconclusive when margins are thin."""
+    if bank is None:
+        bank = load_default_bank()
+    if bank:
+        return score_with_bank(results, claimed, bank)
     obs: dict = {}
     for r in results:
         obs.update(r.observed)
@@ -260,6 +265,48 @@ def _family_of(model: str) -> str | None:
     if "gpt" in low:
         return "openai-gpt"
     return None
+
+
+def score_with_bank(results: list[ProbeResult], claimed: str | None, bank: dict) -> FingerprintVerdict:
+    """Distribution-based scoring against a corpus-built reference bank.
+    Falls back conceptually: k-sample likelihoods replace the seed-profile
+    point estimates. Family posterior drives the verdict; version posterior
+    is reported as a signal line."""
+    from . import corpus as C
+
+    session_rows = [{"probe": r.probe, "outcome": r.observed} for r in results if r.observed]
+    post = C.score_against_bank(session_rows, bank)
+    fam_p = post["family_posterior"]
+    best = max(fam_p, key=fam_p.get)
+    sorted_p = sorted(fam_p.values(), reverse=True)
+    margin = sorted_p[0] - (sorted_p[1] if len(sorted_p) > 1 else 0.0)
+    conf = fam_p[best]
+
+    mismatch = False
+    if claimed:
+        claimed_family = _family_of(claimed)
+        mismatch = bool(claimed_family and best != claimed_family and conf >= 0.5)
+
+    signals = [f"{r.probe}: {r.observed}" for r in results if r.observed]
+    model_p = post["model_posterior"]
+    if model_p:
+        mbest = max(model_p, key=model_p.get)
+        signals.append(f"version-estimate: {mbest} (p={model_p[mbest]:.2f})")
+    return FingerprintVerdict(
+        backend=best, confidence=conf, margin=margin,
+        inconclusive=conf < C.INCONCLUSIVE or margin < 0.15,
+        novel=conf < C.NOVEL_THRESHOLD, signals=signals, claimed=claimed, mismatch=mismatch,
+        egress_detected=any(r.observed.get("fetched") for r in results if r.probe == "egress-check"),
+    )
+
+
+def load_default_bank() -> dict | None:
+    """Corpus-built reference bank, if the user has one (corpus program output)."""
+    try:
+        from . import corpus as C
+        return C.load_bank()
+    except Exception:
+        return None
 
 
 def fingerprint_gate(owner: str | None, allow_network: bool) -> None:

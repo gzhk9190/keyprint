@@ -154,12 +154,82 @@ def cmd_verify(args) -> int:
 # ------------------------------------------------------------ fingerprint
 def cmd_fingerprint(args) -> int:
     from . import fingerprint as F
-    if args.build_corpus:
-        print("corpus builder: collects reference transcripts from official endpoints.")
-        print("planned flow: authenticate per provider -> run the probe suite over each")
-        print("model id -> hash requests/responses -> sign manifest -> append to bank.")
-        print("not implemented in 0.1; see PLAN.md section 8.")
+    from . import corpus as C
+
+    if getattr(args, "record_transcript", None):
+        rows = C.ingest_transcript(args.record_transcript)
+        path = C.save_rows(rows)
+        signed = ""
+        try:
+            m = C.sign_manifest(C.load_rows())
+            signed = f", manifest signed ({m['count']} rows, {len(m['models'])} models)"
+        except RuntimeError:
+            signed = ", corpus UNSIGNED (set KEYPRINT_CORPUS_KEY to sign)"
+        print(f"ingested {len(rows)} row(s) -> {path}{signed}")
+        print("provenance per row: request/response SHA-256, system-prompt hash, request_id")
         return 0
+
+    if getattr(args, "corpus_stats", False):
+        n, problems = C.verify_corpus()
+        rows = C.load_rows()
+        src = f"{n} rows in {C.CORPUS_DIR}"
+        synthetic = False
+        if not rows:
+            rows = C.synthetic_corpus()
+            synthetic = True
+            src = f"no corpus on disk - SYNTHETIC fixture corpus ({len(rows)} rows, seed 1337)"
+        print(src)
+        for p in problems:
+            print(f"  WARNING: {p}")
+        mi = C.mutual_information(rows)
+        kept = C.select_probes(rows)
+        print(f"\nprobe discrimination (mutual information, bits){' - SYNTHETIC' if synthetic else ''}:")
+        for probe, v in mi.items():
+            keep = "keep" if (probe, v) in kept or any(p == probe for p, _ in kept) else "PRUNE"
+            print(f"  {probe:24s} {v:6.3f}  {keep}")
+        print(f"\nselection: keep {len(kept)} probe(s) at MI >= 0.05 (20 sharp > 200 blunt)")
+        return 0
+
+    if getattr(args, "eval_corpus", False):
+        rows = C.load_rows()
+        synthetic = not rows
+        if synthetic:
+            rows = C.synthetic_corpus()
+        label = "SYNTHETIC fixture corpus - pipeline verification only" if synthetic else "recorded corpus"
+        print(f"accuracy eval on {label} ({len(rows)} rows, {len(C.sessions_from_rows(rows))} sessions)")
+        print()
+        cw = C.eval_closed_world(rows)
+        print(cw.render())
+        print()
+        families = sorted({r["family"] for r in rows})
+        for fam in families:
+            ow = C.eval_open_world(rows, fam)
+            print(ow.render())
+            print()
+        if synthetic:
+            print("these numbers validate the pipeline, not the probes.")
+            print("real numbers: record transcripts from endpoints you own ->")
+            print("  keyprint fingerprint --record-transcript captures.json")
+            print("  keyprint fingerprint --eval   (re-run on the recorded corpus)")
+        return 0
+
+    if args.build_corpus:
+        rows = C.load_rows()
+        synthetic = not rows
+        if synthetic:
+            rows = C.synthetic_corpus()
+        bank = C.build_bank(rows)
+        path = C.save_bank(bank)
+        src = "SYNTHETIC (seed profiles + noise)" if synthetic else "recorded corpus"
+        print(f"reference bank built from {src}: {len(bank['families'])} families, "
+              f"{len(bank['models'])} models, {bank['n_rows']} rows -> {path}")
+        if synthetic:
+            print("the bank now carries seed-profile distributions; scoring uses them")
+            print("automatically. Rebuild from real transcripts to trust version-level verdicts.")
+        else:
+            print("scoring now uses k-sample distributions from your recorded corpus.")
+        return 0
+
     if not args.allow_network:
         print(f"probe plan (offline; nothing will be called): {F.TOTAL_CALLS} requests")
         for p in F.PROBE_PLAN:
@@ -292,7 +362,10 @@ def build_parser() -> argparse.ArgumentParser:
     fp.add_argument("--claims", default=None, help="model name the seller claims to serve")
     fp.add_argument("--authorized-owner", help="ownership attestation")
     fp.add_argument("--allow-network", action="store_true", help="execute live probes (default: plan only)")
-    fp.add_argument("--build-corpus", action="store_true", help="reference-corpus builder info")
+    fp.add_argument("--build-corpus", action="store_true", help="build reference_bank.json from recorded rows (synthetic if none)")
+    fp.add_argument("--record-transcript", metavar="FILE", help="ingest a recorded probe transcript (JSON) into the corpus")
+    fp.add_argument("--corpus-stats", action="store_true", help="corpus verification + probe mutual-information table")
+    fp.add_argument("--eval", dest="eval_corpus", action="store_true", help="accuracy eval: top-1, ECE, open-world rejection")
     fp.set_defaults(func=cmd_fingerprint)
 
     rp = sub.add_parser("rules", help="inspect or export the rule corpus")

@@ -142,6 +142,37 @@ corpus (10 positives + 10 format-matched negatives per rule) and reports
 precision/recall. Current: **151/151 fixtures, recall 1.00, specificity 1.00**
 (seed 1337). Run it yourself: `keyprint selftest && python bench/run.py`.
 
+### The fingerprint corpus program
+
+Nobody in this space publishes reproducible accuracy. The fingerprinting side
+has the same discipline, as a runnable pipeline (`keyprint/corpus.py`):
+
+```bash
+# record transcripts from endpoints YOU own (raw requests/responses are
+# hashed, never stored; rows are HMAC-signed with KEYPRINT_CORPUS_KEY)
+keyprint fingerprint --record-transcript captures.json
+
+# verify provenance offline + see which probes actually discriminate
+keyprint fingerprint --corpus-stats        # per-probe mutual information (bits)
+
+# build the reference bank - scoring switches to k-sample distributions
+keyprint fingerprint --build-corpus
+
+# publish the numbers: top-1, ECE + reliability curve, open-world rejection
+keyprint fingerprint --eval
+```
+
+Methodology, enforced by the code: probe selection by measured mutual
+information (uninformative probes are pruned, not kept for vibes); percentile-
+calibrated open-set rejection (a novel backend must fit every known family
+worse than known sessions typically fit their best family, MI-weighted);
+entire families withheld from bank construction to measure generalisation;
+hierarchical family → version posteriors with an explicit inconclusive band;
+and signed manifests so any row in the corpus can be independently verified
+offline. Without a recorded corpus, `--eval` runs on a clearly-labelled
+SYNTHETIC fixture corpus so the pipeline itself is CI-verifiable — the honest
+alternative to publishing invented numbers.
+
 ## Installation
 
 ```bash
