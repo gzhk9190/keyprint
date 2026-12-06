@@ -16,11 +16,13 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, checksum
+from . import __version__, style
 from .engine import Engine
 from .report import RENDERERS
 from .ruleset import load_rules
 from .scanner import scan_git_history, scan_path, scan_stdin
+
+from .style import BOLD, CYAN, DIM, GREEN, MAGENTA, RESET, YELLOW, paint
 
 
 def _engine(args) -> Engine:
@@ -43,18 +45,21 @@ def cmd_explain(args) -> int:
             return 1
         for f in findings:
             secret = f.token if args.show_secret else f.redacted
-            print(f"{secret}  {f.title} ({f.confidence})")
-            print(f"  evidence: {f.score.render_evidence()}")
+            tok_c, lbl_c = style.tier_colors(f.confidence)
+            print(paint(secret, tok_c) + "  " + paint(f.title, lbl_c)
+                  + paint(f" ({f.confidence})", DIM)
+                  + (paint(" [PLACEHOLDER]", MAGENTA) if f.placeholder else ""))
+            print(paint(f"  evidence: {f.score.render_evidence()}", DIM))
             if f.alternatives:
-                print(f"  also consistent with: {', '.join(f.alternatives)}")
+                print(paint(f"  also consistent with: {', '.join(f.alternatives)}", DIM))
             if f.capabilities():
-                print(f"  capabilities: {'; '.join(f.capabilities())}")
+                print(paint(f"  capabilities: ", DIM) + paint("; ".join(f.capabilities()), YELLOW))
             if f.financial_exposure():
-                print(f"  financial exposure: {f.financial_exposure()}")
+                print(paint(f"  financial exposure: ", DIM) + paint(f.financial_exposure(), YELLOW))
             if f.revoke_url():
-                print(f"  revoke: {f.revoke_url()}")
+                print(paint("  revoke: ", DIM) + paint(f.revoke_url(), GREEN))
             if f.truncated:
-                print("  note: truncated key - attribution from prefix + shape; verification impossible")
+                print(paint("  note: truncated key - attribution from prefix + shape; verification impossible", DIM))
     else:
         print(RENDERERS[args.format](findings, args.show_secret))
     return 0
@@ -204,6 +209,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="keyprint",
                                 description="Offline attribution of API keys and secrets.")
     p.add_argument("--version", action="version", version=f"keyprint {__version__}")
+    p.add_argument("--no-color", action="store_true",
+                   help="disable colored output (also honors NO_COLOR; auto-off when piped)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     def common(sp):
@@ -267,6 +274,8 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    style.enable_windows_ansi()
+    style.set_enabled(style.decide() and not getattr(args, "no_color", False))
     return args.func(args)
 
 

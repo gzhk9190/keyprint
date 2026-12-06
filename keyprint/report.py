@@ -6,6 +6,8 @@ import json as _json
 from datetime import datetime, timezone
 
 from .engine import Finding
+from . import style
+from .style import BOLD, CYAN, DIM, GREEN, MAGENTA, YELLOW, paint
 
 TIER_ORDER = {"certain": 0, "likely": 1, "possible": 2, "unknown": 3, "placeholder": 4}
 
@@ -19,21 +21,25 @@ def render_text(findings: list[Finding], show_secret: bool = False) -> str:
         by_file.setdefault(f.file, []).append(f)
     for file, group in by_file.items():
         group.sort(key=lambda f: (f.line_number, TIER_ORDER.get(f.confidence, 9)))
-        lines.append(file)
+        lines.append(paint(file, BOLD))
         for f in group:
             secret = f.token if show_secret else f.redacted
-            lines.append(f"  L{f.line_number}:{f.column}  {secret}")
-            lines.append(f"      {f.title} ({f.confidence})")
+            tok_c, lbl_c = style.tier_colors(f.confidence)
+            lines.append("  " + paint(f"L{f.line_number}:{f.column}", DIM) + "  " + paint(secret, tok_c))
+            label = paint(f"{f.title}", lbl_c) + paint(f" ({f.confidence})", DIM)
+            if f.placeholder:
+                label += paint(" [PLACEHOLDER]", MAGENTA)
+            lines.append("      " + label)
             if f.evidence:
-                lines.append(f"      evidence: {f.score.render_evidence()}")
+                lines.append(paint(f"      evidence: {f.score.render_evidence()}", DIM))
             if f.alternatives:
-                lines.append(f"      also consistent with: {', '.join(f.alternatives)}")
+                lines.append(paint(f"      also consistent with: {', '.join(f.alternatives)}", DIM))
             if f.capabilities():
-                lines.append(f"      capabilities: {'; '.join(f.capabilities())}")
+                lines.append(paint("      capabilities: ", DIM) + paint("; ".join(f.capabilities()), YELLOW))
             if f.financial_exposure():
-                lines.append(f"      financial exposure: {f.financial_exposure()}")
+                lines.append(paint("      financial exposure: ", DIM) + paint(f.financial_exposure(), YELLOW))
             if f.revoke_url():
-                lines.append(f"      revoke: {f.revoke_url()}")
+                lines.append(paint("      revoke: ", DIM) + paint(f.revoke_url(), GREEN))
             lines.append("")
     return "\n".join(lines)
 

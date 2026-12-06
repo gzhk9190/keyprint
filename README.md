@@ -43,6 +43,11 @@ keyprint explain <key-or-text>
 Formats: `--format text|json|sarif|markdown`. SARIF drops straight into
 GitHub code scanning. CI gate: `keyprint scan . --fail-on-findings`.
 
+Output is color-coded by confidence tier (red/bold = `certain`, yellow =
+`likely`, cyan = `possible`, dim = `unknown`, magenta = `placeholder`).
+Color is automatic on TTYs and off for pipes/CI; override with `--no-color`
+or the standard `NO_COLOR` env var (`FORCE_COLOR=1` forces it on).
+
 ## How attribution works
 
 Weighted evidence, never a bare label:
