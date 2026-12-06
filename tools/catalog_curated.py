@@ -152,4 +152,17 @@ CURATED: dict[str, tuple[str, list[str]]] = {
     "applitools": ("Applitools", ["APPLITOOLS_API_KEY"]),
     "qase": ("Qase", ["QASE_API_TOKEN"]),
     "testrail": ("TestRail", []),
+    # --- margin block: documented env conventions ---------------------------
+    "pushover": ("Pushover", ["PUSHOVER_USER_KEY", "PUSHOVER_API_TOKEN"]),
+    "zapier": ("Zapier", ["ZAPIER_NLA_KEY"]),
+    "n8n": ("n8n", ["N8N_API_KEY"]),
+    "supabase": ("Supabase", ["SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_ANON_KEY"]),
+    "appwrite": ("Appwrite", ["APPWRITE_API_KEY"]),
+    "strapi": ("Strapi", ["STRAPI_API_TOKEN"]),
+    "calendly": ("Calendly", ["CALENDLY_API_TOKEN"]),
+    "namecheap": ("Namecheap", ["NAMECHEAP_API_KEY", "NAMECHEAP_API_USER"]),
+    "godaddy": ("GoDaddy", ["GODADDY_API_KEY", "GODADDY_API_SECRET"]),
+    "dnsimple": ("DNSimple", ["DNSIMPLE_API_TOKEN"]),
+    "vultr": ("Vultr", ["VULTR_API_KEY"]),
+    "hasura": ("Hasura", ["HASURA_GRAPHQL_ADMIN_SECRET"]),
 }

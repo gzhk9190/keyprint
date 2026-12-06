@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import fnmatch
 import subprocess
 import sys
 from pathlib import Path
@@ -25,26 +26,38 @@ def _looks_binary(chunk: bytes) -> bool:
     return b"\x00" in chunk or chunk.count(b"\xff") > len(chunk) * 0.3
 
 
-def iter_files(paths: list[str]) -> list[Path]:
+def _excluded(path: Path, patterns: list[str] | None) -> bool:
+    if not patterns:
+        return False
+    posix = path.as_posix()
+    name = path.name
+    for pat in patterns:
+        if fnmatch.fnmatch(posix, pat) or fnmatch.fnmatch(name, pat) or pat.rstrip("/") in posix:
+            return True
+    return False
+
+
+def iter_files(paths: list[str], exclude: list[str] | None = None) -> list[Path]:
     out: list[Path] = []
     for p in paths:
         path = Path(p)
         if path.is_file():
-            out.append(path)
+            if not _excluded(path, exclude):
+                out.append(path)
         elif path.is_dir():
             for f in path.rglob("*"):
-                if f.is_file() and not any(part in SKIP_DIRS for part in f.parts):
+                if f.is_file() and not any(part in SKIP_DIRS for part in f.parts)                         and not _excluded(f, exclude):
                     out.append(f)
     return out
 
 
-def scan_path(engine: Engine, target: str) -> list[Finding]:
+def scan_path(engine: Engine, target: str, exclude: list[str] | None = None) -> list[Finding]:
     findings: list[Finding] = []
     path = Path(target)
     if path.is_dir():
-        files = iter_files([target])
+        files = iter_files([target], exclude)
     else:
-        files = [path]
+        files = [] if _excluded(path, exclude) else [path]
     for f in files:
         try:
             if f.stat().st_size > MAX_FILE_BYTES:

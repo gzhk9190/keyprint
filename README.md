@@ -243,6 +243,40 @@ pip install -e .                  # stdlib-only runtime; build tools only for de
 
 Requires Python ≥ 3.10. Windows / macOS / Linux.
 
+## Use it in CI
+
+The repo ships a composite action — one block, no Docker build:
+
+```yaml
+# .github/workflows/secret-scan.yml
+name: secret-scan
+on: [push, pull_request]
+permissions:
+  security-events: write   # SARIF upload
+  contents: read
+jobs:
+  keyprint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # full history: analyze reports provenance per secret
+      - uses: gzhk9190/keyprint@v0.3.1
+        with:
+          paths: '.'
+          min-confidence: 'possible'   # certain | likely | possible
+          exclude: 'tests/* docs/*'
+          fail-on-findings: 'true'
+          upload-sarif: 'true'         # findings appear in the Security tab
+```
+
+What the action does: installs `keyprint-cli` (zero runtime dependencies, no
+network calls by the tool itself), scans, uploads SARIF to code scanning, and
+posts the **deep-analysis report** — intent, provenance, exposure, explainable
+severity — to the job summary. Findings fail the build so a leaked key cannot
+merge quietly; `fail-on-findings: 'false'` turns it advisory. Keyprint scans
+its own repository nightly with the same action (`.github/workflows/selfscan.yml`)
+— the dogfood is public.
+
 ## Contributing
 
 Rules are data and contributions are the fastest way to help — see

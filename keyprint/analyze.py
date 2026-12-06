@@ -290,12 +290,13 @@ def summarize(cards: list[AnalysisCard]) -> str:
     return "\n".join(lines)
 
 
-def analyze_path(engine, target: str, *, min_confidence: str = "possible") -> list[AnalysisCard]:
+def analyze_path(engine, target: str, *, min_confidence: str = "possible",
+                 exclude: list[str] | None = None) -> list[AnalysisCard]:
     """Full deep analysis over a path: scan -> classify -> provenance -> severity."""
     from .scanner import scan_path
     from .rotate import scan_consumers
 
-    findings = [f for f in scan_path(engine, target)
+    findings = [f for f in scan_path(engine, target, exclude=exclude)
                 if not f.truncated and _tier_rank(f.confidence) >= _tier_rank(min_confidence)]
     repo_root = find_repo_root(Path(target).resolve() if Path(target).exists() else Path.cwd())
 

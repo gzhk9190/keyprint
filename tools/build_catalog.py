@@ -246,7 +246,10 @@ def parse_trufflehog(path: Path) -> list[str]:
 # ---------------------------------------------------------------------------
 
 CATALOG_SHAPE = r"[A-Za-z0-9_\-]{16,120}"
-CATALOG_PREDICATES = ["[0-9]", "[a-z]"]
+CATALOG_PREDICATES = ["[0-9]", "[a-z]",
+                      # reject kebab/snake-case identifiers (rule ids, env names)
+                      # unless the token is hex-ish (UUIDs, hex keys stay valid)
+                      r"(?i:^[0-9a-f\-]+$)|^(?!(?:[a-z0-9]+[-_])+[a-z0-9]+$)"]
 
 
 def collect_provider_names(sources: Path) -> dict[str, str]:

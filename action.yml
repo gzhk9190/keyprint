@@ -1,0 +1,105 @@
+name: 'keyprint scan'
+description: >
+  Offline attribution and deep analysis of API keys and secrets.
+  Scans the repository, uploads SARIF to code scanning, posts a deep-analysis
+  summary (intent, provenance, exposure, explainable severity) to the job
+  summary, and fails the build when secrets are found.
+branding:
+  icon: 'shield'
+  color: 'red'
+
+inputs:
+  paths:
+    description: 'Paths to scan (space-separated)'
+    required: false
+    default: '.'
+  version:
+    description: 'keyprint-cli version to install (empty = latest from PyPI)'
+    required: false
+    default: ''
+  min-confidence:
+    description: 'Minimum confidence to report: possible | likely | certain'
+    required: false
+    default: 'possible'
+  fail-on-findings:
+    description: 'Fail the job when findings exist'
+    required: false
+    default: 'true'
+  upload-sarif:
+    description: 'Upload SARIF results to GitHub code scanning'
+    required: false
+    default: 'true'
+  exclude:
+    description: 'Glob patterns to skip (space-separated), e.g. "tests/* docs/*"'
+    required: false
+    default: ''
+
+outputs:
+  findings:
+    description: 'Number of findings reported (0 if none)'
+    value: ${{ steps.count.outputs.findings }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Install keyprint
+      shell: bash
+      run: |
+        if [ -n "${{ inputs.version }}" ]; then
+          python -m pip install --quiet --disable-pip-version-check "keyprint-cli==${{ inputs.version }}"
+        else
+          python -m pip install --quiet --disable-pip-version-check keyprint-cli
+        fi
+        keyprint --version
+
+    - name: Scan (SARIF)
+      shell: bash
+      run: |
+        EXCLUDE_ARGS=""
+        for pat in ${{ inputs.exclude }}; do
+          EXCLUDE_ARGS="$EXCLUDE_ARGS --exclude '$pat'"
+        done
+        set +e
+        eval keyprint scan ${{ inputs.paths }} $EXCLUDE_ARGS --min-confidence ${{ inputs.min-confidence }} --format sarif "\> keyprint-results.sarif"
+        echo "KEYPRINT_EXIT=$?" >> "$GITHUB_ENV"
+        echo "KEYPRINT_FINDINGS=$(python -c "import json;print(len(json.load(open('keyprint-results.sarif'))['runs'][0]['results']))" 2>/dev/null || echo 0)" >> "$GITHUB_ENV"
+        set -e
+
+    - id: count
+      name: Expose findings count
+      shell: bash
+      run: echo "findings=$KEYPRINT_FINDINGS" >> "$GITHUB_OUTPUT"
+
+    - name: Deep analysis to job summary
+      shell: bash
+      run: |
+        {
+          echo "## keyprint deep analysis"
+          EXCLUDE_ARGS=""
+          for pat in ${{ inputs.exclude }}; do
+            EXCLUDE_ARGS="$EXCLUDE_ARGS --exclude '$pat'"
+          done
+          eval keyprint analyze ${{ inputs.paths }} $EXCLUDE_ARGS --min-confidence ${{ inputs.min-confidence }} --format markdown
+        } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null \
+          || keyprint scan ${{ inputs.paths }} --min-confidence ${{ inputs.min-confidence }} --format markdown >> "$GITHUB_STEP_SUMMARY" 2>/dev/null \
+          || echo "(deep analysis unavailable)" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload SARIF to code scanning
+      if: ${{ inputs.upload-sarif == 'true' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: keyprint-results.sarif
+
+    - name: Gate
+      if: ${{ inputs.fail-on-findings == 'true' }}
+      shell: bash
+      run: |
+        if [ "${KEYPRINT_EXIT:-0}" != "0" ]; then
+          echo "::error::keyprint found secrets - see the job summary and the Security tab. Rotation runbooks: 'keyprint rotate <key>'."
+          exit 1
+        fi
+        echo "keyprint: no secrets found (min-confidence: ${{ inputs.min-confidence }})"

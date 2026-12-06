@@ -5,3 +5,9 @@ build/
 dist/
 .keyprint/
 .pypirc
+dist/
+build/
+*.egg-info/
+__pycache__/
+bench/results.json
+.venv/

@@ -108,7 +108,7 @@ def cmd_scan(args) -> int:
         if p == "-":
             findings.extend(scan_stdin(engine))
         else:
-            findings.extend(scan_path(engine, p))
+            findings.extend(scan_path(engine, p, exclude=args.exclude))
     min_rank = {"placeholder": 0, "unknown": 1, "possible": 2, "likely": 3, "certain": 4}
     floor = min_rank[args.min_confidence]
     findings = [f for f in findings if min_rank.get(f.confidence, 0) >= floor] if not args.all else findings
@@ -120,7 +120,8 @@ def cmd_scan(args) -> int:
 def cmd_analyze(args) -> int:
     from . import analyze as A
     engine = _engine(args)
-    cards = A.analyze_path(engine, args.paths[0], min_confidence=args.min_confidence)
+    cards = A.analyze_path(engine, args.paths[0], min_confidence=args.min_confidence,
+                           exclude=getattr(args, "exclude", None))
     if args.format == "json":
         import json as _json
         out = []
@@ -385,6 +386,8 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("--all", action="store_true", help="report placeholder findings too")
     sp.add_argument("--git-history", action="store_true", help="also scan full git history of the first path")
     sp.add_argument("--fail-on-findings", action="store_true", help="exit 1 when findings above threshold exist (CI)")
+    sp.add_argument("--exclude", action="append", default=[],
+                    help="glob patterns to skip (repeatable); matches path or filename")
     common(sp)
     sp.set_defaults(func=cmd_scan)
 
@@ -392,6 +395,8 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("paths", nargs="+", help="files or directories to analyze")
     ap.add_argument("--min-confidence", choices=["unknown", "possible", "likely", "certain"],
                     default="possible")
+    ap.add_argument("--exclude", action="append", default=[],
+                    help="glob patterns to skip (repeatable); matches path or filename")
     ap.add_argument("--fail-on-critical", action="store_true", help="exit 1 when critical findings exist (CI)")
     common(ap)
     ap.set_defaults(func=cmd_analyze)

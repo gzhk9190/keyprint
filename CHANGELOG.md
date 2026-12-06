@@ -4,6 +4,24 @@ All notable changes to keyprint are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning follows [SemVer](https://semver.org/).
 
+## [0.3.1] — action + hardening
+
+### Added
+- **GitHub Action** (`action.yml`): composite action — install, scan, SARIF to
+  code scanning, deep-analysis markdown to the job summary, findings gate
+  (`fail-on-findings`), pinning via `version:` input; the repo self-scans
+  nightly with it (`.github/workflows/selfscan.yml`)
+- `scan --exclude PATTERN` / `analyze --exclude PATTERN` (repeatable globs;
+  matched against path or filename) — standard suppression for test fixtures
+  and generated artifacts, exposed as the action's `exclude:` input
+
+### Fixed
+- **Crash**: dedupe's ambiguity pass raised on entropy-fallback findings
+  (`'NoneType' has no attribute 'id'`) when a fallback and a rule claimed the
+  same span - affected `scan` on catalog-scale rule sets
+- Snake/kebab-case identifiers (rule ids, env names like `database_url`) no
+  longer match the generic catalog shape; hex tokens and UUIDs stay valid
+
 ## [0.3.0] — scale: 1,500+ providers
 
 ### Added

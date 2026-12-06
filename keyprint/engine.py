@@ -467,8 +467,10 @@ class Engine:
             winner = group[0]
             others = [g for g in group[1:] if g.confidence != "placeholder"]
             if others:
-                winner.alternatives = [f"{g.provider} ({g.rule.id})" for g in others]
-                winner.claims = [{"provider": g.provider, "rule": g.rule.id, "score": g.score.value} for g in group]
+                winner.alternatives = [f"{g.provider} ({g.rule.id if g.rule else 'entropy-fallback'})" for g in others]
+                winner.claims = [{"provider": g.provider,
+                                  "rule": g.rule.id if g.rule else None,
+                                  "score": g.score.value} for g in group]
                 evidence = Evidence("ambiguous", WEIGHTS["ambiguous"],
                                     "also claimed by: " + ", ".join(winner.alternatives))
                 winner.score = Score(winner.score.tier, winner.score.value + WEIGHTS["ambiguous"],

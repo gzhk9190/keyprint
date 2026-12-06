@@ -1,0 +1,36 @@
+# Dogfood: keyprint scans its own repository with its own action.
+# This is the CI proof that the action works end-to-end (install, scan,
+# SARIF upload, deep analysis) and that the corpus stays clean of live-looking
+# secrets - fixtures are whitespace-split at rest and excluded by the loader.
+
+name: self-scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 3 * * *'   # nightly, catches corpus regressions
+  workflow_dispatch:
+
+permissions:
+  security-events: write   # SARIF upload
+  contents: read
+
+jobs:
+  keyprint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history: analyze reports per-secret provenance
+
+      - uses: ./
+        with:
+          paths: '.'
+          min-confidence: 'possible'
+          fail-on-findings: 'true'
+          upload-sarif: 'true'
+          # the rule corpus ships synthetic format-true fixtures by design;
+          # scanning them would flag the tool on its own test data
+          exclude: 'keyprint/rules/data/* tests/*'
