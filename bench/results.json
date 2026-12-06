@@ -1,0 +1,330 @@
+{
+  "seed": 1337,
+  "rules": 53,
+  "positives_per_rule": 10,
+  "negatives_per_rule": 10,
+  "recall_mean": 1.0,
+  "specificity_mean": 1.0,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "per_rule": [
+    {
+      "rule": "openai-legacy-key",
+      "provider": "openai",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "openai-project-key",
+      "provider": "openai",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "anthropic-api-key",
+      "provider": "anthropic",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "google-api-key",
+      "provider": "google",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "google-oauth-access-token",
+      "provider": "google",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "aws-access-key-id",
+      "provider": "aws",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "aws-secret-access-key",
+      "provider": "aws",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "azure-storage-connection-string",
+      "provider": "azure",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "gcp-service-account-json",
+      "provider": "google",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "digitalocean-pat",
+      "provider": "digitalocean",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cloudflare-global-api-key",
+      "provider": "cloudflare",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cloudflare-api-token",
+      "provider": "cloudflare",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "github-classic-token",
+      "provider": "github",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "github-fine-grained-pat",
+      "provider": "github",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "gitlab-pat",
+      "provider": "gitlab",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "gitlab-oauth-token",
+      "provider": "gitlab",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "npm-access-token",
+      "provider": "npm",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "pypi-upload-token",
+      "provider": "pypi",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "jwt-oidc-token",
+      "provider": "generic-jwt",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "slack-bot-token",
+      "provider": "slack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "slack-user-token",
+      "provider": "slack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "slack-app-level-token",
+      "provider": "slack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "slack-incoming-webhook",
+      "provider": "slack",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "discord-bot-token",
+      "provider": "discord",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "telegram-bot-token",
+      "provider": "telegram",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "twilio-api-key",
+      "provider": "twilio",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "sendgrid-api-key",
+      "provider": "sendgrid",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "mailgun-api-key",
+      "provider": "mailgun",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "stripe-secret-key",
+      "provider": "stripe",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "stripe-restricted-key",
+      "provider": "stripe",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "stripe-publishable-key",
+      "provider": "stripe",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "braintree-access-token",
+      "provider": "braintree",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "square-access-token",
+      "provider": "square",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "shopify-admin-token",
+      "provider": "shopify",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "huggingface-token",
+      "provider": "huggingface",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "groq-api-key",
+      "provider": "groq",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "xai-api-key",
+      "provider": "xai",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "deepseek-api-key",
+      "provider": "deepseek",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "openrouter-api-key",
+      "provider": "openrouter",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "together-api-key",
+      "provider": "together",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "fireworks-api-key",
+      "provider": "fireworks",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "perplexity-api-key",
+      "provider": "perplexity",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "cohere-api-key",
+      "provider": "cohere",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "mistral-api-key",
+      "provider": "mistral",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "notion-integration-token",
+      "provider": "notion",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "linear-api-key",
+      "provider": "linear",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "figma-token",
+      "provider": "figma",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "sentry-auth-token",
+      "provider": "sentry",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "datadog-api-key",
+      "provider": "datadog",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "ssh-private-key",
+      "provider": "generic-crypto",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "pgp-private-key",
+      "provider": "generic-crypto",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "postgres-connection-uri",
+      "provider": "database",
+      "recall": 1.0,
+      "specificity": 1.0
+    },
+    {
+      "rule": "mongodb-connection-uri",
+      "provider": "database",
+      "recall": 1.0,
+      "specificity": 1.0
+    }
+  ]
+}

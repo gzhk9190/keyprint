@@ -1,0 +1,274 @@
+"""keyprint command-line interface.
+
+Subcommands:
+  explain      attribute one key from an argument or stdin (offline)
+  scan         scan files/directories (offline)
+  verify       authorized liveness check of keys you own (networked, gated)
+  fingerprint  model fingerprinting plan or run (gated)
+  rules        list / export the rule corpus
+  selftest     run the built-in fixture suite against the engine
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from . import __version__, checksum
+from .engine import Engine
+from .report import RENDERERS
+from .ruleset import load_rules
+from .scanner import scan_git_history, scan_path, scan_stdin
+
+
+def _engine(args) -> Engine:
+    return Engine(load_rules(getattr(args, "rules", None)))
+
+
+# ---------------------------------------------------------------- explain
+def cmd_explain(args) -> int:
+    engine = _engine(args)
+    text = args.text if args.text else sys.stdin.read()
+    findings = engine.scan_text(text, file="<input>")
+    trunc = engine.explain_truncated(text)
+    if trunc:
+        # truncated attribution outranks the generic unknown fallback
+        findings = [f for f in findings if f.provider != "unknown"] + trunc
+    if args.format == "text":
+        if not findings:
+            print("no attribution: input does not match any known credential format "
+                  "and is not a truncated key.")
+            return 1
+        for f in findings:
+            secret = f.token if args.show_secret else f.redacted
+            print(f"{secret}  {f.title} ({f.confidence})")
+            print(f"  evidence: {f.score.render_evidence()}")
+            if f.alternatives:
+                print(f"  also consistent with: {', '.join(f.alternatives)}")
+            if f.capabilities():
+                print(f"  capabilities: {'; '.join(f.capabilities())}")
+            if f.financial_exposure():
+                print(f"  financial exposure: {f.financial_exposure()}")
+            if f.revoke_url():
+                print(f"  revoke: {f.revoke_url()}")
+            if f.truncated:
+                print("  note: truncated key - attribution from prefix + shape; verification impossible")
+    else:
+        print(RENDERERS[args.format](findings, args.show_secret))
+    return 0
+
+
+# ------------------------------------------------------------------- scan
+def cmd_scan(args) -> int:
+    engine = _engine(args)
+    findings: list = []
+    if args.git_history:
+        findings.extend(scan_git_history(engine, args.paths[0]))
+    for p in args.paths:
+        if p == "-":
+            findings.extend(scan_stdin(engine))
+        else:
+            findings.extend(scan_path(engine, p))
+    min_rank = {"placeholder": 0, "unknown": 1, "possible": 2, "likely": 3, "certain": 4}
+    floor = min_rank[args.min_confidence]
+    findings = [f for f in findings if min_rank.get(f.confidence, 0) >= floor] if not args.all else findings
+    print(RENDERERS[args.format](findings, args.show_secret))
+    return 1 if (args.fail_on_findings and findings) else 0
+
+
+# ----------------------------------------------------------------- verify
+def cmd_verify(args) -> int:
+    from . import verify as V
+    keys: list[tuple[str, str]] = []  # (provider, key)
+    for item in args.keys:
+        if ":" in item and item.split(":", 1)[0] in V.SPECS:
+            provider, key = item.split(":", 1)
+        elif args.provider:
+            provider, key = args.provider, item
+        else:
+            sys.stderr.write(f"cannot infer provider for key {item[:6]}…; pass --provider or provider:key\n")
+            return 2
+        keys.append((provider, key))
+    V.ownership_gate(len(keys), args.authorized_owner, args.yes, args.i_know_this_is_bulk)
+    rc = 0
+    for provider, key in keys:
+        spec = V.SPECS[provider]
+        print(f"[{provider}] about to call: {spec.describe()}")
+        try:
+            result = V.verify_key(provider, key, basic=args.basic)
+        except ConnectionError as e:
+            print(f"[{provider}] {e}")
+            rc = 1
+            continue
+        hint = key[:6] + "…" + key[-4:] if len(key) > 12 else "****"
+        print(result.render(hint))
+        if result.liveness in ("valid",):
+            print("  action: no action needed (your key)")
+        elif result.liveness in ("revoked-or-invalid",):
+            print("  action: rotate if you expected this key to be valid")
+        print()
+    print(f"audit log (local only): {V.AUDIT_LOG}")
+    return rc
+
+
+# ------------------------------------------------------------ fingerprint
+def cmd_fingerprint(args) -> int:
+    from . import fingerprint as F
+    if args.build_corpus:
+        print("corpus builder: collects reference transcripts from official endpoints.")
+        print("planned flow: authenticate per provider -> run the probe suite over each")
+        print("model id -> hash requests/responses -> sign manifest -> append to bank.")
+        print("not implemented in 0.1; see PLAN.md section 8.")
+        return 0
+    if not args.allow_network:
+        print(f"probe plan (offline; nothing will be called): {F.TOTAL_CALLS} requests")
+        for p in F.PROBE_PLAN:
+            print(f"  {p['id']:22s} x{p['calls']}  {p['desc']}")
+        print(f"\nreference families: {', '.join(F.REFERENCE_BANK)}")
+        print(f"note: {F.SEED_NOTE}")
+        print("\nto run live: add --allow-network (requires --authorized-owner)")
+        return 0
+    F.fingerprint_gate(args.authorized_owner, args.allow_network)
+    results, egress = F.run_probes(args.endpoint, args.key, args.model)
+    verdict = F.score(results, args.claims)
+    key_hint = args.key[:6] + "…" + args.key[-4:] if len(args.key) > 12 else "****"
+    print(verdict.render(args.endpoint, key_hint))
+    return 0 if not verdict.inconclusive else 3
+
+
+# ------------------------------------------------------------------ rules
+def cmd_rules(args) -> int:
+    rules = load_rules(args.rules)
+    if args.rules_cmd == "list":
+        for r in rules:
+            cs = f" checksum={r.checksum}" if r.checksum else ""
+            ver = f" verifiable" if r.verify else ""
+            print(f"{r.provider:16s} {r.id:34s}{cs}{ver}")
+        print(f"\n{len(rules)} rules")
+    elif args.rules_cmd == "export":
+        from .export import export_rules
+        print(export_rules(rules, args.format))
+    return 0
+
+
+# --------------------------------------------------------------- selftest
+def cmd_selftest(args) -> int:
+    engine = _engine(args)
+    total = passed = 0
+    failures = []
+    table = []
+    for rule in engine.rules:
+        ctx = f"{rule.context[0]}=" if rule.context else ""
+        for fx in rule.fixtures.get("valid", []):
+            total += 1
+            found = engine.scan_text(f"{ctx}{fx}")
+            hit = next((f for f in found if f.rule and f.rule.id == rule.id
+                        and f.confidence in ("certain", "likely")), None)
+            if hit:
+                passed += 1
+            else:
+                confs = ", ".join(f"{f.rule.id}:{f.confidence}" if f.rule else "entropy-fallback" for f in found) or "none"
+                failures.append(f"  MISS {rule.id}: {fx[:20]}… got [{confs}]")
+        for fx in rule.fixtures.get("invalid", []):
+            total += 1
+            found = engine.scan_text(f"{ctx}{fx}")
+            bad = next((f for f in found if f.rule and f.rule.id == rule.id
+                        and f.confidence in ("certain", "likely")), None)
+            if not bad:
+                passed += 1
+            else:
+                failures.append(f"  FALSE-POSITIVE {rule.id}: {fx[:20]}… scored {bad.confidence}")
+        for fx in rule.fixtures.get("truncated", []):
+            if not fx:
+                continue
+            total += 1
+            found = engine.explain_truncated(fx)
+            hit = next((f for f in found if f.rule and f.rule.id == rule.id), None)
+            if hit:
+                passed += 1
+            else:
+                failures.append(f"  TRUNC-MISS {rule.id}: {fx[:20]}…")
+        table.append((rule.provider, rule.id, bool(rule.checksum), bool(rule.verify)))
+    print(f"selftest: {passed}/{total} fixture checks passed ({len(table)} rules)")
+    if failures:
+        print("failures:")
+        print("\n".join(failures))
+        return 1
+    return 0
+
+
+# ------------------------------------------------------------------- parser
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="keyprint",
+                                description="Offline attribution of API keys and secrets.")
+    p.add_argument("--version", action="version", version=f"keyprint {__version__}")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def common(sp):
+        sp.add_argument("--rules", action="append", default=[],
+                        help="extra rule file or directory (layered over the bundled corpus)")
+        sp.add_argument("--format", choices=["text", "json", "sarif", "markdown"], default="text")
+        sp.add_argument("--show-secret", action="store_true",
+                        help="print full secrets (default: redacted to last 4)")
+
+    ep = sub.add_parser("explain", help="attribute one key (offline)")
+    ep.add_argument("text", nargs="?", help="key or text containing a key; stdin if omitted")
+    ep.add_argument("--all", action="store_true", help="include placeholder findings")
+    common(ep)
+    ep.set_defaults(func=cmd_explain)
+
+    sp = sub.add_parser("scan", help="scan files/directories (offline)")
+    sp.add_argument("paths", nargs="+", help="files or directories; '-' for stdin")
+    sp.add_argument("--min-confidence", choices=["placeholder", "unknown", "possible", "likely", "certain"],
+                    default="possible")
+    sp.add_argument("--all", action="store_true", help="report placeholder findings too")
+    sp.add_argument("--git-history", action="store_true", help="also scan full git history of the first path")
+    sp.add_argument("--fail-on-findings", action="store_true", help="exit 1 when findings above threshold exist (CI)")
+    common(sp)
+    sp.set_defaults(func=cmd_scan)
+
+    vp = sub.add_parser("verify", help="authorized liveness check (networked, gated)")
+    vp.add_argument("keys", nargs="+", help="KEY or provider:KEY items")
+    vp.add_argument("--provider", help="provider for keys given without a provider: prefix")
+    vp.add_argument("--basic", help="base64 user:pass for providers needing Basic auth (e.g. twilio)")
+    vp.add_argument("--authorized-owner", help="ownership attestation (your identity)")
+    vp.add_argument("--yes", action="store_true", help="skip confirmation prompt")
+    vp.add_argument("--i-know-this-is-bulk", action="store_true", help="allow >10 verifications per run")
+    vp.set_defaults(func=cmd_verify)
+
+    fp = sub.add_parser("fingerprint", help="model fingerprinting behind an endpoint")
+    fp.add_argument("--endpoint", help="OpenAI-compatible base URL")
+    fp.add_argument("--key", help="API key for the endpoint")
+    fp.add_argument("--model", default="", help="model id to request (if required by endpoint)")
+    fp.add_argument("--claims", default=None, help="model name the seller claims to serve")
+    fp.add_argument("--authorized-owner", help="ownership attestation")
+    fp.add_argument("--allow-network", action="store_true", help="execute live probes (default: plan only)")
+    fp.add_argument("--build-corpus", action="store_true", help="reference-corpus builder info")
+    fp.set_defaults(func=cmd_fingerprint)
+
+    rp = sub.add_parser("rules", help="inspect or export the rule corpus")
+    rsub = rp.add_subparsers(dest="rules_cmd", required=True)
+    lp = rsub.add_parser("list")
+    common(lp)
+    xp = rsub.add_parser("export")
+    xp.add_argument("--format", choices=["gitleaks", "trufflehog", "semgrep", "nuclei", "keyprint"], required=True)
+    xp.add_argument("--out", help="write to file instead of stdout")
+    xp.add_argument("--rules", action="append", default=[])
+    xp.set_defaults(func=cmd_rules, format="text")
+    rp.set_defaults(func=cmd_rules)
+
+    st = sub.add_parser("selftest", help="run built-in fixture checks against the engine")
+    common(st)
+    st.set_defaults(func=cmd_selftest)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

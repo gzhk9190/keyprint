@@ -1,0 +1,1892 @@
+{
+  "schema_version": 1,
+  "rules": [
+    {
+      "id": "openai-legacy-key",
+      "provider": "openai",
+      "category": "llm",
+      "title": "OpenAI API key (legacy)",
+      "prefixes": [
+        "sk-"
+      ],
+      "pattern": "sk-[A-Za-z0-9]{48}",
+      "min_length": 51,
+      "max_length": 51,
+      "checksum": null,
+      "context": [
+        "OPENAI_API_KEY",
+        "openai.api_key",
+        "Authorization: Bearer sk-"
+      ],
+      "capabilities": [
+        "chat completions",
+        "embeddings",
+        "images",
+        "audio",
+        "files",
+        "fine-tuning"
+      ],
+      "revoke_url": "https:// platform .openai. com/api- keys",
+      "docs_url": "https:// platform .openai. com/docs /api-ref erence/a uthentic ation",
+      "verify": "openai",
+      "financial_exposure": "billable",
+      "fixtures": {
+        "valid": [
+          "sk-abcde fghijklm nopqrstu vwxyzABC DEFGHIJK LMNOPQRS TUV"
+        ],
+        "invalid": [
+          "sk-abcde fghijklm nopqrstu vwxYZABC DEFGHIJK LM"
+        ],
+        "truncated": [
+          "sk-a1b2c3d4e5"
+        ]
+      }
+    },
+    {
+      "id": "openai-project-key",
+      "provider": "openai",
+      "category": "llm",
+      "title": "OpenAI project API key",
+      "prefixes": [
+        "sk-proj-"
+      ],
+      "pattern": "sk-proj-[A-Za-z0-9_-]{40,140}",
+      "min_length": 49,
+      "max_length": 149,
+      "checksum": null,
+      "context": [
+        "OPENAI_API_KEY",
+        "openai.api_key",
+        "Authorization: Bearer sk-"
+      ],
+      "capabilities": [
+        "chat completions",
+        "embeddings",
+        "images",
+        "audio",
+        "files",
+        "fine-tuning",
+        "project admin"
+      ],
+      "revoke_url": "https:// platform .openai. com/api- keys",
+      "docs_url": "https:// platform .openai. com/docs /api-ref erence/a uthentic ation",
+      "verify": "openai",
+      "financial_exposure": "billable",
+      "fixtures": {
+        "valid": [
+          "sk-proj- abcdefgh ijklmnop qrstuvwx yz012345 6789ABCD EFGHIJkl mnop"
+        ],
+        "invalid": [
+          "sk-proj-short"
+        ],
+        "truncated": [
+          "sk-proj-4KZTv2"
+        ]
+      }
+    },
+    {
+      "id": "anthropic-api-key",
+      "provider": "anthropic",
+      "category": "llm",
+      "title": "Anthropic API key",
+      "prefixes": [
+        "sk-ant-"
+      ],
+      "pattern": "sk-ant-[a-z0-9]{2,10}-[A-Za-z0-9_-]{80,120}",
+      "min_length": 95,
+      "max_length": 140,
+      "checksum": null,
+      "context": [
+        "ANTHROPI C_API_KE Y",
+        "x-api-key",
+        "anthropic.api_key"
+      ],
+      "capabilities": [
+        "messages",
+        "models",
+        "files",
+        "batches",
+        "prompt caching"
+      ],
+      "revoke_url": "https:// console. anthropi c.com/se ttings/k eys",
+      "docs_url": "https:// docs.ant hropic.c om/en/ap i/gettin g-starte d",
+      "verify": "anthropic",
+      "financial_exposure": "billable",
+      "fixtures": {
+        "valid": [
+          "sk-ant-a pi03-ABC DEFGHIJK LMNOPQRS TUVWXYZa bcdefghi jklmnopq rstuvwxy z0123456 789_-AbC dEfGhIjK lMnOpQrS tUvWxYz0 12345678 9AbCdEfG h"
+        ],
+        "invalid": [
+          "sk-ant-a pi03-sho rt"
+        ],
+        "truncated": [
+          "sk-ant-a pi03-Uv2 xKp"
+        ]
+      }
+    },
+    {
+      "id": "google-api-key",
+      "provider": "google",
+      "category": "cloud",
+      "title": "Google API key (AIza)",
+      "prefixes": [
+        "AIza"
+      ],
+      "pattern": "AIza[0-9A-Za-z_-]{35}",
+      "min_length": 39,
+      "max_length": 39,
+      "checksum": null,
+      "context": [
+        "GOOGLE_API_KEY",
+        "GEMINI_API_KEY",
+        "FIREBASE",
+        "AIzaSy"
+      ],
+      "capabilities": [
+        "Google APIs (Gemini, Maps, Firebase web identity, Cloud Vision, ...) depending on key restrictions"
+      ],
+      "revoke_url": "https:// console. cloud.go ogle.com /apis/cr edential s",
+      "docs_url": "https:// cloud.go ogle.com /docs/au thentica tion/api -keys",
+      "verify": "google",
+      "financial_exposure": "billable",
+      "fixtures": {
+        "valid": [
+          "AIzaSyAB CDEFGHIJ KLMNOPQR STUVWXYZ 0123456789abcde"
+        ],
+        "invalid": [
+          "AIzaSy-short"
+        ],
+        "truncated": [
+          "AIzaSyC9x2"
+        ]
+      },
+      "distinctive": true
+    },
+    {
+      "id": "google-oauth-access-token",
+      "provider": "google",
+      "category": "cloud",
+      "title": "Google OAuth2 access token",
+      "prefixes": [
+        "ya29."
+      ],
+      "pattern": "ya29\\.[0-9A-Za-z_-]{20,256}",
+      "min_length": 25,
+      "max_length": 261,
+      "checksum": null,
+      "context": [
+        "google.oauth2",
+        "GOOGLE_OAUTH",
+        "gcloud"
+      ],
+      "capabilities": [
+        "short-lived OAuth2 bearer access to Google APIs per granted scopes"
+      ],
+      "revoke_url": "https:// myaccoun t.google .com/per missions",
+      "docs_url": "https:// develope rs.googl e.com/id entity/p rotocols /oauth2",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "ya29.a0A fB_ABCDE FGHIJKLM NOPQRSTU VWXYZabc defghij"
+        ],
+        "invalid": [
+          "ya29.short"
+        ],
+        "truncated": [
+          "ya29.a0AfB_byK2"
+        ]
+      }
+    },
+    {
+      "id": "aws-access-key-id",
+      "provider": "aws",
+      "category": "cloud",
+      "title": "AWS access key ID",
+      "prefixes": [
+        "AKIA",
+        "ASIA",
+        "ABIA",
+        "ACCA"
+      ],
+      "pattern": "(AKIA|ASIA|ABIA|ACCA)[0-9A-Z]{16}",
+      "min_length": 20,
+      "max_length": 20,
+      "checksum": null,
+      "context": [
+        "AWS_ACCE SS_KEY_I D",
+        "aws_access_key_id",
+        "AWS_ACCESS_KEY"
+      ],
+      "capabilities": [
+        "identifies the IAM principal when paired with the secret; STS GetCalle rIdentit y reveals account, ARN and user path"
+      ],
+      "revoke_url": "https:// console. aws.amaz on.com/i am/home#/securit y_creden tials",
+      "docs_url": "https:// docs.aws .amazon. com/IAM/ latest/U serGuide /id_cred entials_ access-k eys.html",
+      "verify": "aws",
+      "fixtures": {
+        "valid": [
+          "AKIA3J4N KIGZOVKL IEXA",
+          "ASIA9W3K PRQ7XT2L NBEA"
+        ],
+        "invalid": [
+          "AKIA3J4N KIGZOVKL IEX",
+          "akia3j4n kigzovkl iexa"
+        ],
+        "truncated": [
+          "AKIA3J4"
+        ]
+      }
+    },
+    {
+      "id": "aws-secr et-acces s-key",
+      "provider": "aws",
+      "category": "cloud",
+      "title": "AWS secret access key",
+      "prefixes": [],
+      "pattern": "(?<![A-Za-z0-9/+])[A-Za-z0-9/+=]{40}(?![A-Za-z0-9/+=])",
+      "min_length": 40,
+      "max_length": 40,
+      "checksum": null,
+      "requires_context": [
+        "aws_secr et_acces s_key",
+        "AWS_SECR ET_ACCES S_KEY"
+      ],
+      "context": [
+        "aws_secr et_acces s_key",
+        "AWS_SECR ET_ACCES S_KEY",
+        "credentials"
+      ],
+      "capabilities": [
+        "with the access key ID: full programmatic access to every AWS action the IAM principal is allowed"
+      ],
+      "revoke_url": "https:// console. aws.amaz on.com/i am/home#/securit y_creden tials",
+      "docs_url": "https:// docs.aws .amazon. com/IAM/ latest/U serGuide /id_cred entials_ access-k eys.html",
+      "verify": "aws",
+      "financial_exposure": "billable",
+      "fixtures": {
+        "valid": [
+          "AbCdEfGh IjKlMnOp QrStUvWx Yz012345 6789+/AB"
+        ],
+        "invalid": [
+          "wJalrXUt nFEMI/K7 MDENG/bP xRfiCYEX AMPLEKE"
+        ],
+        "truncated": []
+      }
+    },
+    {
+      "id": "azure-st orage-co nnection -string",
+      "provider": "azure",
+      "category": "cloud",
+      "title": "Azure storage account connection string",
+      "prefixes": [],
+      "pattern": "DefaultE ndpoints Protocol =(?:https?|http);AccountName=[A-Za-z0-9]+;AccountKey=[A-Za-z0-9+/=]{60,120}",
+      "min_length": 90,
+      "max_length": 180,
+      "checksum": null,
+      "requires_context": [
+        "DefaultE ndpoints Protocol"
+      ],
+      "context": [
+        "DefaultE ndpoints Protocol",
+        "AzureWeb JobsStor age",
+        "AZURE_ST ORAGE_CO NNECTION _STRING"
+      ],
+      "capabilities": [
+        "full read/write access to the storage account's blob, queue, table and file services"
+      ],
+      "revoke_url": "https:// portal.a zure.com /#blade/Mi crosoft_ Azure_St orage",
+      "docs_url": "https:// learn.mi crosoft. com/azur e/storag e/common /storage -account -keys-ma nage",
+      "verify": null,
+      "financial_exposure": "storage egress + writes",
+      "fixtures": {
+        "valid": [
+          "DefaultE ndpoints Protocol =https;A ccountNa me=mysto rageacct ;Account Key=ABCD EFGHIJKL MNOPQRST UVWXYZab cdefghij klmnopqr stuvwxyz 01234567 89+/AB"
+        ],
+        "invalid": [
+          "DefaultE ndpoints Protocol =https;AccountName=x;AccountK ey=short"
+        ]
+      }
+    },
+    {
+      "id": "gcp-serv ice-acco unt-json",
+      "provider": "google",
+      "category": "cloud",
+      "title": "GCP service account private key (JSON)",
+      "prefixes": [],
+      "pattern": "\"private_key\":\\s*\"-----BEGIN PRIVATE KEY",
+      "min_length": 45,
+      "max_length": 100,
+      "checksum": null,
+      "requires_context": [
+        "private_key"
+      ],
+      "context": [
+        "service_account",
+        "client_email",
+        "private_key",
+        "project_id"
+      ],
+      "capabilities": [
+        "full service-account identity: token minting for every role granted to the service account, project-wide"
+      ],
+      "revoke_url": "https:// console. cloud.go ogle.com /iam-adm in/servi ceaccoun ts",
+      "docs_url": "https:// cloud.go ogle.com /iam/doc s/servic e-accoun t-creds",
+      "verify": null,
+      "financial_exposure": "depends on granted roles",
+      "fixtures": {
+        "valid": [
+          "{\"private_key\": \"-----BEGIN PRIVATE KEY-----\", \"type\": \"service_account\"}"
+        ],
+        "invalid": []
+      }
+    },
+    {
+      "id": "digitalocean-pat",
+      "provider": "digitalocean",
+      "category": "cloud",
+      "title": "DigitalOcean personal access token",
+      "prefixes": [
+        "dop_v1_"
+      ],
+      "pattern": "dop_v1_[a-f0-9]{64}",
+      "min_length": 71,
+      "max_length": 71,
+      "checksum": null,
+      "context": [
+        "DIGITALO CEAN_TOK EN",
+        "DIGITALO CEAN_ACC ESS_TOKE N"
+      ],
+      "capabilities": [
+        "full account API access: droplets, spaces, networking, billing"
+      ],
+      "revoke_url": "https:// cloud.di gitaloce an.com/a ccount/a pi/token s",
+      "docs_url": "https:// docs.dig italocea n.com/re ference/ api/api- referenc e/",
+      "verify": null,
+      "financial_exposure": "billable (infra provisioning)",
+      "fixtures": {
+        "valid": [
+          "dop_v1_a 1b2c3d4e 5f6a7b8c 9d0e1f2a 3b4c5d6a 7b8c9d0e 1f2a3b4c 5d6a7b8c 9d0e1f2"
+        ],
+        "invalid": [
+          "dop_v1_short"
+        ],
+        "truncated": [
+          "dop_v1_a1b2"
+        ]
+      }
+    },
+    {
+      "id": "cloudfla re-globa l-api-ke y",
+      "provider": "cloudflare",
+      "category": "cloud",
+      "title": "Cloudflare Global API key",
+      "prefixes": [],
+      "pattern": "(?<![a-f0-9])[a-f0-9]{37}(?![a-f0-9])",
+      "min_length": 37,
+      "max_length": 37,
+      "checksum": null,
+      "requires_context": [
+        "CLOUDFLA RE_API_K EY",
+        "X-Auth-Key",
+        "cloudflare"
+      ],
+      "context": [
+        "CLOUDFLA RE_API_K EY",
+        "X-Auth-Key",
+        "CLOUDFLA RE_EMAIL"
+      ],
+      "capabilities": [
+        "full account control across all zones - the most powerful Cloudflare credential"
+      ],
+      "revoke_url": "https:// dash.clo udflare. com/prof ile/api- tokens",
+      "docs_url": "https:// develope rs.cloud flare.co m/fundam entals/a pi/get-s tarted/c reate-to ken/",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "a1b2c3d4 e5f6a7b8 c9d0e1f2 a3b4c5d6 a7b8c"
+        ],
+        "invalid": [
+          "not-a-re al-cloud flare-ke y"
+        ]
+      }
+    },
+    {
+      "id": "cloudflare-api-token",
+      "provider": "cloudflare",
+      "category": "cloud",
+      "title": "Cloudflare API token (scoped)",
+      "prefixes": [],
+      "pattern": "(?<![A-Za-z0-9_-])[A-Za-z0-9_-]{40}(?![A-Za-z0-9_-])",
+      "min_length": 40,
+      "max_length": 40,
+      "checksum": null,
+      "requires_context": [
+        "CLOUDFLA RE_API_T OKEN",
+        "cloudflare_api_token"
+      ],
+      "context": [
+        "CLOUDFLA RE_API_T OKEN"
+      ],
+      "capabilities": [
+        "scoped API access per token policy"
+      ],
+      "revoke_url": "https:// dash.clo udflare. com/prof ile/api- tokens",
+      "docs_url": "https:// develope rs.cloud flare.co m/fundam entals/a pi/get-s tarted/c reate-to ken/",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "Zl9QdT0x YjJjM2Q0 ZTVmNmc3 aDhpOWow azFsbTIz"
+        ],
+        "invalid": [
+          "Zl9QdT0x YjJjM2Q0 ZTVmNmc3 aDhpOWow azFsbTI"
+        ]
+      }
+    },
+    {
+      "id": "github-classic-token",
+      "provider": "github",
+      "category": "vcs",
+      "title": "GitHub token (classic)",
+      "prefixes": [
+        "ghp_",
+        "gho_",
+        "ghu_",
+        "ghs_",
+        "ghr_"
+      ],
+      "pattern": "gh[posur]_[0-9A-Za-z]{36}",
+      "min_length": 40,
+      "max_length": 40,
+      "checksum": "github",
+      "context": [
+        "GITHUB_TOKEN",
+        "GH_TOKEN",
+        "gh auth",
+        "Authorization: Bearer ghp_"
+      ],
+      "capabilities": [
+        "repo read/write (ghp_)",
+        "user identity (gho_)",
+        "server-to-server app auth (ghs_)",
+        "scopes visible via X-OAuth-Scopes on /user"
+      ],
+      "revoke_url": "https:// github.c om/setti ngs/toke ns",
+      "docs_url": "https:// docs.git hub.com/ en/authe nticatio n/keepin g-your-a ccount-a nd-data- secure/m anaging- your-per sonal-ac cess-tok ens",
+      "verify": "github",
+      "fixtures": {
+        "valid": [
+          "ghp_0123 456789AB CDEFGHIJ KLMNOPQR ST4PMbyp",
+          "gho_0123 456789ab cdefghij klmnopqr st3j70pI"
+        ],
+        "invalid": [
+          "ghp_0123 456789AB CDEFGHIJ KLMNOPQR ST4PMbyQ",
+          "ghp_short"
+        ],
+        "truncated": [
+          "ghp_9x2KpQ"
+        ]
+      }
+    },
+    {
+      "id": "github-f ine-grai ned-pat",
+      "provider": "github",
+      "category": "vcs",
+      "title": "GitHub personal access token (fine-grained)",
+      "prefixes": [
+        "github_pat_"
+      ],
+      "pattern": "github_pat_[A-Za-z0-9]{22}_[A-Za-z0-9]{59}",
+      "min_length": 93,
+      "max_length": 93,
+      "checksum": null,
+      "context": [
+        "GITHUB_TOKEN",
+        "GH_TOKEN",
+        "github_pat_"
+      ],
+      "capabilities": [
+        "fine-grained repo permissions per resource selection"
+      ],
+      "revoke_url": "https:// github.c om/setti ngs/pers onal-acc ess-toke ns",
+      "docs_url": "https:// docs.git hub.com/ en/authe nticatio n/keepin g-your-a ccount-a nd-data- secure/m anaging- your-per sonal-ac cess-tok ens",
+      "verify": "github",
+      "fixtures": {
+        "valid": [
+          "github_p at_A1b2C 3d4E5f6G 7h8I9j0K 1_zYxWvU tSrQpOnM lKjIhGfE dCbA9876 543210zy xwvutsrq ponmlkji hgfedcba ZYXWVUTS RQPOnMlK jIhG"
+        ],
+        "invalid": [
+          "github_pat_short"
+        ],
+        "truncated": [
+          "github_p at_A1b2C 3d4E5f6G 7h8I9j0K 1_"
+        ]
+      }
+    },
+    {
+      "id": "gitlab-pat",
+      "provider": "gitlab",
+      "category": "vcs",
+      "title": "GitLab personal access token",
+      "prefixes": [
+        "glpat-"
+      ],
+      "pattern": "glpat-[A-Za-z0-9_-]{20,25}",
+      "min_length": 26,
+      "max_length": 31,
+      "checksum": null,
+      "context": [
+        "GITLAB_TOKEN",
+        "GITLAB_PAT",
+        "gitlab-ci"
+      ],
+      "capabilities": [
+        "API access per granted scopes (api, read_repository, ...)"
+      ],
+      "revoke_url": "https:// gitlab.c om/-/pro file/per sonal_ac cess_tok ens",
+      "docs_url": "https:// docs.git lab.com/ user/pro file/per sonal_ac cess_tok ens/",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "glpat-AB CDEFGHIJ KLMNOPQR STUVWXY"
+        ],
+        "invalid": [
+          "glpat-short"
+        ],
+        "truncated": [
+          "glpat-9x2KpQ"
+        ]
+      }
+    },
+    {
+      "id": "gitlab-oauth-token",
+      "provider": "gitlab",
+      "category": "vcs",
+      "title": "GitLab OAuth application secret / token",
+      "prefixes": [
+        "gloas-"
+      ],
+      "pattern": "gloas-[A-Za-z0-9_-]{20,64}",
+      "min_length": 26,
+      "max_length": 70,
+      "checksum": null,
+      "context": [
+        "GITLAB",
+        "gloas-"
+      ],
+      "capabilities": [
+        "OAuth application secret - client credential for token minting"
+      ],
+      "revoke_url": "https:// gitlab.c om/-/pro file/app lication s",
+      "docs_url": "https:// docs.git lab.com/ integrat ion/oaut h_provid er/",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "gloas-AB CDEFGHIJ KLMNOPQR STUVWXYZ abcdefgh ij"
+        ],
+        "invalid": [
+          "gloas-short"
+        ],
+        "truncated": []
+      }
+    },
+    {
+      "id": "npm-access-token",
+      "provider": "npm",
+      "category": "registry",
+      "title": "npm access token",
+      "prefixes": [
+        "npm_"
+      ],
+      "pattern": "npm_[A-Za-z0-9]{36}",
+      "min_length": 40,
+      "max_length": 40,
+      "checksum": null,
+      "context": [
+        "NPM_TOKEN",
+        "NODE_AUTH_TOKEN",
+        ".npmrc",
+        "//regist ry.npmjs .org/"
+      ],
+      "capabilities": [
+        "package publish (automation tokens) or read (CI tokens) under the owning account"
+      ],
+      "revoke_url": "https:// www.npmj s.com/se ttings/~/tokens",
+      "docs_url": "https:// docs.npm js.com/a bout-acc ess-toke ns",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "npm_ABCD EFGHIJKL MNOPQRST UVWXYZ01 23456789"
+        ],
+        "invalid": [
+          "npm_ABCD EFGHIJKL MNOPQRST UVWXYZ01 2345678"
+        ],
+        "truncated": [
+          "npm_9x2KpQ"
+        ]
+      }
+    },
+    {
+      "id": "pypi-upload-token",
+      "provider": "pypi",
+      "category": "registry",
+      "title": "PyPI upload token",
+      "prefixes": [
+        "pypi-"
+      ],
+      "pattern": "pypi-AgE IcHlwaS5 vcmc[A-Za-z0-9_-]+",
+      "min_length": 100,
+      "max_length": 250,
+      "checksum": null,
+      "context": [
+        "PYPI_TOKEN",
+        "PYPI_API_TOKEN",
+        "twine-upload",
+        "index.pypi.org"
+      ],
+      "capabilities": [
+        "upload rights to the named PyPI project - supply-chain write access"
+      ],
+      "revoke_url": "https:// pypi.org /manage/ account/ token/",
+      "docs_url": "https:// pypi.org /help/wi th-api-t oken/",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "pypi-AgE IcHlwaS5 vcmcQQ3z X9WmK7vB 2nJ8fR5t Y0hC4pL6 sD1gA9uE 3iO7wM2k N5bV8xZ1 qT4rH6jU 0yP3cF9l S5dG7aK2 vB8nM4jR 6tYuW"
+        ],
+        "invalid": [
+          "pypi-short"
+        ],
+        "truncated": [
+          "pypi-AgE IcHlwaS5 vcmc"
+        ]
+      }
+    },
+    {
+      "id": "jwt-oidc-token",
+      "provider": "generic-jwt",
+      "category": "identity",
+      "title": "JSON Web Token",
+      "prefixes": [],
+      "pattern": "eyJ[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}",
+      "min_length": 30,
+      "max_length": 4096,
+      "checksum": "jwt",
+      "context": [
+        "Authorization: Bearer eyJ",
+        "JWT",
+        "id_token",
+        "access_token",
+        "OIDC"
+      ],
+      "capabilities": [
+        "decoded header/claims identify issuer, audience, subject and expiry - offline inspection"
+      ],
+      "revoke_url": null,
+      "docs_url": "https:// datatrac ker.ietf .org/doc /html/rf c7519",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "eyJhbGci OiJIUzI1 NiIsInR5 cCI6IkpX VCJ9.eyJ zdWIiOiI xMjM0NTY 3ODkwIn0 .dozjgNr yP4J3jVm NHl0w5N_ XgL0n3I9 PlFUP0TH sR8U"
+        ],
+        "invalid": [
+          "eyJhbGci OjEwfQ.e yJzdWIiO iJ4In0.c 2ln"
+        ],
+        "truncated": [
+          "eyJhbGci OiJIUzI1 NiIsInR5 cCI6IkpX VCJ9.eyJ z"
+        ]
+      }
+    },
+    {
+      "id": "slack-bot-token",
+      "provider": "slack",
+      "category": "comm",
+      "title": "Slack bot token",
+      "prefixes": [
+        "xoxb-"
+      ],
+      "pattern": "xoxb-\\d{8,13}-\\d{8,13}[A-Za-z0-9-]*-[A-Za-z0-9]{20,60}",
+      "min_length": 25,
+      "max_length": 95,
+      "checksum": null,
+      "context": [
+        "SLACK_BOT_TOKEN",
+        "SLACK_TOKEN",
+        "slack_bearer"
+      ],
+      "capabilities": [
+        "bot API methods per granted scopes; auth.test reveals the workspace"
+      ],
+      "revoke_url": "https:// api.slac k.com/ap ps",
+      "docs_url": "https:// api.slac k.com/au thentica tion/tok en-types",
+      "verify": "slack",
+      "fixtures": {
+        "valid": [
+          "xoxb-123 45678901 2-123456 7890123- ABCDEFGH IJKLMNOP QRSTUVWX YZab"
+        ],
+        "invalid": [
+          "xoxb-1-2-3"
+        ],
+        "truncated": [
+          "xoxb-123 45678901 2-123456 7890123-"
+        ]
+      }
+    },
+    {
+      "id": "slack-user-token",
+      "provider": "slack",
+      "category": "comm",
+      "title": "Slack user token",
+      "prefixes": [
+        "xoxp-"
+      ],
+      "pattern": "xoxp-\\d{8,13}-\\d{8,13}-\\d{8,13}-[a-f0-9]{32}",
+      "min_length": 60,
+      "max_length": 82,
+      "checksum": null,
+      "context": [
+        "SLACK_TOKEN",
+        "slack_user"
+      ],
+      "capabilities": [
+        "acts as the user: messages, files, history per user scopes"
+      ],
+      "revoke_url": "https:// api.slac k.com/ap ps",
+      "docs_url": "https:// api.slac k.com/au thentica tion/tok en-types",
+      "verify": "slack",
+      "fixtures": {
+        "valid": [
+          "xoxp-123 45678901 2-123456 789013-1 23456789 014-a1b2 c3d4e5f6 a7b8c9d0 e1f2a3b4 c5d6"
+        ],
+        "invalid": [
+          "xoxp-1-2-3-4"
+        ],
+        "truncated": [
+          "xoxp-123 45678901 2-123456 789013-1 23456789 014-"
+        ]
+      }
+    },
+    {
+      "id": "slack-app-level-token",
+      "provider": "slack",
+      "category": "comm",
+      "title": "Slack app-level token",
+      "prefixes": [
+        "xapp-"
+      ],
+      "pattern": "xapp-1-[A-Z0-9]+-\\d+-[A-Za-z0-9]+",
+      "min_length": 40,
+      "max_length": 100,
+      "checksum": null,
+      "context": [
+        "SLACK_APP_TOKEN",
+        "socket-mode"
+      ],
+      "capabilities": [
+        "Socket Mode / app management"
+      ],
+      "revoke_url": "https:// api.slac k.com/ap ps",
+      "docs_url": "https:// api.slac k.com/au thentica tion/tok en-types",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "xapp-1-A 1B2C3D4E 5F-12345 67890123 -abcdefg hijklmno pqrstuvw xyzAB"
+        ],
+        "invalid": [
+          "xapp-1-2-3"
+        ],
+        "truncated": [
+          "xapp-1-A 1B2C3D4E 5F-12345 67890123 -"
+        ]
+      }
+    },
+    {
+      "id": "slack-in coming-w ebhook",
+      "provider": "slack",
+      "category": "comm",
+      "title": "Slack incoming webhook URL",
+      "prefixes": [
+        "https:// hooks.sl ack.com/ services /"
+      ],
+      "pattern": "https://hooks\\.slack\\.com/services/T[A-Za-z0-9]+/B[A-Za-z0-9]+/[A-Za-z0-9]+",
+      "min_length": 60,
+      "max_length": 130,
+      "checksum": null,
+      "context": [
+        "hooks.slack.com",
+        "SLACK_WEBHOOK"
+      ],
+      "capabilities": [
+        "post messages into the target channel as the integration"
+      ],
+      "revoke_url": "https:// api.slac k.com/ap ps",
+      "docs_url": "https:// api.slac k.com/me ssaging/ webhooks",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "https:// hooks.sl ack.com/ services /T02LX4C D9/B8YQ2 LNDR/9xK pQ2mVzR7 wLnA3bCd EfGhIjK"
+        ],
+        "invalid": [
+          "https:// hooks.sl ack.com/ services /X/Y/Z"
+        ],
+        "truncated": [
+          "https:// hooks.sl ack.com/ services /T02LX4C D9/B8YQ2 LNDR/"
+        ]
+      }
+    },
+    {
+      "id": "discord-bot-token",
+      "provider": "discord",
+      "category": "comm",
+      "title": "Discord bot token",
+      "prefixes": [],
+      "pattern": "[A-Za-z0-9_-]{10,30}\\.[A-Za-z0-9_-]{5,27}\\.[A-Za-z0-9_-]{26,40}",
+      "min_length": 55,
+      "max_length": 95,
+      "checksum": "discord",
+      "context": [
+        "DISCORD_TOKEN",
+        "DISCORD_ BOT_TOKE N",
+        "bot login"
+      ],
+      "capabilities": [
+        "full bot identity: guilds, channels, messages per bot permissions"
+      ],
+      "revoke_url": "https:// discord. com/deve lopers/a pplicati ons",
+      "docs_url": "https:// discord. com/deve lopers/d ocs/topi cs/oauth 2#bot-auth orizatio n-flow",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "Aep8k0A_ 0AU.aBcD eFgHiJkL mNoPqRsT .uVwXyZ0 12345678 9aBcDeFg HiJkLm"
+        ],
+        "invalid": [
+          "Aep8k0A_ 0AU.bad. notatoke n"
+        ],
+        "truncated": [
+          "Aep8k0A_0AU."
+        ]
+      }
+    },
+    {
+      "id": "telegram-bot-token",
+      "provider": "telegram",
+      "category": "comm",
+      "title": "Telegram bot token",
+      "prefixes": [],
+      "pattern": "\\b[0-9]{8,10}:AA[A-Za-z0-9_-]{33}\\b",
+      "min_length": 44,
+      "max_length": 47,
+      "checksum": null,
+      "requires_context": [
+        "telegram",
+        "TELEGRAM",
+        "api.telegram.org"
+      ],
+      "context": [
+        "TELEGRAM _BOT_TOK EN",
+        "api.telegram.org",
+        "telegram"
+      ],
+      "capabilities": [
+        "full bot control: messages, files, group admin actions granted to the bot"
+      ],
+      "revoke_url": "https:// t.me/Bot Father",
+      "docs_url": "https:// core.tel egram.or g/bots/a pi",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "12345678 90:AAABC DEFGHIJK LMNOPQRS TUVWXYZa bcdefg"
+        ],
+        "invalid": [
+          "1234567890:AAshort"
+        ]
+      }
+    },
+    {
+      "id": "twilio-api-key",
+      "provider": "twilio",
+      "category": "comm",
+      "title": "Twilio API key (SID)",
+      "prefixes": [
+        "SK"
+      ],
+      "pattern": "SK[a-f0-9]{32}",
+      "min_length": 34,
+      "max_length": 34,
+      "checksum": null,
+      "context": [
+        "TWILIO_API_KEY",
+        "TWILIO",
+        "twilio"
+      ],
+      "capabilities": [
+        "REST API access when paired with the API secret: SMS, voice, account read"
+      ],
+      "revoke_url": "https:// console. twilio.c om/us1/a ccount/k eys-cred entials/ api-keys",
+      "docs_url": "https:// www.twil io.com/d ocs/iam/ keys/api -key",
+      "verify": "twilio",
+      "fixtures": {
+        "valid": [
+          "SKa1b2c3 d4e5f6a7 b8c9d0e1 f2a3b4c5 d6"
+        ],
+        "invalid": [
+          "SKshort"
+        ],
+        "truncated": [
+          "SKa1b2c3d4"
+        ]
+      }
+    },
+    {
+      "id": "sendgrid-api-key",
+      "provider": "sendgrid",
+      "category": "email",
+      "title": "SendGrid API key",
+      "prefixes": [
+        "SG."
+      ],
+      "pattern": "SG\\.[A-Za-z0-9_-]{16,32}\\.[A-Za-z0-9_-]{16,64}",
+      "min_length": 35,
+      "max_length": 129,
+      "checksum": null,
+      "context": [
+        "SENDGRID _API_KEY",
+        "sendgrid"
+      ],
+      "capabilities": [
+        "email sending (and account admin for full keys) under the owning account"
+      ],
+      "revoke_url": "https:// app.send grid.com /setting s/api_ke ys",
+      "docs_url": "https:// www.twil io.com/d ocs/send grid/ui/ account- and-sett ings/api -keys",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "SG.ABCDE FGHIJKLM NOPQ.abc defghijk lmnopqrs tuvwxABC DEFGHIJK LMNOPQR"
+        ],
+        "invalid": [
+          "SG.short.mid"
+        ],
+        "truncated": [
+          "SG.ABCDE FGHIJKLM NOPQ."
+        ]
+      }
+    },
+    {
+      "id": "mailgun-api-key",
+      "provider": "mailgun",
+      "category": "email",
+      "title": "Mailgun API key",
+      "prefixes": [],
+      "pattern": "key-[a-f0-9]{32}",
+      "min_length": 36,
+      "max_length": 36,
+      "checksum": null,
+      "requires_context": [
+        "mailgun",
+        "MAILGUN"
+      ],
+      "context": [
+        "MAILGUN_API_KEY",
+        "api.mailgun.net",
+        "mailgun"
+      ],
+      "capabilities": [
+        "send email, read logs, manage domains under the account"
+      ],
+      "revoke_url": "https:// app.mail gun.com/ settings /api_key s",
+      "docs_url": "https:// document ation.ma ilgun.co m/docs/m ailgun/a pi-refer ence/",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "key-a1b2 c3d4e5f6 a7b8c9d0 e1f2a3b4 c5d6"
+        ],
+        "invalid": [
+          "key-a1b2c3d4"
+        ],
+        "truncated": []
+      }
+    },
+    {
+      "id": "stripe-secret-key",
+      "provider": "stripe",
+      "category": "payments",
+      "title": "Stripe secret API key",
+      "prefixes": [
+        "sk_live_",
+        "sk_test_"
+      ],
+      "pattern": "sk_(live|test)_[A-Za-z0-9]{16,64}",
+      "min_length": 24,
+      "max_length": 72,
+      "checksum": null,
+      "context": [
+        "STRIPE_S ECRET_KE Y",
+        "STRIPE_API_KEY",
+        "stripe.api_key",
+        "Authorization: Bearer sk_"
+      ],
+      "capabilities": [
+        "full account control: charges, refunds, payouts, customers, billing"
+      ],
+      "revoke_url": "https:// dashboar d.stripe .com/api keys",
+      "docs_url": "https:// docs.str ipe.com/ keys",
+      "verify": "stripe",
+      "financial_exposure": "billable - charges/ refunds/ payouts",
+      "fixtures": {
+        "valid": [
+          "sk_live_ ABCDEFGH IJKLMNOP QRSTUVWX YZabcd"
+        ],
+        "invalid": [
+          "sk_live_short"
+        ],
+        "truncated": [
+          "sk_live_9x2KpQ"
+        ]
+      }
+    },
+    {
+      "id": "stripe-r estricte d-key",
+      "provider": "stripe",
+      "category": "payments",
+      "title": "Stripe restricted API key",
+      "prefixes": [
+        "rk_live_",
+        "rk_test_"
+      ],
+      "pattern": "rk_(live|test)_[A-Za-z0-9]{16,64}",
+      "min_length": 24,
+      "max_length": 72,
+      "checksum": null,
+      "context": [
+        "STRIPE_R ESTRICTE D",
+        "stripe"
+      ],
+      "capabilities": [
+        "scoped permissions per key policy"
+      ],
+      "revoke_url": "https:// dashboar d.stripe .com/api keys",
+      "docs_url": "https:// docs.str ipe.com/ keys#limiting -access- with-res tricted- keys",
+      "verify": "stripe",
+      "fixtures": {
+        "valid": [
+          "rk_live_ ABCDEFGH IJKLMNOP QRSTUVWX YZabcd"
+        ],
+        "invalid": [
+          "rk_live_short"
+        ],
+        "truncated": [
+          "rk_live_9x2KpQ"
+        ]
+      }
+    },
+    {
+      "id": "stripe-p ublishab le-key",
+      "provider": "stripe",
+      "category": "payments",
+      "title": "Stripe publishable key",
+      "prefixes": [
+        "pk_live_",
+        "pk_test_"
+      ],
+      "pattern": "pk_(live|test)_[A-Za-z0-9]{16,64}",
+      "min_length": 24,
+      "max_length": 72,
+      "checksum": null,
+      "context": [
+        "STRIPE_P UBLISHAB LE",
+        "pk_live_"
+      ],
+      "capabilities": [
+        "public by design - safe to embed; reported for completeness, low severity"
+      ],
+      "revoke_url": "https:// dashboar d.stripe .com/api keys",
+      "docs_url": "https:// docs.str ipe.com/ keys",
+      "verify": null,
+      "severity_hint": "informational",
+      "fixtures": {
+        "valid": [
+          "pk_live_ ABCDEFGH IJKLMNOP QRSTUVWX YZabcd"
+        ],
+        "invalid": [
+          "pk_live_short"
+        ],
+        "truncated": [
+          "pk_live_9x2KpQ"
+        ]
+      }
+    },
+    {
+      "id": "braintree-access-token",
+      "provider": "braintree",
+      "category": "payments",
+      "title": "PayPal Braintree access token",
+      "prefixes": [
+        "access_token$"
+      ],
+      "pattern": "access_token\\$(production|sandbox)\\$[a-z0-9]{16}\\$[a-f0-9]{32}",
+      "min_length": 70,
+      "max_length": 75,
+      "checksum": null,
+      "context": [
+        "BRAINTREE",
+        "braintree",
+        "access_token$"
+      ],
+      "capabilities": [
+        "merchant API access: transactions, vault, refunds"
+      ],
+      "revoke_url": "https:// www.brai ntreegat eway.com /login",
+      "docs_url": "https://developer.paypal.com/braintree/docs/guides/authorization-token",
+      "verify": null,
+      "financial_exposure": "billable - transact ions/ref unds",
+      "fixtures": {
+        "valid": [
+          "access_t oken$pro duction$ abcdefgh ijklmnop $a1b2c3d 4e5f6a7b 8c9d0e1f 2a3b4c5d 6"
+        ],
+        "invalid": [
+          "access_t oken$pro duction$ abc$def"
+        ],
+        "truncated": [
+          "access_t oken$pro duction$ abcdefgh ijklmnop $"
+        ]
+      }
+    },
+    {
+      "id": "square-access-token",
+      "provider": "square",
+      "category": "payments",
+      "title": "Square access token",
+      "prefixes": [
+        "sq0atp-",
+        "sq0csp-"
+      ],
+      "pattern": "sq0(atp|csp)-[A-Za-z0-9_-]{22,60}",
+      "min_length": 29,
+      "max_length": 67,
+      "checksum": null,
+      "context": [
+        "SQUARE_A CCESS_TO KEN",
+        "square"
+      ],
+      "capabilities": [
+        "payments, catalog, customers per token scope"
+      ],
+      "revoke_url": "https:// develope r.square up.com/a pps",
+      "docs_url": "https:// develope r.square up.com/d ocs/buil d-basics /access- tokens",
+      "verify": null,
+      "financial_exposure": "billable - payments",
+      "fixtures": {
+        "valid": [
+          "sq0atp-A BCDEFGHI JKLMNOPQ RSTUVWXY Zabcdefg h"
+        ],
+        "invalid": [
+          "sq0atp-short"
+        ],
+        "truncated": [
+          "sq0atp-9x2KpQ"
+        ]
+      }
+    },
+    {
+      "id": "shopify-admin-token",
+      "provider": "shopify",
+      "category": "ecommerce",
+      "title": "Shopify access token (shpat/shpss/shpca)",
+      "prefixes": [
+        "shpat_",
+        "shpss_",
+        "shpca_"
+      ],
+      "pattern": "shp(ca|ss|at)_[a-fA-F0-9]{32}",
+      "min_length": 38,
+      "max_length": 38,
+      "checksum": null,
+      "context": [
+        "SHOPIFY",
+        "shopify",
+        "SHOPIFY_ ACCESS_T OKEN"
+      ],
+      "capabilities": [
+        "store admin API: orders, products, customers (admin API), storefront (shpss)"
+      ],
+      "revoke_url": "https:// shopify. dev/docs /apps/au th",
+      "docs_url": "https:// shopify. dev/docs /apps/au th",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "shpat_a1 b2c3d4e5 f6a7b8c9 d0e1f2a3 b4c5d6"
+        ],
+        "invalid": [
+          "shpat_a1b2"
+        ],
+        "truncated": [
+          "shpat_a1b2"
+        ]
+      }
+    },
+    {
+      "id": "huggingface-token",
+      "provider": "huggingface",
+      "category": "llm",
+      "title": "Hugging Face access token",
+      "prefixes": [
+        "hf_"
+      ],
+      "pattern": "hf_[A-Za-z0-9]{34,40}",
+      "min_length": 37,
+      "max_length": 43,
+      "checksum": null,
+      "context": [
+        "HUGGINGFACE",
+        "HF_TOKEN",
+        "huggingface"
+      ],
+      "capabilities": [
+        "models read/write, inference endpoints, private datasets per scope"
+      ],
+      "revoke_url": "https:// huggingf ace.co/s ettings/ tokens",
+      "docs_url": "https:// huggingf ace.co/d ocs/hub/ security -tokens",
+      "verify": "huggingface",
+      "fixtures": {
+        "valid": [
+          "hf_ABCDE FGHIJKLM NOPQRSTU VWXYZabc defghij"
+        ],
+        "invalid": [
+          "hf_short"
+        ],
+        "truncated": [
+          "hf_9x2KpQ"
+        ]
+      },
+      "distinctive": true
+    },
+    {
+      "id": "groq-api-key",
+      "provider": "groq",
+      "category": "llm",
+      "title": "Groq API key",
+      "prefixes": [
+        "gsk_"
+      ],
+      "pattern": "gsk_[A-Za-z0-9]{20,80}",
+      "min_length": 24,
+      "max_length": 84,
+      "checksum": null,
+      "context": [
+        "GROQ_API_KEY",
+        "groq"
+      ],
+      "capabilities": [
+        "inference API (Llama, Mixtral, ...)"
+      ],
+      "revoke_url": "https:// console. groq.com /keys",
+      "docs_url": "https:// console. groq.com /docs/qu ickstart",
+      "verify": null,
+      "financial_exposure": "billable",
+      "fixtures": {
+        "valid": [
+          "gsk_ABCD EFGHIJKL MNOPQRST UVWXYZab cdefgh"
+        ],
+        "invalid": [
+          "gsk_short"
+        ],
+        "truncated": [
+          "gsk_9x2KpQ"
+        ]
+      },
+      "distinctive": true
+    },
+    {
+      "id": "xai-api-key",
+      "provider": "xai",
+      "category": "llm",
+      "title": "xAI (Grok) API key",
+      "prefixes": [
+        "xai-"
+      ],
+      "pattern": "xai-[A-Za-z0-9]{40,90}",
+      "min_length": 44,
+      "max_length": 94,
+      "checksum": null,
+      "context": [
+        "XAI_API_KEY",
+        "GROK_API_KEY",
+        "xai"
+      ],
+      "capabilities": [
+        "Grok inference API"
+      ],
+      "revoke_url": "https:// console. x.ai",
+      "docs_url": "https:// docs.x.a i/docs",
+      "verify": null,
+      "financial_exposure": "billable",
+      "fixtures": {
+        "valid": [
+          "xai-ABCD EFGHIJKL MNOPQRST UVWXYZab cdefghij klmnopqr stuvwxyz 01234"
+        ],
+        "invalid": [
+          "xai-short"
+        ],
+        "truncated": [
+          "xai-9x2KpQ"
+        ]
+      }
+    },
+    {
+      "id": "deepseek-api-key",
+      "provider": "deepseek",
+      "category": "llm",
+      "title": "DeepSeek API key",
+      "prefixes": [],
+      "pattern": "sk-[a-f0-9]{32}",
+      "min_length": 35,
+      "max_length": 35,
+      "checksum": null,
+      "requires_context": [
+        "deepseek",
+        "DEEPSEEK"
+      ],
+      "context": [
+        "DEEPSEEK _API_KEY",
+        "api.deepseek.com",
+        "deepseek"
+      ],
+      "capabilities": [
+        "DeepSeek inference API"
+      ],
+      "revoke_url": "https:// platform .deepsee k.com/ap i_keys",
+      "docs_url": "https:// api-docs .deepsee k.com/",
+      "verify": null,
+      "financial_exposure": "billable",
+      "fixtures": {
+        "valid": [
+          "sk-a1b2c 3d4e5f6a 7b8c9d0e 1f2a3b4c 5d6"
+        ],
+        "invalid": [
+          "sk-A1B2C 3D4E5F6A 7B8C9D0E 1F2A3B4C 5D6"
+        ],
+        "truncated": []
+      }
+    },
+    {
+      "id": "openrouter-api-key",
+      "provider": "openrouter",
+      "category": "llm",
+      "title": "OpenRouter API key",
+      "prefixes": [
+        "sk-or-"
+      ],
+      "pattern": "sk-or-v1-[a-f0-9]{64}",
+      "min_length": 72,
+      "max_length": 73,
+      "checksum": null,
+      "context": [
+        "OPENROUT ER_API_K EY",
+        "openrouter"
+      ],
+      "capabilities": [
+        "multi-provider inference routing"
+      ],
+      "revoke_url": "https:// openrout er.ai/ke ys",
+      "docs_url": "https:// openrout er.ai/do cs",
+      "verify": null,
+      "financial_exposure": "billable",
+      "fixtures": {
+        "valid": [
+          "sk-or-v1 -a1b2c3d 4e5f6a7b 8c9d0e1f 2a3b4c5d 6a7b8c9d 0e1f2a3b 4c5d6a7b 8c9d0e1f 2"
+        ],
+        "invalid": [
+          "sk-or-v1-short"
+        ],
+        "truncated": [
+          "sk-or-v1-a1b2"
+        ]
+      }
+    },
+    {
+      "id": "together-api-key",
+      "provider": "together",
+      "category": "llm",
+      "title": "Together AI API key",
+      "prefixes": [
+        "together_"
+      ],
+      "pattern": "together_[A-Za-z0-9]{40,80}",
+      "min_length": 49,
+      "max_length": 89,
+      "checksum": null,
+      "context": [
+        "TOGETHER _API_KEY",
+        "together"
+      ],
+      "capabilities": [
+        "open-model inference API"
+      ],
+      "revoke_url": "https:// api.toge ther.xyz /setting s/api-ke ys",
+      "docs_url": "https:// docs.tog ether.ai /",
+      "verify": null,
+      "financial_exposure": "billable",
+      "fixtures": {
+        "valid": [
+          "together _ABCDEFG HIJKLMNO PQRSTUVW XYZabcde fghijklm nopqrstu vwxyz012 34"
+        ],
+        "invalid": [
+          "together_short"
+        ],
+        "truncated": [
+          "together_9x2KpQ"
+        ]
+      }
+    },
+    {
+      "id": "fireworks-api-key",
+      "provider": "fireworks",
+      "category": "llm",
+      "title": "Fireworks AI API key",
+      "prefixes": [
+        "fw_"
+      ],
+      "pattern": "fw_[A-Za-z0-9]{24,60}",
+      "min_length": 27,
+      "max_length": 63,
+      "checksum": null,
+      "context": [
+        "FIREWORK S_API_KE Y",
+        "fireworks"
+      ],
+      "capabilities": [
+        "Fireworks inference API"
+      ],
+      "revoke_url": "https:// firework s.ai/acc ount/api -keys",
+      "docs_url": "https:// docs.fir eworks.a i/",
+      "verify": null,
+      "financial_exposure": "billable",
+      "fixtures": {
+        "valid": [
+          "fw_ABCDE FGHIJKLM NOPQRSTU VWXYZabc defgh"
+        ],
+        "invalid": [
+          "fw_short"
+        ],
+        "truncated": [
+          "fw_9x2KpQ"
+        ]
+      },
+      "distinctive": true
+    },
+    {
+      "id": "perplexity-api-key",
+      "provider": "perplexity",
+      "category": "llm",
+      "title": "Perplexity API key",
+      "prefixes": [
+        "pplx-"
+      ],
+      "pattern": "pplx-[a-f0-9]{48}",
+      "min_length": 53,
+      "max_length": 53,
+      "checksum": null,
+      "context": [
+        "PERPLEXI TY_API_K EY",
+        "perplexity",
+        "pplx"
+      ],
+      "capabilities": [
+        "Perplexity (Sonar) inference API"
+      ],
+      "revoke_url": "https:// www.perp lexity.a i/settin gs/api",
+      "docs_url": "https:// docs.per plexity. ai/",
+      "verify": null,
+      "financial_exposure": "billable",
+      "fixtures": {
+        "valid": [
+          "pplx-a1b 2c3d4e5f 6a7b8c9d 0e1f2a3b 4c5d6a7b 8c9d0e1f 2a3b4"
+        ],
+        "invalid": [
+          "pplx-short"
+        ],
+        "truncated": [
+          "pplx-a1b2"
+        ]
+      }
+    },
+    {
+      "id": "cohere-api-key",
+      "provider": "cohere",
+      "category": "llm",
+      "title": "Cohere API key",
+      "prefixes": [],
+      "pattern": "(?<![A-Za-z0-9])[A-Za-z0-9]{40}(?![A-Za-z0-9])",
+      "min_length": 40,
+      "max_length": 40,
+      "checksum": null,
+      "requires_context": [
+        "cohere",
+        "COHERE"
+      ],
+      "context": [
+        "COHERE_API_KEY",
+        "cohere",
+        "api.cohere.ai"
+      ],
+      "capabilities": [
+        "Cohere command/ embed/re rank APIs"
+      ],
+      "revoke_url": "https:// dashboar d.cohere .com/api -keys",
+      "docs_url": "https:// docs.coh ere.com/",
+      "verify": null,
+      "financial_exposure": "billable",
+      "fixtures": {
+        "valid": [
+          "ABCDEFGH IJKLMNOP QRSTUVWX YZabcdef ghijklmn"
+        ],
+        "invalid": [
+          "ABCDEFGH IJKLMNOP QRSTUVWX YZabcde"
+        ]
+      }
+    },
+    {
+      "id": "mistral-api-key",
+      "provider": "mistral",
+      "category": "llm",
+      "title": "Mistral AI API key",
+      "prefixes": [],
+      "pattern": "(?<![A-Za-z0-9])[A-Za-z0-9]{32}(?![A-Za-z0-9])",
+      "min_length": 32,
+      "max_length": 32,
+      "checksum": null,
+      "requires_context": [
+        "mistral",
+        "MISTRAL"
+      ],
+      "context": [
+        "MISTRAL_API_KEY",
+        "api.mistral.ai",
+        "mistral"
+      ],
+      "capabilities": [
+        "Mistral inference API"
+      ],
+      "revoke_url": "https:// console. mistral. ai/api-k eys",
+      "docs_url": "https:// docs.mis tral.ai/",
+      "verify": null,
+      "financial_exposure": "billable",
+      "fixtures": {
+        "valid": [
+          "ABCDEFGH IJKLMNOP QRSTUVWX YZabcdef"
+        ],
+        "invalid": [
+          "ABCDEFGH IJKLMNOP QRSTUVWX YZabcde"
+        ]
+      }
+    },
+    {
+      "id": "notion-integration-token",
+      "provider": "notion",
+      "category": "saas",
+      "title": "Notion integration token",
+      "prefixes": [
+        "secret_",
+        "ntn_"
+      ],
+      "pattern": "(secret_|ntn_)[A-Za-z0-9]{30,50}",
+      "min_length": 37,
+      "max_length": 54,
+      "checksum": null,
+      "context": [
+        "NOTION_TOKEN",
+        "NOTION_API_KEY",
+        "notion"
+      ],
+      "capabilities": [
+        "read/write pages and databases shared with the integration"
+      ],
+      "revoke_url": "https:// www.noti on.so/my -integra tions",
+      "docs_url": "https:// develope rs.notio n.com/do cs/autho rization",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "secret_A BCDEFGHI JKLMNOPQ RSTUVWXY Zabcdefg hij"
+        ],
+        "invalid": [
+          "secret_short"
+        ],
+        "truncated": [
+          "secret_9x2KpQ"
+        ]
+      }
+    },
+    {
+      "id": "linear-api-key",
+      "provider": "linear",
+      "category": "saas",
+      "title": "Linear API key",
+      "prefixes": [
+        "lin_"
+      ],
+      "pattern": "lin_[A-Za-z0-9]{40}",
+      "min_length": 44,
+      "max_length": 44,
+      "checksum": null,
+      "context": [
+        "LINEAR_API_KEY",
+        "linear"
+      ],
+      "capabilities": [
+        "full workspace API access under the owning user"
+      ],
+      "revoke_url": "https:// linear.a pp/setti ngs/api",
+      "docs_url": "https:// develope rs.linea r.app/",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "lin_ABCD EFGHIJKL MNOPQRST UVWXYZab cdefghij klmn"
+        ],
+        "invalid": [
+          "lin_ABCDEFGH IJKLMNOP QRSTUVWX YZabcdefghijklm"
+        ],
+        "truncated": [
+          "lin_9x2KpQ"
+        ]
+      },
+      "distinctive": true
+    },
+    {
+      "id": "figma-token",
+      "provider": "figma",
+      "category": "saas",
+      "title": "Figma personal access token",
+      "prefixes": [
+        "figd_",
+        "figu_"
+      ],
+      "pattern": "fig[dou]_[A-Za-z0-9_-]{20,50}",
+      "min_length": 25,
+      "max_length": 55,
+      "checksum": null,
+      "context": [
+        "FIGMA_TOKEN",
+        "figma"
+      ],
+      "capabilities": [
+        "read design files and team data under the owning account"
+      ],
+      "revoke_url": "https:// www.figm a.com/se ttings",
+      "docs_url": "https:// www.figm a.com/de velopers /api#auth",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "figd_ABC DEFGHIJK LMNOPQRS TUVWXYZa bcd"
+        ],
+        "invalid": [
+          "figd_short"
+        ],
+        "truncated": [
+          "figd_9x2KpQ"
+        ]
+      }
+    },
+    {
+      "id": "sentry-auth-token",
+      "provider": "sentry",
+      "category": "saas",
+      "title": "Sentry auth token",
+      "prefixes": [
+        "sntrys_"
+      ],
+      "pattern": "sntrys_[A-Za-z0-9_/+=-]{40,200}",
+      "min_length": 47,
+      "max_length": 207,
+      "checksum": null,
+      "context": [
+        "SENTRY_A UTH_TOKE N",
+        "sentry"
+      ],
+      "capabilities": [
+        "read (and write with scopes) error/project data"
+      ],
+      "revoke_url": "https:// sentry.i o/settin gs/accou nt/api/a uth-toke ns/",
+      "docs_url": "https:// docs.sen try.io/a pi/auth/",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "sntrys_A BCDEFGHI JKLMNOPQ RSTUVWXY Zabcdefg hijklmno pqrstuv"
+        ],
+        "invalid": [
+          "sntrys_short"
+        ],
+        "truncated": [
+          "sntrys_9x2KpQ"
+        ]
+      }
+    },
+    {
+      "id": "datadog-api-key",
+      "provider": "datadog",
+      "category": "saas",
+      "title": "Datadog API key",
+      "prefixes": [],
+      "pattern": "(?<![a-f0-9])[a-f0-9]{32}(?![a-f0-9])",
+      "min_length": 32,
+      "max_length": 32,
+      "checksum": null,
+      "requires_context": [
+        "datadog",
+        "DD_API_KEY",
+        "DATADOG"
+      ],
+      "context": [
+        "DD_API_KEY",
+        "DATADOG_API_KEY",
+        "datadog"
+      ],
+      "capabilities": [
+        "metrics/ingest API; paired app keys allow account admin"
+      ],
+      "revoke_url": "https:// app.data doghq.co m/organi zation-s ettings/ api-keys",
+      "docs_url": "https:// docs.dat adoghq.c om/api/l atest/",
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "a1b2c3d4 e5f6a7b8 c9d0e1f2 a3b4c5d6"
+        ],
+        "invalid": [
+          "a1b2c3d4 e5f6a7b8 c9d0e1f2 a3b4c5d"
+        ]
+      }
+    },
+    {
+      "id": "ssh-private-key",
+      "provider": "generic-crypto",
+      "category": "crypto",
+      "title": "SSH private key",
+      "prefixes": [
+        "-----BEGIN OPENSSH PRIVATE KEY",
+        "-----BEGIN RSA PRIVATE KEY",
+        "-----BEGIN EC PRIVATE KEY",
+        "-----BEGIN PRIVATE KEY"
+      ],
+      "pattern": "-----BEGIN (?:OPENSSH|RSA|EC|DSA|ENCRYPTED)? ?(?:PRIVATE KEY(?: BLOCK)?)-----",
+      "min_length": 20,
+      "max_length": 80,
+      "checksum": null,
+      "context": [
+        "id_rsa",
+        "BEGIN RSA PRIVATE KEY",
+        ".ssh"
+      ],
+      "capabilities": [
+        "key material itself - whoever holds it authenticates as the owner wherever the public half is trusted"
+      ],
+      "revoke_url": null,
+      "docs_url": null,
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "-----BEGIN OPENSSH PRIVATE KEY-----",
+          "-----BEGIN RSA PRIVATE KEY-----"
+        ],
+        "invalid": [
+          "-----BEGIN PUBLIC KEY-----"
+        ],
+        "truncated": []
+      }
+    },
+    {
+      "id": "pgp-private-key",
+      "provider": "generic-crypto",
+      "category": "crypto",
+      "title": "PGP private key block",
+      "prefixes": [
+        "-----BEGIN PGP PRIVATE KEY"
+      ],
+      "pattern": "-----BEGIN PGP PRIVATE KEY BLOCK-----",
+      "min_length": 37,
+      "max_length": 37,
+      "checksum": null,
+      "context": [
+        "PGP",
+        "gpg"
+      ],
+      "capabilities": [
+        "signing and decryption identity for the key holder"
+      ],
+      "revoke_url": null,
+      "docs_url": null,
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "-----BEGIN PGP PRIVATE KEY BLOCK-----"
+        ],
+        "invalid": [],
+        "truncated": []
+      }
+    },
+    {
+      "id": "postgres -connect ion-uri",
+      "provider": "database",
+      "category": "database",
+      "title": "PostgreSQL connection string with password",
+      "prefixes": [],
+      "pattern": "postgres(?:ql)?://[A-Za-z0-9_]+:[^\\s'\"@]{3,}@[A-Za-z0-9_.:/-]+",
+      "min_length": 20,
+      "max_length": 300,
+      "checksum": null,
+      "requires_context": [
+        "postgres"
+      ],
+      "context": [
+        "DATABASE_URL",
+        "postgres",
+        "postgresql"
+      ],
+      "capabilities": [
+        "database login with the embedded password, per granted privileges"
+      ],
+      "revoke_url": null,
+      "docs_url": null,
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "postgres ://appus er:S3cr3 tPass@db .prod.in ternal:5 432/prod"
+        ],
+        "invalid": [
+          "postgres ://appus er@db.pr od.inter nal:5432 /prod"
+        ]
+      }
+    },
+    {
+      "id": "mongodb- connecti on-uri",
+      "provider": "database",
+      "category": "database",
+      "title": "MongoDB connection string with password",
+      "prefixes": [],
+      "pattern": "mongodb(?:\\+srv)?://[^\\s:'\"]+:[^\\s@'\"]+@[A-Za-z0-9_.:/?=&-]+",
+      "min_length": 20,
+      "max_length": 400,
+      "checksum": null,
+      "requires_context": [
+        "mongodb"
+      ],
+      "context": [
+        "MONGODB_URI",
+        "MONGO_URL",
+        "mongodb"
+      ],
+      "capabilities": [
+        "database login with the embedded credentials, per granted roles"
+      ],
+      "revoke_url": null,
+      "docs_url": null,
+      "verify": null,
+      "fixtures": {
+        "valid": [
+          "mongodb+ srv://db user:hun ter2@clu ster0.ab c.mongod b.net/te st"
+        ],
+        "invalid": [
+          "mongodb://host.example.com/test"
+        ],
+        "truncated": []
+      }
+    }
+  ]
+}
