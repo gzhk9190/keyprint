@@ -4,6 +4,12 @@ All notable changes to keyprint are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning follows [SemVer](https://semver.org/).
 
+## [0.3.5] — Windows ergonomics
+
+### Added
+- `keyprint /?`, `keyprint -?`, `keyprint /help`, `keyprint -help` all print
+  help (Windows-style help flags; `keyprint /? scan` == `keyprint scan --help`)
+
 ## [0.3.4] — CLI ergonomics
 
 *(0.3.3 burned on PyPI by a failed upload that registered the filename; 0.3.4 is identical content.)*
